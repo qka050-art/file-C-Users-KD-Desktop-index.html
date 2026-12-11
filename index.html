@@ -1,15 +1,18 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>신입 실내건축 디자이너 입사지원 포트폴리오</title>
   
-  <!-- Fonts: Montserrat (Sans Headings), Pretendard (Base), JetBrains Mono (Specs) -->
+  <!-- Fonts: Trendy Modern Portfolio Fonts (Pretendard, SUIT, Wanted Sans, Plus Jakarta Sans, Outfit, Space Grotesk, Syne, MaruBuri, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,8 +21,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', 'Montserrat', 'sans-serif'],
-            display: ['Montserrat', 'Pretendard', 'sans-serif'],
+            sans: ['var(--font-sans)', 'Pretendard', 'sans-serif'],
+            display: ['var(--font-display)', 'Plus Jakarta Sans', 'Pretendard', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -235,48 +238,153 @@
       #web-layout button[onclick*="openModal"][onclick*="'render'"],
       #web-layout header button[onclick="generatePDF('portfolio')"],
       #web-layout #designer-profile button[onclick="generatePDF('resume')"] {
-        background: linear-gradient(135deg, #F8FAFC 0%, #DCE3EC 36%, #B8C3D0 68%, #E6ECF3 100%) !important;
-        color: #161C24 !important;
-        border: 1px solid #96A3B3 !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 18px -6px rgba(15, 23, 42, 0.32) !important;
-        border-radius: 0.75rem;
-        transition: all 0.25s ease !important;
+        background: linear-gradient(145deg, #FFFFFF 0%, #E2E8F0 35%, #B8C4D2 72%, #EDF2F7 100%) !important;
+        color: #141A22 !important;
+        border: 1px solid #8E9CAD !important;
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.96),
+          inset 0 -2px 4px rgba(15, 23, 42, 0.16),
+          0 4px 0 #7C8A9B,
+          0 10px 22px -6px rgba(15, 23, 42, 0.36) !important;
+        border-radius: 0.85rem;
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.25s ease !important;
       }
       #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):hover,
       #web-layout button[onclick*="openModal"][onclick*="'render'"]:hover,
       #web-layout header button[onclick="generatePDF('portfolio')"]:hover,
       #web-layout #designer-profile button[onclick="generatePDF('resume')"]:hover {
-        background: linear-gradient(135deg, #FFFFFF 0%, #E6ECF3 36%, #C7D1DC 68%, #F1F5F9 100%) !important;
-        border-color: #7D8B9C !important;
-        transform: translateY(-1px);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 10px 22px -6px rgba(15, 23, 42, 0.38) !important;
+        background: linear-gradient(145deg, #FFFFFF 0%, #EDF2F7 35%, #C8D3DF 72%, #F8FAFC 100%) !important;
+        border-color: #748396 !important;
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 1),
+          inset 0 -2px 4px rgba(15, 23, 42, 0.14),
+          0 6px 0 #7C8A9B,
+          0 14px 26px -6px rgba(15, 23, 42, 0.42) !important;
+      }
+      #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):active,
+      #web-layout button[onclick*="openModal"][onclick*="'render'"]:active,
+      #web-layout header button[onclick="generatePDF('portfolio')"]:active,
+      #web-layout #designer-profile button[onclick="generatePDF('resume')"]:active {
+        transform: translateY(2px);
+        box-shadow:
+          inset 0 2px 4px rgba(15, 23, 42, 0.22),
+          0 1px 0 #7C8A9B,
+          0 4px 10px -4px rgba(15, 23, 42, 0.28) !important;
       }
       #web-layout button[onclick="openHeroCurrentModal()"] {
-        background: linear-gradient(135deg, rgba(248, 250, 252, 0.28) 0%, rgba(184, 195, 208, 0.18) 50%, rgba(226, 232, 240, 0.26) 100%) !important;
-        border: 1px solid rgba(226, 232, 240, 0.52) !important;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(180, 194, 210, 0.2) 55%, rgba(235, 241, 248, 0.28) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.55) !important;
         color: #FFFFFF !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 16px -6px rgba(0, 0, 0, 0.45) !important;
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.28),
+          0 4px 0 rgba(15, 23, 42, 0.48),
+          0 10px 22px -6px rgba(0, 0, 0, 0.5) !important;
       }
       #web-layout button[onclick="openHeroCurrentModal()"]:hover {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(203, 213, 225, 0.28) 100%) !important;
-        transform: translateY(-1px);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(203, 213, 225, 0.3) 100%) !important;
+        transform: translateY(-2px);
       }
       #web-layout button[onclick*="generatePDF"],
       #web-layout #web-profile-software > div,
       #web-layout #designer-profile .lg\:col-span-5 {
-        border-radius: 0.85rem;
+        border-radius: 0.9rem;
         border-color: var(--t-border) !important;
       }
       #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
       #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
       #web-layout #designer-profile button[onclick="generatePDF('portfolio')"] {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 232, 240, 0.9) 100%) !important;
-        border: 1px solid #B2BCC8 !important;
+        background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 55%, #DCE3EC 100%) !important;
+        border: 1px solid #A8B4C2 !important;
         color: #1A212B !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -4px rgba(15, 23, 42, 0.18) !important;
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+          inset 0 -2px 3px rgba(15, 23, 42, 0.1),
+          0 3px 0 #95A2B2,
+          0 8px 16px -6px rgba(15, 23, 42, 0.24) !important;
+      }
+      #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):hover,
+      #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"]:hover,
+      #web-layout #designer-profile button[onclick="generatePDF('portfolio')"]:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 1),
+          0 5px 0 #95A2B2,
+          0 12px 20px -6px rgba(15, 23, 42, 0.3) !important;
+      }
+
+      /* ⭐️ [3D 입체 아이콘·배지·도면 버튼·소프트웨어 타일] ⭐️ */
+      #web-layout header .w-3.h-3 {
+        background: linear-gradient(135deg, #E2E8F0 0%, #64748B 45%, #1E293B 100%) !important;
+        border-radius: 3px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 5px rgba(15, 23, 42, 0.45);
+      }
+      #web-layout .rounded-full.bg-emerald-400,
+      #web-layout .rounded-full.bg-emerald-500,
+      #web-layout .rounded-full.bg-emerald-600 {
+        background: radial-gradient(circle at 32% 30%, #A7F3D0 0%, #10B981 55%, #047857 100%) !important;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      }
+      #web-layout button span,
+      #web-layout a span,
+      #web-layout [id^="card-area-"],
+      #web-layout [id^="card-badge-"] {
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]) {
+        background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 60%, #E2E8F0 100%) !important;
+        border: 1px solid #BDC7D4 !important;
+        border-radius: 0.65rem;
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+          inset 0 -1.5px 2px rgba(15, 23, 42, 0.08),
+          0 3px 0 #AAB6C5,
+          0 6px 12px -4px rgba(15, 23, 42, 0.16);
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+      }
+      #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover {
+        transform: translateY(-2px);
+        background: linear-gradient(145deg, #334155 0%, #1E293B 100%) !important;
+        border-color: #1E293B !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          0 4px 0 #0F172A,
+          0 10px 18px -6px rgba(15, 23, 42, 0.45);
+      }
+      #web-layout #projects-list [id^="card-badge-"] {
+        border-radius: 0.55rem;
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 14px rgba(0, 0, 0, 0.45);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+      #web-layout #projects-list [id^="card-area-"] {
+        border-radius: 0.5rem;
+        background: linear-gradient(145deg, #FFFFFF 0%, #E5EBF2 100%) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 5px rgba(15, 23, 42, 0.12);
+      }
+      #web-layout #web-profile-software > div {
+        background: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 60%, #E5EBF2 100%) !important;
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+          0 3px 0 #CBD5E1,
+          0 8px 16px -6px rgba(15, 23, 42, 0.14);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      #web-layout #web-profile-software > div:hover {
+        transform: translateY(-2px);
       }
       #web-layout #web-profile-software .bg-stone-900 {
-        background-color: var(--t-accent) !important;
+        background: linear-gradient(90deg, #64748B 0%, #334155 55%, #94A3B8 100%) !important;
+        border-radius: 9999px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 3px rgba(15, 23, 42, 0.35);
+      }
+      #web-layout #hero-showcase-shell button[onclick^="scrollHeroSlide"],
+      #web-layout #hero-marquee-toggle-btn {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.26) 0%, rgba(148, 163, 184, 0.16) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
       }
 
       /* 다크 티타늄 스틸 테마 가독성 보정 */
@@ -324,6 +432,681 @@
         color: var(--t-muted) !important;
       }
 
+      /* ⭐️ [프로스트 글래스 · 미스트 질감 건축 배경 테마 4종] ⭐️ */
+      body[data-theme="frosted-mist"] {
+        --t-bg: #D6D6D3;
+        --t-surface: rgba(252, 252, 251, 0.86);
+        --t-surface-alt: transparent;
+        --t-border: rgba(145, 145, 140, 0.42);
+        --t-text: #1A1B1D;
+        --t-muted: #4E5053;
+        --t-accent: #27292D;
+        --t-accent-hover: #141517;
+        --t-accent-text: #FFFFFF;
+        --t-header-bg: rgba(246, 246, 244, 0.78);
+        --t-banner-bg: #1B1C1E;
+        --t-grain: none;
+        --t-glow: none;
+      }
+      body[data-theme="reeded-glass"] {
+        --t-bg: #D5D9DF;
+        --t-surface: rgba(255, 255, 255, 0.82);
+        --t-surface-alt: transparent;
+        --t-border: rgba(138, 148, 162, 0.45);
+        --t-text: #161B22;
+        --t-muted: #4B5563;
+        --t-accent: #25303F;
+        --t-accent-hover: #141B24;
+        --t-accent-text: #FFFFFF;
+        --t-header-bg: rgba(245, 247, 250, 0.76);
+        --t-banner-bg: #161B22;
+        --t-grain: none;
+        --t-glow: none;
+      }
+      body[data-theme="warm-plaster"] {
+        --t-bg: #DFDCD6;
+        --t-surface: rgba(253, 251, 247, 0.86);
+        --t-surface-alt: transparent;
+        --t-border: rgba(162, 154, 142, 0.45);
+        --t-text: #221F1B;
+        --t-muted: #5B564E;
+        --t-accent: #3C3832;
+        --t-accent-hover: #25221E;
+        --t-accent-text: #FFFFFF;
+        --t-header-bg: rgba(250, 248, 244, 0.78);
+        --t-banner-bg: #23201C;
+        --t-grain: none;
+        --t-glow: none;
+      }
+      body[data-theme="smoked-glass"] {
+        --t-bg: #16181B;
+        --t-surface: rgba(26, 29, 34, 0.82);
+        --t-surface-alt: transparent;
+        --t-border: rgba(210, 216, 224, 0.22);
+        --t-text: #EEF1F4;
+        --t-muted: #B0B7C0;
+        --t-accent: #D6DCE2;
+        --t-accent-hover: #FFFFFF;
+        --t-accent-text: #121417;
+        --t-header-bg: rgba(20, 22, 26, 0.82);
+        --t-banner-bg: #0D0F11;
+        --t-grain: none;
+        --t-glow: none;
+      }
+
+      /* 1. 프로스트 미스트 (원본 질감) */
+      body[data-theme="frosted-mist"] {
+        background-image:
+          linear-gradient(180deg, rgba(244, 244, 242, 0.34) 0%, rgba(218, 218, 215, 0.26) 100%),
+          url('./assets/user_drawings/bg_frosted_texture.jpg') !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+      }
+
+      /* 2. 모루유리 실버 (세로 리브드 글래스 굴절 + 쿨 실버 미스트) */
+      body[data-theme="reeded-glass"] {
+        background-image:
+          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0px, rgba(255, 255, 255, 0.04) 6px, rgba(95, 108, 124, 0.09) 12px, rgba(255, 255, 255, 0.18) 16px),
+          linear-gradient(180deg, rgba(226, 232, 240, 0.48) 0%, rgba(203, 213, 225, 0.38) 100%),
+          url('./assets/user_drawings/bg_frosted_texture.jpg') !important;
+        background-size: auto, cover, cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+      }
+
+      /* 3. 웜 미스트 스톤 (따뜻한 회벽·석재 베일) */
+      body[data-theme="warm-plaster"] {
+        background-image:
+          linear-gradient(180deg, rgba(239, 232, 221, 0.56) 0%, rgba(218, 209, 196, 0.48) 100%),
+          url('./assets/user_drawings/bg_frosted_texture.jpg') !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+      }
+
+      /* 4. 스모크 글래스 (다크 반투명 안개 유리) */
+      body[data-theme="smoked-glass"] {
+        background-image:
+          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 18px),
+          linear-gradient(180deg, rgba(16, 18, 22, 0.78) 0%, rgba(24, 27, 32, 0.74) 100%),
+          url('./assets/user_drawings/bg_frosted_texture.jpg') !important;
+        background-size: auto, cover, cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+      }
+
+      /* 프로스트 질감 테마 공통: 섹션 배경을 투명하게 열어 전체 배경 질감이 자연스럽게 흐르도록 처리 */
+      body[data-theme="frosted-mist"] #web-layout #portfolio,
+      body[data-theme="frosted-mist"] #web-layout #designer-profile,
+      body[data-theme="reeded-glass"] #web-layout #portfolio,
+      body[data-theme="reeded-glass"] #web-layout #designer-profile,
+      body[data-theme="warm-plaster"] #web-layout #portfolio,
+      body[data-theme="warm-plaster"] #web-layout #designer-profile,
+      body[data-theme="smoked-glass"] #web-layout #portfolio,
+      body[data-theme="smoked-glass"] #web-layout #designer-profile {
+        background-color: transparent !important;
+        background-image: none !important;
+      }
+      body[data-theme="frosted-mist"] #web-layout #projects-list > div,
+      body[data-theme="frosted-mist"] #web-layout #designer-profile > div > div,
+      body[data-theme="reeded-glass"] #web-layout #projects-list > div,
+      body[data-theme="reeded-glass"] #web-layout #designer-profile > div > div,
+      body[data-theme="warm-plaster"] #web-layout #projects-list > div,
+      body[data-theme="warm-plaster"] #web-layout #designer-profile > div > div,
+      body[data-theme="smoked-glass"] #web-layout #projects-list > div,
+      body[data-theme="smoked-glass"] #web-layout #designer-profile > div > div {
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+      }
+
+      /* 스모크 글래스 다크 가독성 보정 */
+      body[data-theme="smoked-glass"] #web-layout header span,
+      body[data-theme="smoked-glass"] #web-layout header a {
+        color: #EEF1F4 !important;
+      }
+      body[data-theme="smoked-glass"] #web-layout header .bg-stone-900 {
+        background-color: #D6DCE2 !important;
+      }
+      body[data-theme="smoked-glass"] #web-layout header .bg-stone-100 {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        color: #EEF1F4 !important;
+      }
+      body[data-theme="smoked-glass"] #web-layout #projects-list [id^="card-tag-"],
+      body[data-theme="smoked-glass"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="smoked-glass"] #web-layout #projects-list span.font-bold,
+      body[data-theme="smoked-glass"] #web-layout #projects-list span.font-semibold,
+      body[data-theme="smoked-glass"] #web-layout #designer-profile span {
+        color: #EEF1F4 !important;
+      }
+      body[data-theme="smoked-glass"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="smoked-glass"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]),
+      body[data-theme="smoked-glass"] #web-layout #projects-list span.bg-stone-100,
+      body[data-theme="smoked-glass"] #web-layout #web-profile-software > div,
+      body[data-theme="smoked-glass"] #web-layout #designer-profile .lg\:col-span-5 {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+        color: #EEF1F4 !important;
+      }
+      body[data-theme="smoked-glass"] #web-layout #web-profile-education p {
+        color: #C2C8D0 !important;
+      }
+
+      /* ⭐️ [리얼 엠보스 스틸 (Raw Brushed Aluminum) 테마 — 사용자 지정 재질 기본 적용] ⭐️ */
+      body[data-theme="raw-steel"] {
+        --t-bg: #B8BDC3;
+        --t-surface: rgba(244, 246, 248, 0.82);
+        --t-surface-alt: transparent;
+        --t-border: rgba(96, 104, 114, 0.42);
+        --t-text: #15181C;
+        --t-muted: #424952;
+        --t-accent: #22272E;
+        --t-accent-hover: #101317;
+        --t-accent-text: #FFFFFF;
+        --t-header-bg: rgba(242, 244, 247, 0.78);
+        --t-banner-bg: #171A1F;
+        --t-grain: none;
+        --t-glow: none;
+      }
+      body[data-theme="raw-steel"] {
+        background-image:
+          linear-gradient(135deg, rgba(28, 32, 38, 0.14) 0%, rgba(255, 255, 255, 0.16) 58%, rgba(255, 255, 255, 0.24) 100%),
+          url('./assets/user_drawings/bg_raw_steel_texture.jpg') !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+      }
+      body[data-theme="raw-steel"] #web-layout #portfolio,
+      body[data-theme="raw-steel"] #web-layout #designer-profile {
+        background-color: transparent !important;
+        background-image: none !important;
+      }
+      body[data-theme="raw-steel"] #web-layout #projects-list > div,
+      body[data-theme="raw-steel"] #web-layout #designer-profile > div > div {
+        background: linear-gradient(145deg, rgba(252, 253, 255, 0.86) 0%, rgba(235, 239, 244, 0.80) 100%) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border: 1px solid rgba(110, 118, 128, 0.42) !important;
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+          inset 0 -1px 0 rgba(15, 23, 42, 0.12),
+          0 18px 40px -20px rgba(15, 23, 42, 0.34) !important;
+      }
+      body[data-theme="raw-steel"] #web-layout #portfolio-section-title,
+      body[data-theme="raw-steel"] #web-layout #web-profile-name,
+      body[data-theme="raw-steel"] #web-layout header .font-display {
+        color: #161A20 !important;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88), 0 -1px 1px rgba(15, 23, 42, 0.16);
+      }
+      body[data-theme="raw-steel"] #web-layout #web-portfolio-badge,
+      body[data-theme="raw-steel"] #web-layout #portfolio-categories-summary {
+        color: #1E232A !important;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+      body[data-theme="raw-steel"] #web-layout #portfolio .border-stone-300 {
+        border-color: rgba(55, 62, 72, 0.28) !important;
+      }
+
+      /* ⭐️ [블랙 수채화 잉크 번짐(Black Watercolor Ink-Wash) + 리퀴드 크롬 실버 테마] ⭐️ */
+      body[data-theme="black-watercolor"] {
+        --t-bg: #111316;
+        --t-surface: rgba(18, 20, 24, 0.78);
+        --t-surface-alt: transparent;
+        --t-border: rgba(226, 232, 240, 0.20);
+        --t-text: #F2F4F7;
+        --t-muted: #B6BCC6;
+        --t-accent: #E2E8F0;
+        --t-accent-hover: #FFFFFF;
+        --t-accent-text: #0F1115;
+        --t-header-bg: rgba(12, 14, 17, 0.78);
+        --t-banner-bg: #08090B;
+        --t-grain: none;
+        --t-glow: none;
+      }
+      body[data-theme="black-watercolor"] {
+        background-color: #111316 !important;
+        background-image:
+          radial-gradient(ellipse at 20% 25%, rgba(0, 0, 0, 0.42) 0%, transparent 55%),
+          radial-gradient(ellipse at 82% 72%, rgba(0, 0, 0, 0.48) 0%, transparent 58%),
+          linear-gradient(180deg, rgba(10, 11, 14, 0.32) 0%, rgba(18, 20, 24, 0.24) 50%, rgba(10, 11, 14, 0.46) 100%),
+          url('./assets/user_drawings/bg_black_watercolor.jpg') !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #portfolio,
+      body[data-theme="black-watercolor"] #web-layout #designer-profile {
+        background-color: transparent !important;
+        background-image: none !important;
+        border-color: rgba(226, 232, 240, 0.14) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout header {
+        background-color: rgba(12, 14, 18, 0.78) !important;
+        border-color: rgba(226, 232, 240, 0.16) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout header span,
+      body[data-theme="black-watercolor"] #web-layout header a {
+        color: #F2F4F7 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout header .bg-stone-100 {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border-color: rgba(226, 232, 240, 0.24) !important;
+        color: #E2E8F0 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list > div,
+      body[data-theme="black-watercolor"] #web-layout #designer-profile > div > div {
+        background: linear-gradient(155deg, rgba(22, 25, 31, 0.80) 0%, rgba(12, 14, 18, 0.86) 100%) !important;
+        backdrop-filter: blur(18px) !important;
+        -webkit-backdrop-filter: blur(18px) !important;
+        border: 1px solid rgba(226, 232, 240, 0.20) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+          0 24px 54px -22px rgba(0, 0, 0, 0.75) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list > div:hover {
+        border-color: rgba(241, 245, 249, 0.38) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #portfolio-section-title,
+      body[data-theme="black-watercolor"] #web-layout #web-profile-name,
+      body[data-theme="black-watercolor"] #web-layout #projects-list h3 {
+        color: #F8FAFC !important;
+        letter-spacing: -0.01em;
+      }
+      body[data-theme="black-watercolor"] #web-layout #web-portfolio-badge,
+      body[data-theme="black-watercolor"] #web-layout #portfolio-categories-summary,
+      body[data-theme="black-watercolor"] #web-layout #portfolio-categories-summary strong {
+        color: #CBD5E1 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #portfolio .border-stone-300,
+      body[data-theme="black-watercolor"] #web-layout #projects-list .border-stone-200\/70,
+      body[data-theme="black-watercolor"] #web-layout #projects-list .border-stone-200\/80 {
+        border-color: rgba(226, 232, 240, 0.16) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list [id^="card-tag-"],
+      body[data-theme="black-watercolor"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="black-watercolor"] #web-layout #projects-list span.font-bold,
+      body[data-theme="black-watercolor"] #web-layout #projects-list span.font-semibold,
+      body[data-theme="black-watercolor"] #web-layout #designer-profile span,
+      body[data-theme="black-watercolor"] #web-layout #designer-profile strong {
+        color: #F1F5F9 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="black-watercolor"] #web-layout #projects-list span.bg-stone-100,
+      body[data-theme="black-watercolor"] #web-layout #web-profile-software > div,
+      body[data-theme="black-watercolor"] #web-layout #designer-profile .lg\:col-span-5 {
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1px solid rgba(226, 232, 240, 0.18) !important;
+        color: #E2E8F0 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]) {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(148, 163, 184, 0.08) 55%, rgba(255, 255, 255, 0.10) 100%) !important;
+        border: 1px solid rgba(226, 232, 240, 0.28) !important;
+        color: #F1F5F9 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px -4px rgba(0, 0, 0, 0.5) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover {
+        background: linear-gradient(145deg, #FFFFFF 0%, #D1D9E2 48%, #98A3B0 100%) !important;
+        border-color: #FFFFFF !important;
+        color: #0F1115 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover span {
+        color: #0F1115 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #web-profile-education p {
+        color: #CBD5E1 !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #web-profile-software .bg-stone-100 {
+        background-color: rgba(255, 255, 255, 0.12) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout #web-profile-software .bg-stone-900 {
+        background: linear-gradient(90deg, #94A3B8 0%, #F8FAFC 55%, #CBD5E1 100%) !important;
+      }
+      body[data-theme="black-watercolor"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
+      body[data-theme="black-watercolor"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
+      body[data-theme="black-watercolor"] #web-layout #designer-profile button[onclick="generatePDF('portfolio')"] {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(148, 163, 184, 0.08) 100%) !important;
+        border: 1px solid rgba(226, 232, 240, 0.34) !important;
+        color: #F8FAFC !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px -6px rgba(0, 0, 0, 0.6) !important;
+      }
+
+      /* ⭐️ [인기 트렌드 폰트 6종 전환 시스템 (궁서체 완전 제거)] ⭐️ */
+      :root,
+      body[data-font="pretendard-clean"] {
+        --font-display: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        --font-sans: 'Pretendard', 'Plus Jakarta Sans', sans-serif;
+      }
+      body[data-font="suit-neo"] {
+        --font-display: 'Outfit', 'SUIT', 'Pretendard', sans-serif;
+        --font-sans: 'SUIT', 'Pretendard', sans-serif;
+      }
+      body[data-font="space-grotesk"] {
+        --font-display: 'Space Grotesk', 'Pretendard', sans-serif;
+        --font-sans: 'Pretendard', 'Space Grotesk', sans-serif;
+      }
+      body[data-font="syne-studio"] {
+        --font-display: 'Syne', 'SUIT', 'Pretendard', sans-serif;
+        --font-sans: 'SUIT', 'Pretendard', sans-serif;
+      }
+      body[data-font="wanted-sans"] {
+        --font-display: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard', sans-serif;
+        --font-sans: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard', sans-serif;
+      }
+      body[data-font="maruburi-soft"] {
+        --font-display: 'Playfair Display', 'MaruBuri', 'Pretendard', serif;
+        --font-sans: 'Pretendard', sans-serif;
+      }
+      body {
+        font-family: var(--font-sans) !important;
+      }
+      .font-display, h1, h2, h3 {
+        font-family: var(--font-display) !important;
+      }
+
+      /* ⭐️ [리퀴드 실버 크롬 SVG 아이콘 공통 스타일] ⭐️ */
+      .liquid-chrome-icon {
+        filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.55));
+      }
+
+      /* ⭐️ [미술관 스크롤 그라데이션 테마 (Museum Exhibition Scroll-Reactive)] ⭐️ */
+      #museum-ambient-bg,
+      #museum-room-pill {
+        display: none;
+      }
+      body[data-theme="museum-gallery"] #museum-ambient-bg {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        will-change: background;
+      }
+      body[data-theme="museum-gallery"] #museum-room-pill {
+        display: flex;
+      }
+      body[data-theme="museum-gallery"] {
+        --t-bg: #14161A;
+        --t-surface: rgba(16, 18, 22, 0.68);
+        --t-surface-alt: transparent;
+        --t-border: rgba(255, 255, 255, 0.20);
+        --t-text: #F5F6F8;
+        --t-muted: #C4C9D2;
+        --t-accent: #E8ECF2;
+        --t-accent-hover: #FFFFFF;
+        --t-accent-text: #101216;
+        --t-header-bg: rgba(14, 16, 20, 0.62);
+        --t-banner-bg: rgba(10, 11, 14, 0.85);
+        --t-grain: none;
+        --t-glow: none;
+        background-color: #14161A !important;
+        background-image: none !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #portfolio,
+      body[data-theme="museum-gallery"] #web-layout #designer-profile {
+        background-color: transparent !important;
+        background-image: none !important;
+        border-color: rgba(255, 255, 255, 0.14) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout header {
+        background-color: rgba(14, 16, 20, 0.62) !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout header span,
+      body[data-theme="museum-gallery"] #web-layout header a {
+        color: #F5F6F8 !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout header .bg-stone-100 {
+        background-color: rgba(255, 255, 255, 0.10) !important;
+        border-color: rgba(255, 255, 255, 0.24) !important;
+        color: #F1F5F9 !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list > div,
+      body[data-theme="museum-gallery"] #web-layout #designer-profile > div > div {
+        background: linear-gradient(155deg, rgba(20, 22, 27, 0.66) 0%, rgba(12, 14, 18, 0.78) 100%) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.20) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 28px 60px -24px rgba(0, 0, 0, 0.65) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list > div:hover {
+        border-color: rgba(255, 255, 255, 0.38) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #portfolio-section-title,
+      body[data-theme="museum-gallery"] #web-layout #web-profile-name,
+      body[data-theme="museum-gallery"] #web-layout #projects-list h3 {
+        color: #FFFFFF !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #web-portfolio-badge,
+      body[data-theme="museum-gallery"] #web-layout #portfolio-categories-summary,
+      body[data-theme="museum-gallery"] #web-layout #portfolio-categories-summary strong {
+        color: rgba(241, 245, 249, 0.85) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #portfolio .border-stone-300,
+      body[data-theme="museum-gallery"] #web-layout #projects-list .border-stone-200\/70,
+      body[data-theme="museum-gallery"] #web-layout #projects-list .border-stone-200\/80 {
+        border-color: rgba(255, 255, 255, 0.16) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list [id^="card-tag-"],
+      body[data-theme="museum-gallery"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="museum-gallery"] #web-layout #projects-list span.font-bold,
+      body[data-theme="museum-gallery"] #web-layout #projects-list span.font-semibold,
+      body[data-theme="museum-gallery"] #web-layout #designer-profile span,
+      body[data-theme="museum-gallery"] #web-layout #designer-profile strong {
+        color: #F5F7FA !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="museum-gallery"] #web-layout #projects-list span.bg-stone-100,
+      body[data-theme="museum-gallery"] #web-layout #web-profile-software > div,
+      body[data-theme="museum-gallery"] #web-layout #designer-profile .lg\:col-span-5 {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        color: #E8ECF2 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]) {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        color: #F8FAFC !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px -4px rgba(0, 0, 0, 0.45) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover {
+        background: linear-gradient(145deg, #FFFFFF 0%, #D8E0E8 55%, #A6B1BE 100%) !important;
+        border-color: #FFFFFF !important;
+        color: #101216 !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover span {
+        color: #101216 !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #web-profile-education p {
+        color: #D4DAE3 !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #web-profile-software .bg-stone-100 {
+        background-color: rgba(255, 255, 255, 0.14) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout #web-profile-software .bg-stone-900 {
+        background: linear-gradient(90deg, #94A3B8 0%, #FFFFFF 55%, #CBD5E1 100%) !important;
+      }
+      body[data-theme="museum-gallery"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
+      body[data-theme="museum-gallery"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
+      body[data-theme="museum-gallery"] #web-layout #designer-profile button[onclick="generatePDF('portfolio')"] {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.34) !important;
+        color: #FFFFFF !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px -6px rgba(0, 0, 0, 0.55) !important;
+      }
+
+      /* ⭐️ [퐁피두센터 한화 스타일 화이트 뮤지엄 테마 (Pompidou White Museum — 기본)] ⭐️ */
+      body[data-theme="pompidou-white"] {
+        --t-bg: #FFFFFF;
+        --t-surface: #FFFFFF;
+        --t-surface-alt: #FFFFFF;
+        --t-border: #E5E5E5;
+        --t-text: #0A0A0A;
+        --t-muted: #595959;
+        --t-accent: #000000;
+        --t-accent-hover: #262626;
+        --t-accent-text: #FFFFFF;
+        --t-header-bg: rgba(255, 255, 255, 0.98);
+        --t-banner-bg: #FFFFFF;
+        --t-grain: none;
+        --t-glow: none;
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+        color: #0A0A0A !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout > div:first-child {
+        background-color: #FFFFFF !important;
+        color: #555555 !important;
+        border-bottom: 1px solid #EFEFEF !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout > div:first-child span {
+        color: #555555 !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header {
+        background-color: rgba(255, 255, 255, 0.98) !important;
+        border-bottom: 1px solid #EAEAEA !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout section:first-of-type {
+        max-width: 100% !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell {
+        border-radius: 0px !important;
+        border: none !important;
+        box-shadow: none !important;
+        height: 620px;
+      }
+      @media (max-width: 640px) {
+        body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell {
+          height: 480px;
+        }
+      }
+      body[data-theme="pompidou-white"] #web-layout #portfolio,
+      body[data-theme="pompidou-white"] #web-layout #our-space-section,
+      body[data-theme="pompidou-white"] #web-layout #designer-profile {
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+        border-color: #EAEAEA !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #portfolio-section-title,
+      body[data-theme="pompidou-white"] #web-layout #our-space-title {
+        font-size: clamp(2.25rem, 4.2vw, 3.25rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.03em !important;
+        color: #000000 !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #projects-list > div {
+        background: #FFFFFF !important;
+        border: none !important;
+        border-bottom: 1px solid #E5E5E5 !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+        padding-bottom: 2rem;
+        transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #projects-list > div:hover {
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #designer-profile > div > div {
+        background: #FFFFFF !important;
+        border: none !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #designer-profile .lg\:col-span-5 {
+        background: #F8F8F8 !important;
+        border: 1px solid #EAEAEA !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #web-profile-software > div {
+        background: #FFFFFF !important;
+        border: 1px solid #E5E5E5 !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #web-profile-software .bg-stone-900 {
+        background: #000000 !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout button,
+      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
+      body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-badge-"],
+      body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-area-"] {
+        border-radius: 0px !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-badge-"] {
+        background: rgba(0, 0, 0, 0.78) !important;
+        border: none !important;
+        color: #FFFFFF !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-area-"],
+      body[data-theme="pompidou-white"] #web-layout #projects-list span.bg-stone-100 {
+        background: #F5F5F5 !important;
+        border: 1px solid #E2E2E2 !important;
+        color: #111111 !important;
+      }
+      /* 퐁피두 시그니처 블랙 바 버튼 */
+      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
+      body[data-theme="pompidou-white"] #web-layout button[onclick*="openModal"][onclick*="'render'"],
+      body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"],
+      body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('resume')"] {
+        background: #000000 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #000000 !important;
+        border-left: 4px solid #000000 !important;
+        transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):hover,
+      body[data-theme="pompidou-white"] #web-layout button[onclick*="openModal"][onclick*="'render'"]:hover,
+      body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"]:hover,
+      body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('resume')"]:hover {
+        background: #262626 !important;
+        border-color: #262626 !important;
+        transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
+      body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
+      body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('portfolio')"],
+      body[data-theme="pompidou-white"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]) {
+        background: #FFFFFF !important;
+        border: 1px solid #D4D4D4 !important;
+        color: #111111 !important;
+        transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):hover,
+      body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"]:hover,
+      body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('portfolio')"]:hover,
+      body[data-theme="pompidou-white"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover {
+        background: #000000 !important;
+        border-color: #000000 !important;
+        color: #FFFFFF !important;
+        transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout button[onclick="openHeroCurrentModal()"] {
+        background: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid #FFFFFF !important;
+        color: #000000 !important;
+        transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout button[onclick="openHeroCurrentModal()"]:hover {
+        background: #000000 !important;
+        color: #FFFFFF !important;
+      }
+
       /* ⭐️ [상단 풀사이즈 히어로 렌더링 스크롤 쇼케이스] ⭐️ */
       .no-scrollbar::-webkit-scrollbar {
         display: none;
@@ -347,7 +1130,7 @@
       body > *:not(#print-area) {
         display: none !important;
       }
-      #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { 
+      #web-layout, #museum-ambient-bg, #museum-room-pill, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { 
         display: none !important; 
       }
       #print-area {
@@ -360,7 +1143,36 @@
     }
   </style>
 </head>
-<body data-theme="brushed-silver" class="bg-[#F9F9F8] text-stone-900 antialiased font-sans pb-24">
+<body data-theme="pompidou-white" data-font="pretendard-clean" class="bg-white text-stone-900 antialiased font-sans pb-16">
+
+  <!-- ⭐️ [미술관 전시실 스크롤 연동 그라데이션 배경 & 현재 전시실 인디케이터] ⭐️ -->
+  <div id="museum-ambient-bg" aria-hidden="true"></div>
+  <div id="museum-room-pill" class="hidden md:flex fixed bottom-5 left-5 z-30 pointer-events-none items-center gap-2.5 px-3.5 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white/90 shadow-lg transition-all duration-500">
+    <span id="museum-room-dot" class="w-2.5 h-2.5 rounded-full border border-white/50 shrink-0" style="background:#D8D0C5;"></span>
+    <span id="museum-room-label" class="tracking-wider">EXHIBITION · GALLERY ENTRANCE</span>
+  </div>
+
+  <!-- ⭐️ [전역 리퀴드 실버 크롬 SVG 그라데이션 정의] ⭐️ -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <linearGradient id="liquid-chrome-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="18%" stop-color="#D4DBE3"/>
+        <stop offset="36%" stop-color="#4A515B"/>
+        <stop offset="52%" stop-color="#F8FAFC"/>
+        <stop offset="72%" stop-color="#272C33"/>
+        <stop offset="88%" stop-color="#E4E9EF"/>
+        <stop offset="100%" stop-color="#76808C"/>
+      </linearGradient>
+      <radialGradient id="liquid-chrome-orb" cx="32%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="28%" stop-color="#DCE2E9"/>
+        <stop offset="58%" stop-color="#565E68"/>
+        <stop offset="82%" stop-color="#1E2228"/>
+        <stop offset="100%" stop-color="#BFC8D2"/>
+      </radialGradient>
+    </defs>
+  </svg>
 
   <!-- ========================================== -->
   <!-- ⭐️ 웹 전용 레이아웃 (인쇄 시 완전히 소멸) ⭐️ -->
@@ -385,8 +1197,7 @@
       <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
         <div class="flex flex-col">
           <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="onSecretLogoClick()" title="KD Portfolio">
-            <span class="w-3 h-3 bg-stone-900"></span>
-            <span class="text-xl sm:text-2xl font-bold tracking-tight text-stone-950 font-display">
+            <span class="text-2xl sm:text-[26px] font-semibold tracking-[0.08em] text-stone-950 font-display">
               PORTFOLIO
             </span>
             <span class="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-stone-100 text-stone-800 border border-stone-300 font-bold">
@@ -457,9 +1268,9 @@
           <!-- JS 동적 렌더링 -->
         </div>
 
-        <!-- 텍스트 가독성을 위한 은은한 다크 그라데이션 오버레이 -->
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/82 via-black/48 to-black/15"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25"></div>
+        <!-- 밝고 화사한 미술관 채광 느낌의 최소 하단 가독성 오버레이 -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/38 via-transparent to-white/15"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/58 via-black/18 to-transparent"></div>
 
         <!-- 상단 컨트롤 바: 배지 + 스크롤 화살표/일시정지/인디케이터 -->
         <div class="absolute top-4 left-4 right-4 sm:top-6 sm:left-8 sm:right-8 flex flex-wrap items-center justify-between gap-3 z-20 pointer-events-none">
@@ -471,7 +1282,7 @@
           <div class="pointer-events-auto flex items-center gap-1.5 bg-black/55 backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1 text-white text-[11px] font-mono">
             <span id="hero-slide-caption" class="hidden md:inline max-w-[190px] truncate text-stone-200 px-1.5"></span>
             <button type="button" onclick="scrollHeroSlide(-1)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center cursor-pointer" title="이전 렌더링">◀</button>
-            <span id="hero-slide-counter" class="px-1 font-bold">1 / 8</span>
+            <span id="hero-slide-counter" class="px-1 font-bold">1 / 16</span>
             <button type="button" onclick="scrollHeroSlide(1)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center cursor-pointer" title="다음 렌더링">▶</button>
             <button type="button" id="hero-marquee-toggle-btn" onclick="toggleHeroMarquee()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] cursor-pointer">⏸</button>
           </div>
@@ -505,7 +1316,7 @@
                   type="button"
                   class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 shadow-md cursor-pointer rounded-xl"
                 >
-                  <span>🔍 현재 작품 상세 보기</span>
+                  <span>현재 작품 상세 보기</span>
                 </button>
 
                 <button
@@ -539,10 +1350,43 @@
                 </button>
               </div>
 
-              <!-- ⭐️ [실버 스틸 테마 옵션 선택기 (관리자 편집 모드 전용)] ⭐️ -->
+              <!-- ⭐️ [배경 질감 & 스틸 테마 옵션 선택기 (관리자 편집 모드 전용)] ⭐️ -->
               <div class="editor-only pt-1">
                 <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-white/92 backdrop-blur-md border border-stone-300 rounded-xl shadow-md text-[11px] font-mono">
-                  <span class="px-1.5 font-bold text-stone-700">🔩 스틸 테마:</span>
+                  <span class="px-1.5 font-bold text-stone-700">배경 테마:</span>
+                  <button type="button" onclick="setPortfolioTheme('pompidou-white')" data-theme-opt="pompidou-white" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white border-2 border-black"></span>
+                    <span>퐁피두 화이트</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('museum-gallery')" data-theme-opt="museum-gallery" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#D8CBB8] via-[#4D3424] to-[#2C333D] border border-stone-400"></span>
+                    <span>미술관 그라데이션</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('black-watercolor')" data-theme-opt="black-watercolor" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#525862] via-[#1B1E23] to-[#08090B] border border-stone-400"></span>
+                    <span>블랙 수채화</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('raw-steel')" data-theme-opt="raw-steel" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#F3F5F7] via-[#9AA1A8] to-[#3B4046] border border-stone-500"></span>
+                    <span>리얼 엠보스 스틸</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('frosted-mist')" data-theme-opt="frosted-mist" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B9B9B6] border border-stone-500"></span>
+                    <span>프로스트 미스트</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('reeded-glass')" data-theme-opt="reeded-glass" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#C9D2DC] border border-stone-500"></span>
+                    <span>모루유리 실버</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('warm-plaster')" data-theme-opt="warm-plaster" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D8D1C5] border border-stone-500"></span>
+                    <span>웜 미스트 스톤</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('smoked-glass')" data-theme-opt="smoked-glass" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#252930] border border-stone-400"></span>
+                    <span>스모크 글래스</span>
+                  </button>
+                  <span class="text-stone-300 px-0.5">|</span>
                   <button type="button" onclick="setPortfolioTheme('brushed-silver')" data-theme-opt="brushed-silver" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
                     <span class="w-2.5 h-2.5 rounded-full bg-[#C3CBD4] border border-stone-500"></span>
                     <span>브러시드 실버</span>
@@ -559,6 +1403,17 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-[#D4CFC7] border border-[#55524C]"></span>
                     <span>샴페인 스틸</span>
                   </button>
+                </div>
+
+                <!-- ⭐️ [요즘 인기있는 폰트 6종 실시간 선택기] ⭐️ -->
+                <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 mt-1.5 bg-white/92 backdrop-blur-md border border-stone-300 rounded-xl shadow-md text-[11px]">
+                  <span class="px-1.5 font-mono font-bold text-stone-700">인기 폰트:</span>
+                  <button type="button" onclick="setPortfolioFont('pretendard-clean')" data-font-opt="pretendard-clean" style="font-family:'Plus Jakarta Sans','Pretendard',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">프리텐다드 모던</button>
+                  <button type="button" onclick="setPortfolioFont('suit-neo')" data-font-opt="suit-neo" style="font-family:'Outfit','SUIT',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">수트 네오</button>
+                  <button type="button" onclick="setPortfolioFont('space-grotesk')" data-font-opt="space-grotesk" style="font-family:'Space Grotesk','Pretendard',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">스페이스 아키텍처</button>
+                  <button type="button" onclick="setPortfolioFont('syne-studio')" data-font-opt="syne-studio" style="font-family:'Syne','SUIT',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">시네 에디토리얼</button>
+                  <button type="button" onclick="setPortfolioFont('wanted-sans')" data-font-opt="wanted-sans" style="font-family:'Wanted Sans Variable','Wanted Sans',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">원티드 산스</button>
+                  <button type="button" onclick="setPortfolioFont('maruburi-soft')" data-font-opt="maruburi-soft" style="font-family:'Playfair Display','MaruBuri',serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">마루부리 모던명조</button>
                 </div>
               </div>
             </div>
@@ -614,15 +1469,27 @@
       </div>
     </section>
 
+    <!-- ⭐️ [Our Space: 퐁피두 스타일 3열 공간 아카이브 요약] ⭐️ -->
+    <section id="our-space-section" class="py-16 sm:py-20 bg-white border-t border-stone-200">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
+        <div class="flex items-end justify-between gap-4">
+          <h2 id="our-space-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-950 font-display">
+            Our Space
+          </h2>
+          <span class="text-xs font-mono text-stone-400 uppercase tracking-widest hidden sm:inline">03 SPATIAL ARCHIVES</span>
+        </div>
+        <div id="our-space-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+    </section>
+
     <!-- 신입 디자이너 프로필 & 서류 다운로드 섹션 -->
     <section id="designer-profile" class="py-20 bg-white border-t border-b border-stone-200">
       <div class="max-w-7xl mx-auto px-6 sm:px-8">
         <div class="bg-stone-50 p-8 sm:p-12 border border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="flex items-center gap-4 sm:gap-5">
-              <div class="w-20 h-24 sm:w-24 sm:h-28 shrink-0 rounded-xl overflow-hidden border border-stone-300 shadow-sm bg-stone-200">
-                <img id="web-profile-photo" src="data:image/jpeg;base64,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" alt="이수영 증명사진" class="w-full h-full object-cover object-top" />
-              </div>
               <div class="space-y-1.5 min-w-0">
                 <div class="inline-flex items-center gap-2 text-xs font-mono uppercase text-stone-500">
                   <span class="w-2 h-2 bg-stone-900"></span>
@@ -711,6 +1578,29 @@
         </div>
       </div>
     </section>
+
+    <!-- ⭐️ [퐁피두 스타일 미니멀 미술관 푸터] ⭐️ -->
+    <footer id="pompidou-footer" class="bg-white border-t border-stone-200 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8">
+        <div class="space-y-3 text-xs text-stone-500">
+          <p class="text-base font-bold text-stone-950 font-display tracking-tight">이수영 실내건축 포트폴리오</p>
+          <p class="font-mono leading-relaxed">
+            경기도 의정부시 · 010-9243-3610 · qka050@gmail.com<br />
+            Junior Interior Architect &amp; Spatial Designer · Selected Works 2026
+          </p>
+        </div>
+        <div class="flex items-end gap-4">
+          <a href="#" class="px-3.5 py-1.5 bg-black text-white text-[11px] font-mono font-semibold tracking-wider uppercase hover:bg-stone-800 transition-colors">TOP ↑</a>
+          <div class="flex items-end gap-1 h-10" aria-hidden="true">
+            <span class="w-1.5 h-2.5 bg-black"></span>
+            <span class="w-1.5 h-4 bg-black"></span>
+            <span class="w-1.5 h-6 bg-black"></span>
+            <span class="w-1.5 h-8 bg-black"></span>
+            <span class="w-1.5 h-10 bg-black"></span>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- ======================================================== -->
@@ -763,7 +1653,7 @@
                 class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer"
                 title="3D 렌더 투시도 구역으로 이동"
               >
-                <span>🖼️ 3D</span>
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>3D</span>
                 <span id="modal-badge-count-3d" class="text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono">2컷</span>
               </button>
               <button 
@@ -773,7 +1663,7 @@
                 class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer"
                 title="2D CAD 실시도면 구역으로 이동"
               >
-                <span>📐 2D</span>
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><line x1="12" y1="3" x2="12" y2="12"/><line x1="3" y1="13" x2="9" y2="13"/></svg>2D</span>
                 <span id="modal-badge-count-2d" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">3종</span>
               </button>
             </div>
@@ -1982,8 +2872,40 @@
                 </div>
               </div>
               <div class="pt-3 border-t border-stone-100 space-y-2">
-                <label class="block font-mono text-stone-700 font-bold">🔩 실버 스틸 디자인 테마 선택:</label>
+                <label class="block font-mono text-stone-700 font-bold">프로스트 미스트 &amp; 실버 스틸 테마 선택:</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+                  <button type="button" onclick="setPortfolioTheme('pompidou-white')" data-theme-opt="pompidou-white" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-white border-2 border-black inline-block"></span>퐁피두 화이트</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">순백 미술관·볼드 블랙 타이포</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('museum-gallery')" data-theme-opt="museum-gallery" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-gradient-to-br from-[#D8CBB8] via-[#4D3424] to-[#2C333D] border border-stone-400 inline-block"></span>미술관 그라데이션</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">작품 색채 연동 스크롤 전환</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('black-watercolor')" data-theme-opt="black-watercolor" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-gradient-to-br from-[#525862] via-[#1B1E23] to-[#08090B] border border-stone-400 inline-block"></span>블랙 수채화</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">먹빛 잉크 번짐·크롬 실버</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('raw-steel')" data-theme-opt="raw-steel" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-gradient-to-br from-[#F3F5F7] via-[#9AA1A8] to-[#3B4046] border border-stone-500 inline-block"></span>리얼 엠보스 스틸</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">브러시드 알루미늄 질감</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('frosted-mist')" data-theme-opt="frosted-mist" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-[#B9B9B6] border border-stone-500 inline-block"></span>프로스트 미스트</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">원본 안개·불투명 질감</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('reeded-glass')" data-theme-opt="reeded-glass" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-[#C9D2DC] border border-stone-500 inline-block"></span>모루유리 실버</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">세로 유리 굴절·쿨톤</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('warm-plaster')" data-theme-opt="warm-plaster" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-[#D8D1C5] border border-stone-500 inline-block"></span>웜 미스트 스톤</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">따뜻한 회벽·석재 베일</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioTheme('smoked-glass')" data-theme-opt="smoked-glass" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-[#252930] border border-stone-400 inline-block"></span>스모크 글래스</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">다크 반투명 안개 유리</span>
+                  </button>
                   <button type="button" onclick="setPortfolioTheme('brushed-silver')" data-theme-opt="brushed-silver" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
                     <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-[#C3CBD4] border border-stone-500 inline-block"></span>브러시드 실버</span>
                     <span class="text-[10px] text-stone-500 block mt-0.5">새틴 스테인리스 톤</span>
@@ -1999,6 +2921,35 @@
                   <button type="button" onclick="setPortfolioTheme('champagne-steel')" data-theme-opt="champagne-steel" class="theme-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
                     <span class="flex items-center gap-1.5 font-bold text-stone-900"><span class="w-3 h-3 rounded-full bg-[#D4CFC7] border border-[#55524C] inline-block"></span>샴페인 스틸</span>
                     <span class="text-[10px] text-stone-500 block mt-0.5">웜 니켈·헤어라인</span>
+                  </button>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-stone-100 space-y-2">
+                <label class="block font-mono text-stone-700 font-bold">요즘 인기있는 트렌디 폰트 6종 선택 (클릭 시 실시간 미리보기):</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                  <button type="button" onclick="setPortfolioFont('pretendard-clean')" data-font-opt="pretendard-clean" style="font-family:'Plus Jakarta Sans','Pretendard',sans-serif" class="font-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="font-bold text-stone-900 block">프리텐다드 모던</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">애플·무신사 스타일 깔끔한 산세리프</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioFont('suit-neo')" data-font-opt="suit-neo" style="font-family:'Outfit','SUIT',sans-serif" class="font-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="font-bold text-stone-900 block">수트 네오 (SUIT)</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">기하학적 디자인 스튜디오 감성</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioFont('space-grotesk')" data-font-opt="space-grotesk" style="font-family:'Space Grotesk','Pretendard',sans-serif" class="font-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="font-bold text-stone-900 block">스페이스 아키텍처</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">현대 건축·테크니컬 영문 포인트</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioFont('syne-studio')" data-font-opt="syne-studio" style="font-family:'Syne','SUIT',sans-serif" class="font-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="font-bold text-stone-900 block">시네 에디토리얼</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">감각적 패션·팝업 아트워크 영문</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioFont('wanted-sans')" data-font-opt="wanted-sans" style="font-family:'Wanted Sans Variable','Wanted Sans',sans-serif" class="font-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="font-bold text-stone-900 block">원티드 산스</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">세련되고 단정한 포트폴리오 인기 1위</span>
+                  </button>
+                  <button type="button" onclick="setPortfolioFont('maruburi-soft')" data-font-opt="maruburi-soft" style="font-family:'Playfair Display','MaruBuri',serif" class="font-opt-btn p-2.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-stone-900 text-left cursor-pointer transition-all">
+                    <span class="font-bold text-stone-900 block">마루부리 모던명조</span>
+                    <span class="text-[10px] text-stone-500 block mt-0.5">부드럽고 세련된 현대 매거진 명조</span>
                   </button>
                 </div>
               </div>
@@ -2172,9 +3123,10 @@
   "heroTitleLine1": "Logic in Design,",
   "heroTitleLine2": "Precision in Drafting.",
   "heroDesc": "신입 실내건축 디자이너 이수영의 입사지원 포트폴리오입니다.\n공간 기획 논리부터 정밀 2D CAD 실시도면, 3D 실시간 렌더링 및 디테일로 완성한 프로젝트를 확인하세요.",
-  "projectSectionTitle": "Selected Masterpieces",
-  "projectSectionBadge": "Core Works",
-  "theme": "brushed-silver"
+  "projectSectionTitle": "Exhibitions",
+  "projectSectionBadge": "Selected Works",
+  "theme": "pompidou-white",
+  "font": "pretendard-clean"
 };
 
     let RESUME_DATA = JSON.parse(JSON.stringify(DEFAULT_RESUME_DATA));
@@ -2190,7 +3142,7 @@
     "categoryName": "상업 · 패션 리테일",
     "title": "여성의류 복합 매장",
     "designer": "이수영",
-    "year": "작업기간: -",
+    "year": "작업시간 32시간",
     "area": "63.88㎡ (19.32py)",
     "location": "여성의류 복합 리테일 공간 기획",
     "tools": [
@@ -2213,17 +3165,31 @@
     "renders": [
       {
         "id": "r1",
-        "title": "3D 여성의류 복합 매장 메인 뷰",
-        "desc": "여성의류 복합 매장의 전체 분위기 및 메인 디스플레이 존을 표현한 투시도입니다. (본인 렌더 이미지로 교체해 주세요.)",
-        "image": "assets/renders/residence_render_01.jpg",
-        "isCustom": false
+        "title": "3D 여성의류 복합 매장 전면 쇼윈도 & 라운지 뷰",
+        "desc": "전면 통유리 채광과 원형 대리석 마네킹 좌대, 곡선형 블랙 레더 소파, 벽면 의류 행거 및 슈즈 디스플레이가 조화된 입구 메인 뷰입니다.",
+        "image": "assets/user_drawings/fashion_render_01.jpg",
+        "isCustom": true
       },
       {
         "id": "r2",
-        "title": "3D 피팅룸 & 라운지 서브 뷰",
-        "desc": "피팅룸 및 고객 휴게 라운지 구역의 마감재와 조명 연출을 시각화한 컷입니다. (본인 렌더 이미지로 교체해 주세요.)",
-        "image": "assets/renders/residence_render_02.jpg",
-        "isCustom": false
+        "title": "3D 중앙 원형 링 조명 & 메인 홀 전체 뷰",
+        "desc": "천장 3연속 원형 링 조명과 대리석 패턴 바닥, 마네킹 디스플레이, 의류 행거, 백·액세서리 진열장 및 카운터까지 한눈에 담은 홀 메인 투시도입니다.",
+        "image": "assets/user_drawings/fashion_render_02.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r3",
+        "title": "3D 피팅룸 입구 & 비정형 전신 거울 라운지 뷰",
+        "desc": "비정형 디자인 거울과 패턴 러그, 프라이빗 피팅룸(2실), 대리석 원형 마네킹 테이블과 카운터가 어우러진 후면 라운지 뷰입니다.",
+        "image": "assets/user_drawings/fashion_render_03.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r4",
+        "title": "3D 대리석 카운터 & 피팅룸·백 진열장 상세 뷰",
+        "desc": "대리석 카운터와 블랙 하이그로시 가방 진열장, 피팅룸 내부 거울·옷걸이 디테일을 담아낸 공간 컷입니다.",
+        "image": "assets/user_drawings/fashion_render_04.jpg",
+        "isCustom": true
       }
     ],
     "drawings": [
@@ -2281,7 +3247,7 @@
     "categoryName": "상업 · F&B & 문화공간",
     "title": "뮤직 북카페",
     "designer": "이수영",
-    "year": "작업기간: -",
+    "year": "작업시간 36시간",
     "area": "67.80㎡ (20.51py)",
     "location": "음악과 독서가 공존하는 복합 문화 카페",
     "tools": [
@@ -2297,24 +3263,39 @@
       "매입 다운라이트, 라인 조명, 원형 시스템 에어컨 및 디퓨저 정밀 천장(RCP) 배치"
     ],
     "materials": [
-      "Wood Finish",
-      "Acoustic Carpet Finish",
-      "Recessed Downlight & Line LED"
+      "Glass Block Illuminated Bar",
+      "Walnut & Wood Ceiling",
+      "Acoustic Navy Carpet",
+      "Line & Pendant LED"
     ],
     "renders": [
       {
         "id": "r1",
-        "title": "3D 뮤직 북카페 메인 라운지 뷰",
-        "desc": "대형 서가 월과 리스닝 라운지 좌석의 개방감 및 따뜻한 목재 톤을 시각화한 투시도입니다. (본인 렌더 이미지로 교체해 주세요.)",
-        "image": "assets/renders/office_render_01.jpg",
-        "isCustom": false
+        "title": "3D 뮤직 북카페 창가 좌석 & 유리블록 바 메인 뷰",
+        "desc": "전면 통창 채광과 우드 천장·라인 조명, 유리블록 간접조명 바 카운터, 케인 체어 좌석 및 중앙 계단식 북 디스플레이가 어우러진 메인 투시도입니다.",
+        "image": "assets/user_drawings/music_cafe_render_01.jpg",
+        "isCustom": true
       },
       {
         "id": "r2",
-        "title": "3D 바 카운터 & 리스닝 존 뷰",
-        "desc": "음료 바 카운터와 1인 집중 청음·독서 좌석 구역의 조도 연출을 담은 컷입니다. (본인 렌더 이미지로 교체해 주세요.)",
-        "image": "assets/renders/office_render_02.jpg",
-        "isCustom": false
+        "title": "3D 유리블록 에스프레소 바 & LP 바이닐 월 뷰",
+        "desc": "따뜻한 백라이트가 투과되는 유리블록 바 카운터와 우드 상판, 벽면 LP 레코드 진열장, 리니어·글로브 펜던트 조명을 담아낸 바 존 상세 뷰입니다.",
+        "image": "assets/user_drawings/music_cafe_render_02.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r3",
+        "title": "3D 중앙 계단식 서가 & 블랙 레더 리스닝 라운지 뷰",
+        "desc": "간접 조명이 매립된 월넛 계단식 책 진열 공간과 블랙 레더 소파 좌석, 스피커·바이닐 월 및 출입구 동선이 어우러진 라운지 뷰입니다.",
+        "image": "assets/user_drawings/music_cafe_render_03.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r4",
+        "title": "3D 대형 스크린 리스닝룸 & 북 디스플레이 전체 뷰",
+        "desc": "대형 프로젝션 스크린과 플로어 스탠딩 스피커, 블랙 레더 청음 좌석, 중앙 북 디스플레이와 우드 천장·라인 조명이 조화된 리스닝룸 메인 뷰입니다.",
+        "image": "assets/user_drawings/music_cafe_render_04.jpg",
+        "isCustom": true
       }
     ],
     "drawings": [
@@ -2372,8 +3353,8 @@
     "categoryName": "상업 · 브랜드 팝업",
     "title": "향수 팝업 스토어",
     "designer": "이수영",
-    "year": "작업기간: -",
-    "area": "-",
+    "year": "작업시간 40시간",
+    "area": "209.29㎡ (63.31py)",
     "location": "브랜드 경험 중심의 프래그런스 팝업 공간",
     "tools": [
       "AutoCAD",
@@ -2381,28 +3362,74 @@
       "D5 Render",
       "AI 활용 렌더링"
     ],
-    "concept": "향수 팝업 스토어 공간 설계 프로젝트입니다. (추후 설계 콘셉트, 평수, 작업기간, 실제 도면·투시도 이미지를 입력해 주세요.)",
+    "concept": "브러시드 스테인리스 스틸과 노출 콘크리트, 블랙 마블, 유리 루버 파티션을 결합한 모노톤 하이엔드 '향수 팝업 스토어' 프로젝트입니다. 중앙 원형 시향 아일랜드와 플랜테리어, 대형 향수·캔들 오브제 포토존, 블랙 마블 육각 단차 디스플레이, 시향 상담 라운지, 곡면 메탈 카운터까지 오감으로 브랜드를 체험하는 몰입형 순환 동선과 스포트·라인 조명 연출을 8컷의 3D 렌더링으로 완성했습니다.",
     "features": [
-      "공간 조닝 및 동선 계획 (추후 작성 예정)",
-      "조명 및 마감재 계획 (추후 작성 예정)"
+      "중앙 브러시드 스틸 원형 시향 아일랜드-블랙 마블 육각 디스플레이-상담 테이블-곡면 카운터 순환 동선",
+      "초대형 향수 보틀·캔들 오브제와 자연 이끼(바이오필릭) 연출을 대비시킨 포토존 기획",
+      "미러 천장, 스포트 트랙 조명, 백라이트 제품 진열장을 활용한 극적인 메탈릭 조도 연출"
     ],
     "materials": [
-      "추후 입력 예정"
+      "Brushed Stainless Steel",
+      "Exposed Concrete",
+      "Black Marble Pedestal",
+      "Glass Louver & Mirror Ceiling"
     ],
     "renders": [
       {
         "id": "r1",
-        "title": "3D 향수 팝업 스토어 메인 뷰",
-        "desc": "중앙 시향 테이블과 브랜드 월, 제품 디스플레이 존이 어우러진 팝업 스토어 전체 뷰입니다. (본인 렌더 이미지로 교체해 주세요.)",
-        "image": "assets/renders/furniture_render_01.jpg",
-        "isCustom": false
+        "title": "3D 향수 팝업 스토어 메인 아일랜드 뷰",
+        "desc": "브러시드 스테인리스 원형 시향 아일랜드와 중앙 플랜테리어, 미러 천장, 유리 루버 파티션, 대형 브랜드 비주얼 월이 어우러진 메인 투시도입니다.",
+        "image": "assets/user_drawings/perfume_render_01.jpg",
+        "isCustom": true
       },
       {
         "id": "r2",
-        "title": "3D 시향 테이블 & 디스플레이 상세 뷰",
-        "desc": "향수 보틀과 시향 오브제, 디스플레이 집기의 조명·질감 디테일을 포착한 컷입니다. (본인 렌더 이미지로 교체해 주세요.)",
-        "image": "assets/renders/furniture_render_02.jpg",
-        "isCustom": false
+        "title": "3D 고객 체험 시향 라운지 뷰 (People View)",
+        "desc": "실제 방문객이 중앙 시향 아일랜드와 블랙 마블 디스플레이 존을 체험하는 공간 스케일과 동선 흐름을 시각화한 컷입니다.",
+        "image": "assets/user_drawings/perfume_render_02.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r3",
+        "title": "3D 시향 상담 테이블 & 벽면 디스플레이 존",
+        "desc": "블랙 대리석 시향 상담 테이블과 간접 조명이 매립된 벽면 제품 진열장, 스테인리스 스포트 트랙 조명을 담은 뷰입니다.",
+        "image": "assets/user_drawings/perfume_render_03.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r4",
+        "title": "3D 대형 보틀 오브제 포토존 & 시향 테이블",
+        "desc": "초대형 향수 보틀·캔들 오브제와 스모크 그래픽 월, 조형적인 곡선 메탈 시향 테이블을 중심으로 연출한 포토존 투시도입니다.",
+        "image": "assets/user_drawings/perfume_render_04.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r5",
+        "title": "3D 블랙 마블 육각 단차 디스플레이 존",
+        "desc": "높낮이가 다른 블랙 대리석 육각 좌대 위에 향수 보틀을 입체적으로 배치하고, 모노톤 아트월과 원형 펜던트 트랙 조명으로 연출한 전시 존입니다.",
+        "image": "assets/user_drawings/perfume_render_05.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r6",
+        "title": "3D 바이오필릭 오브제 & 이끼 연출 포토존",
+        "desc": "거친 노출 콘크리트 벽면과 천장 라인 조명 아래, 자연 이끼·식재와 대형 향수·캔들 오브제를 대비시켜 브랜드 무드를 극대화한 포토존 상세 뷰입니다.",
+        "image": "assets/user_drawings/perfume_render_06.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r7",
+        "title": "3D 브러시드 스틸 카운터 & 제품 진열 월",
+        "desc": "곡면 헤어라인 스테인리스 카운터, 미니멀 리니어 펜던트 조명, 백라이트 제품 진열장이 조화를 이루는 리셉션·결제 공간 뷰입니다.",
+        "image": "assets/user_drawings/perfume_render_07.jpg",
+        "isCustom": true
+      },
+      {
+        "id": "r8",
+        "title": "3D 모노톤 아트월 & 블랙 마블 좌대 정면 뷰",
+        "desc": "대형 모노톤 웨이브 아트월과 곡선형 펜던트 트랙 조명 아래, 다단 블랙 대리석 육각 좌대에 향수·캔들 오브제를 대칭 구성한 정면 디스플레이 뷰입니다.",
+        "image": "assets/user_drawings/perfume_render_08.jpg",
+        "isCustom": true
       }
     ],
     "drawings": [
@@ -2410,11 +3437,11 @@
         "id": "floor",
         "key": "floor",
         "title": "01. 평면도 (Floor Plan)",
-        "scale": "S = 1:50",
-        "desc": "포토존, 중앙 시향 아일랜드 테이블, 제품 진열대 및 고객 체험 동선 평면 계획",
-        "image": "assets/cad/p4_floor.svg?v=6",
+        "scale": "S = 1:100",
+        "desc": "26,100×14,500mm(메인 홀 209.29㎡ / 63.31py, 체험공간 45.82㎡, 직원휴게공간 11.22㎡) 규모에 브랜드 전시공간, 육각 쇼케이스, 중앙 원형 시향 아일랜드, 체험 상담실, 진열공간 및 카운터 동선을 계획한 평면도입니다. (바닥 화강석 마감)",
+        "image": "assets/user_drawings/perfume_floor_plan.jpg",
         "enabled": true,
-        "isCustom": false,
+        "isCustom": true,
         "isDefault": true
       },
       {
@@ -2522,8 +3549,13 @@
       return items;
     }
 
+    // ⭐️ [도면 아이콘 제거 — 타이포그래피 전용] ⭐️
+    function getArchDrawingSvg(key) {
+      return '';
+    }
+
     // ========================================================
-    // ⭐️ [프로젝트 목록 메인 렌더링 (동적 도면 & 다중 렌더 반영)] ⭐️
+    // ⭐️ [프로젝트 목록 메인 렌더링 (상단 풀와이드 대형 작품 + 하단 상세 정보)] ⭐️
     // ========================================================
     function renderProjects() {
       const listEl = document.getElementById('projects-list');
@@ -2534,172 +3566,152 @@
         const rendersCount = p.renders ? p.renders.length : 1;
 
         return `
-        <div class="bg-white border border-stone-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all hover:border-stone-400">
+        <div data-project-card-id="${p.id}" class="bg-white border border-stone-200 shadow-sm overflow-hidden flex flex-col transition-all hover:border-stone-400">
+          <!-- 상단: 100% 풀와이드 대형 3D 렌더링 작품 (미술관 대형 액자 비율) -->
           <div 
             onclick="openModal('${p.id}', 'render', 0)"
-            class="lg:col-span-7 relative aspect-[16/10] bg-stone-950 cursor-pointer group overflow-hidden"
+            class="w-full relative aspect-[16/10] sm:aspect-[16/9] lg:h-[580px] bg-stone-950 cursor-pointer group overflow-hidden"
           >
             <img
               src="${thumb}"
               alt="${p.title}"
-              class="w-full h-full object-cover transition-all duration-700 ease-out sm:group-hover:opacity-30 sm:group-hover:scale-103"
+              class="w-full h-full object-cover transition-all duration-700 ease-out sm:group-hover:opacity-20 sm:group-hover:scale-103"
             />
             ${hoverDrawing ? `
-              <div class="hidden sm:flex absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-white items-center justify-center p-2 border-2 border-stone-900 shadow-inner">
+              <div class="hidden sm:flex absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-white items-center justify-center p-4 border-2 border-stone-900 shadow-inner">
                 <img 
                   src="${hoverDrawing.image}" 
                   alt="도면 투과 미리보기"
                   class="w-full h-full object-contain"
                 />
                 <span class="absolute bottom-4 right-4 px-3 py-1 text-[11px] uppercase font-mono tracking-widest bg-stone-950 text-white border border-stone-800 font-bold shadow-md">
-                  📐 국가표준 도면 투과 (${hoverDrawing.title.split(' ')[0]} ${hoverDrawing.title.split(' ')[1] || ''})
+                  CAD PREVIEW · ${hoverDrawing.title.split(' ')[1] || hoverDrawing.title}
                 </span>
               </div>
             ` : ''}
 
-            <!-- ⭐️ 이미지 위 단정한 단일 배지: 프로젝트 번호 & 분류 (불필요 배지 전면 제거) ⭐️ -->
-            <div class="absolute top-3 left-3 z-10 pointer-events-none">
-              <span id="card-badge-${p.id}" class="px-2.5 py-1 text-[11px] sm:text-xs font-mono font-semibold uppercase bg-stone-950/90 backdrop-blur-md text-stone-100 shadow-md pointer-events-auto">
+            <!-- ⭐️ 이미지 위 단정한 단일 배지 (좌측 상단 1개 유지) ⭐️ -->
+            <div class="absolute top-4 left-4 z-10 pointer-events-none">
+              <span id="card-badge-${p.id}" class="px-3.5 py-1.5 text-[11px] sm:text-xs font-mono font-semibold uppercase bg-stone-950/88 backdrop-blur-md text-stone-100 shadow-md pointer-events-auto">
                 ${p.number} · ${p.categoryName}
               </span>
             </div>
           </div>
 
-          <div class="lg:col-span-5 p-5 sm:p-10 flex flex-col justify-between space-y-5 sm:space-y-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-mono text-stone-500 border-b border-stone-100 pb-2">
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                  <span class="px-2 py-0.5 bg-stone-900 text-white font-mono font-bold text-[11px] shadow-sm shrink-0">
-                    순서 #0${idx + 1}
-                  </span>
-                  <span class="text-xs font-mono text-stone-500 font-semibold shrink-0">${p.number}</span>
-                  <span class="text-stone-300">·</span>
-                  <span id="card-tag-${p.id}" class="text-stone-700 font-semibold truncate max-w-[140px] sm:max-w-none">${p.categoryName}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span id="card-area-${p.id}" class="px-2 py-0.5 bg-stone-100 border border-stone-300 text-stone-900 font-bold text-[11px] shadow-2xs">
-                    📐 ${p.area}
-                  </span>
-                  <span class="shrink-0 text-stone-500">${p.year}</span>
-                </div>
+          <!-- 하단: 작품 아래에 단정하게 배치되는 상세 설명 · 도면 · 액션 -->
+          <div class="p-6 sm:p-8 space-y-5">
+            <!-- 상단 메타 바: 번호 · 분류 · 면적 · 작업시간 -->
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-mono text-stone-500 border-b border-stone-200/70 pb-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 bg-stone-900 text-white font-mono font-bold text-[10px] shadow-sm shrink-0 rounded">
+                  0${idx + 1}
+                </span>
+                <span id="card-tag-${p.id}" class="text-stone-700 font-semibold">${p.categoryName}</span>
+                <span class="text-stone-400">·</span>
+                <span class="text-[11px] text-stone-400">3D ${rendersCount} CUTS</span>
               </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="card-area-${p.id}" class="px-2.5 py-0.5 bg-stone-100 border border-stone-300 text-stone-900 font-bold text-[11px] shadow-2xs inline-flex items-center">
+                  <span>${p.area}</span>
+                </span>
+                ${p.year ? `
+                  <span class="px-2.5 py-0.5 bg-stone-100 border border-stone-300 text-stone-800 font-semibold text-[11px] inline-flex items-center">
+                    <span>${p.year}</span>
+                  </span>
+                ` : ''}
+              </div>
+            </div>
 
-              <!-- 프로젝트 관리 액션 툴바 (순서 변경, 명칭/스튜디오 수정, 포트폴리오 제외) -->
-              <div class="editor-only flex items-center justify-between gap-2 flex-wrap bg-stone-50 p-2 border border-stone-200">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-mono text-stone-500 font-bold px-1">순서:</span>
-                  <div class="flex items-center bg-white border border-stone-300 p-0.5 shadow-xs">
-                    <button 
-                      type="button"
-                      onclick="event.stopPropagation(); moveProject('${p.id}', -1)"
-                      ${idx === 0 ? 'disabled' : ''}
-                      class="px-2 py-0.5 text-xs font-mono font-bold transition-all flex items-center gap-1 ${idx === 0 ? 'opacity-25 cursor-not-allowed text-stone-400' : 'hover:bg-stone-900 hover:text-white text-stone-800 cursor-pointer'}"
-                      title="${idx === 0 ? '가장 첫 번째 프로젝트입니다' : '이 프로젝트를 이전(위) 순서로 이동'}"
-                    >
-                      <span>▲</span><span>위로</span>
-                    </button>
-                    <span class="text-stone-300 text-xs">|</span>
-                    <button 
-                      type="button"
-                      onclick="event.stopPropagation(); moveProject('${p.id}', 1)"
-                      ${idx === PROJECTS.length - 1 ? 'disabled' : ''}
-                      class="px-2 py-0.5 text-xs font-mono font-bold transition-all flex items-center gap-1 ${idx === PROJECTS.length - 1 ? 'opacity-25 cursor-not-allowed text-stone-400' : 'hover:bg-stone-900 hover:text-white text-stone-800 cursor-pointer'}"
-                      title="${idx === PROJECTS.length - 1 ? '가장 마지막 프로젝트입니다' : '이 프로젝트를 다음(아래) 순서로 이동'}"
-                    >
-                      <span>아래로</span><span>▼</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-1.5">
-                  <button 
-                    onclick="openUploadModal('${p.id}', 'info')"
-                    title="프로젝트 명칭, 공간 분류, 평형 및 기획 콘셉트 실시간 변경"
-                    class="text-xs font-mono font-semibold text-stone-700 hover:text-stone-950 bg-white hover:bg-stone-100 border border-stone-300 px-2.5 py-1 transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
-                  >
-                    <span>✏️ 명칭 / 설명 수정</span>
-                  </button>
-
+            <!-- 프로젝트 관리 액션 툴바 (관리자 편집 모드 전용) -->
+            <div class="editor-only flex items-center justify-between gap-2 flex-wrap bg-stone-50 p-2 border border-stone-200">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-mono text-stone-500 font-bold px-1">순서:</span>
+                <div class="flex items-center bg-white border border-stone-300 p-0.5 shadow-xs">
                   <button 
                     type="button"
-                    onclick="deleteProject('${p.id}')"
-                    title="이 프로젝트를 포트폴리오에서 제외(삭제)합니다"
-                    class="text-xs font-mono font-semibold text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-stone-300 hover:border-rose-300 px-2.5 py-1 transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
+                    onclick="event.stopPropagation(); moveProject('${p.id}', -1)"
+                    ${idx === 0 ? 'disabled' : ''}
+                    class="px-2 py-0.5 text-xs font-mono font-bold transition-all flex items-center gap-1 ${idx === 0 ? 'opacity-25 cursor-not-allowed text-stone-400' : 'hover:bg-stone-900 hover:text-white text-stone-800 cursor-pointer'}"
                   >
-                    <span>🗑️ 제외</span>
+                    <span>▲</span><span>위로</span>
+                  </button>
+                  <span class="text-stone-300 text-xs">|</span>
+                  <button 
+                    type="button"
+                    onclick="event.stopPropagation(); moveProject('${p.id}', 1)"
+                    ${idx === PROJECTS.length - 1 ? 'disabled' : ''}
+                    class="px-2 py-0.5 text-xs font-mono font-bold transition-all flex items-center gap-1 ${idx === PROJECTS.length - 1 ? 'opacity-25 cursor-not-allowed text-stone-400' : 'hover:bg-stone-900 hover:text-white text-stone-800 cursor-pointer'}"
+                  >
+                    <span>아래로</span><span>▼</span>
                   </button>
                 </div>
               </div>
+              <div class="flex items-center gap-1.5">
+                <button 
+                  onclick="openUploadModal('${p.id}', 'info')"
+                  class="text-xs font-mono font-semibold text-stone-700 hover:text-stone-950 bg-white hover:bg-stone-100 border border-stone-300 px-2.5 py-1 transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
+                >
+                  <span>✏️ 명칭 / 설명 수정</span>
+                </button>
+                <button 
+                  type="button"
+                  onclick="deleteProject('${p.id}')"
+                  class="text-xs font-mono font-semibold text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-stone-300 hover:border-rose-300 px-2.5 py-1 transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
+                >
+                  <span>🗑️ 제외</span>
+                </button>
+              </div>
+            </div>
 
-              <!-- 프로젝트 메인 제목 (단독 전폭 배치 + 단어 단위 줄바꿈 break-keep) -->
-              <div>
-                <h3 id="card-title-${p.id}" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-950 font-display break-keep leading-snug w-full">
+            <!-- 하단 본문: 좌측(제목 + 기획 설명 + 툴) / 우측(2D CAD 도면 + 전체 보기 버튼) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div class="lg:col-span-7 space-y-2.5">
+                <h3 id="card-title-${p.id}" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-950 font-display break-keep leading-snug">
                   ${p.title}
                 </h3>
+                <p id="card-concept-${p.id}" class="text-stone-600 text-xs sm:text-sm leading-relaxed font-light break-keep">
+                  ${p.concept}
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${p.tools.map(t => `<span class="px-2.5 py-0.5 font-mono bg-stone-100 text-stone-600 text-[10px] rounded">${t}</span>`).join('')}
+                </div>
               </div>
 
-              <!-- 기획 콘셉트 설명 (단어 단위 줄바꿈 break-keep) -->
-              <p id="card-concept-${p.id}" class="text-stone-600 text-sm leading-relaxed font-light break-keep">
-                ${p.concept}
-              </p>
-              
-              <!-- ⭐️ [자율 구성된 2D CAD 도면 바로가기 버튼 세트] ⭐️ -->
-              <div class="space-y-1.5 pt-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-mono text-stone-500 font-semibold uppercase">
-                    2D 실시도면 세트 (${activeDrawings.length}종 수록):
-                  </span>
-                  <span class="text-[10px] font-mono text-stone-400">클릭 시 즉시 열람</span>
-                </div>
-
+              <div class="lg:col-span-5 space-y-3">
                 ${activeDrawings.length > 0 ? `
-                  <div class="grid grid-cols-2 sm:grid-cols-${Math.min(activeDrawings.length, 4)} gap-1.5">
+                  <div class="flex flex-wrap gap-2">
                     ${activeDrawings.map(d => {
-                      const icon = d.key === 'floor' ? '📐' : (d.key === 'ceiling' ? '💡' : (d.key === 'elevation' ? '🏛️' : (d.key === 'detail' ? '🔍' : '📄')));
-                      const shortTitle = d.title.split(' ')[0] + (d.title.split(' ')[1] ? ' ' + d.title.split(' ')[1] : '');
+                      const svgIcon = getArchDrawingSvg(d.key || d.id);
+                      const cleanName = (d.title.split(' ')[1] || d.title).replace(/\(.*\)/, '').trim();
                       return `
                         <button 
                           onclick="openModal('${p.id}', '${d.id}')" 
-                          class="px-2.5 py-2 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 text-[11px] font-mono transition-all text-left group flex items-center justify-between"
+                          class="px-3.5 py-2 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 text-xs font-mono transition-all group inline-flex items-center gap-1.5 cursor-pointer"
                           title="${d.title} 열람"
                         >
-                          <span class="font-bold block text-stone-800 group-hover:text-white truncate">${icon} ${shortTitle}</span>
-                          <span class="text-stone-400 group-hover:text-stone-200 text-[10px] shrink-0">↗</span>
+                          <span class="font-semibold">${cleanName}</span>
+                          <span class="opacity-60 text-[10px]">↗</span>
                         </button>
                       `;
                     }).join('')}
                   </div>
-                ` : `
-                  <div class="p-3 bg-stone-50 border border-dashed border-stone-300 text-stone-500 font-mono text-xs flex items-center justify-between">
-                    <span>현재 포함된 2D 도면이 없습니다.</span>
-                    <button onclick="openUploadModal('${p.id}', 'drawings')" class="text-stone-900 font-bold underline">도면 추가하기</button>
-                  </div>
-                `}
-              </div>
-            </div>
+                ` : ''}
 
-            <div class="pt-4 border-t border-stone-200 space-y-4">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-mono text-stone-500">사용 툴:</span>
-                <div class="flex flex-wrap gap-1">
-                  ${p.tools.map(t => `<span class="px-2 py-0.5 font-mono bg-stone-100 text-stone-700 text-[11px]">${t}</span>`).join('')}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    onclick="openModal('${p.id}', 'render', 0)"
+                    class="viewer-expand w-full py-3 bg-stone-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                  >
+                    <span>3D 렌더 &amp; 도면 전체 보기</span>
+                    <span>→</span>
+                  </button>
+                  <button
+                    onclick="openUploadModal('${p.id}')"
+                    class="editor-only w-full py-3 bg-stone-100 hover:bg-stone-200 text-stone-900 border border-stone-300 text-xs font-mono font-bold tracking-tight transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                  >
+                    <span>⚙️ 도면/렌더 관리</span>
+                  </button>
                 </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button
-                  onclick="openModal('${p.id}', 'render', 0)"
-                  class="viewer-expand w-full py-3.5 bg-stone-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-                >
-                  <span>3D 렌더 &amp; 2D 도면 뷰어</span>
-                  <span>→</span>
-                </button>
-                <button
-                  onclick="openUploadModal('${p.id}')"
-                  class="editor-only w-full py-3.5 bg-stone-100 hover:bg-stone-200 text-stone-900 border border-stone-300 text-xs font-mono font-bold tracking-tight transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-                  title="3D 렌더 다중 등록 및 2D 캐드 도면 자율 추가/빼기를 관리합니다"
-                >
-                  <span>⚙️ 도면 추가/제외 &amp; 렌더 관리</span>
-                </button>
               </div>
             </div>
           </div>
@@ -2708,6 +3720,30 @@
       }).join('');
 
       renderHeroRenderStrip();
+      renderOurSpaceStrip();
+      requestAnimationFrame(updateMuseumScrollGradient);
+    }
+
+    function renderOurSpaceStrip() {
+      const gridEl = document.getElementById('our-space-grid');
+      if (!gridEl) return;
+      gridEl.innerHTML = PROJECTS.map((p) => {
+        const thumb = getProjectThumbnail(p);
+        return `
+          <div onclick="openModal('${p.id}', 'render', 0)" class="group cursor-pointer space-y-3">
+            <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
+              <img src="${thumb}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-stone-950 font-display group-hover:underline">${p.title}</h3>
+                <span class="text-[11px] font-mono text-stone-400 shrink-0">${p.year || ''}</span>
+              </div>
+              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2 break-keep">${p.location || p.concept}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     let isHeroMarqueePaused = false;
@@ -2841,7 +3877,7 @@
             @page { size: A4 landscape; margin: 8mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
+            #web-layout, #museum-ambient-bg, #museum-room-pill, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .print-card-page {
               width: 100% !important;
@@ -3177,7 +4213,7 @@
             @page { size: A4 portrait; margin: 8mm 10mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
+            #web-layout, #museum-ambient-bg, #museum-room-pill, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .resume-card-page {
               width: 100% !important;
@@ -4043,8 +5079,8 @@
     }
 
     function applyPortfolioTheme(themeId) {
-      const validThemes = ['brushed-silver', 'dark-titanium', 'chrome-minimal', 'champagne-steel'];
-      const chosen = validThemes.includes(themeId) ? themeId : 'brushed-silver';
+      const validThemes = ['pompidou-white', 'museum-gallery', 'black-watercolor', 'raw-steel', 'frosted-mist', 'reeded-glass', 'warm-plaster', 'smoked-glass', 'brushed-silver', 'dark-titanium', 'chrome-minimal', 'champagne-steel'];
+      const chosen = validThemes.includes(themeId) ? themeId : 'pompidou-white';
       document.body.setAttribute('data-theme', chosen);
       document.querySelectorAll('.theme-opt-btn').forEach(btn => {
         const isMatch = btn.getAttribute('data-theme-opt') === chosen;
@@ -4052,23 +5088,202 @@
         btn.classList.toggle('ring-stone-900', isMatch);
         btn.classList.toggle('bg-amber-100', isMatch);
       });
+      if (chosen === 'museum-gallery') {
+        requestAnimationFrame(updateMuseumScrollGradient);
+      }
     }
+
+    // ⭐️ [미술관 작품 색채 연동 스크롤 그라데이션 엔진] ⭐️
+    const MUSEUM_PALETTES = {
+      hero: {
+        label: 'EXHIBITION · DAYLIGHT GALLERY ENTRANCE',
+        swatch: '#E8EDF3',
+        top: [152, 160, 172],
+        mid: [188, 195, 204],
+        bot: [108, 115, 126],
+        spot: [255, 255, 255, 0.52],
+        spotX: 50,
+        spotY: 18
+      },
+      'proj-01-fashion': {
+        label: 'ROOM 01 · 여성의류 복합 매장 · WARM IVORY & MARBLE',
+        swatch: '#DDD2C4',
+        top: [66, 58, 50],
+        mid: [108, 95, 82],
+        bot: [42, 36, 31],
+        spot: [244, 232, 214, 0.34],
+        spotX: 30,
+        spotY: 36
+      },
+      'proj-02-music-cafe': {
+        label: 'ROOM 02 · 뮤직 북카페 · WALNUT AMBER & MIDNIGHT NAVY',
+        swatch: '#B88450',
+        top: [26, 37, 56],
+        mid: [82, 55, 38],
+        bot: [21, 29, 44],
+        spot: [222, 166, 106, 0.32],
+        spotX: 70,
+        spotY: 44
+      },
+      'proj-04-perfume-popup': {
+        label: 'ROOM 03 · 향수 팝업 스토어 · BRUSHED STEEL & OBSIDIAN',
+        swatch: '#A8B2BC',
+        top: [28, 32, 38],
+        mid: [64, 71, 80],
+        bot: [16, 18, 22],
+        spot: [228, 236, 245, 0.28],
+        spotX: 48,
+        spotY: 34
+      },
+      profile: {
+        label: 'EPILOGUE · DESIGNER ARCHIVE',
+        swatch: '#94A3B8',
+        top: [20, 23, 28],
+        mid: [38, 42, 50],
+        bot: [14, 16, 20],
+        spot: [210, 218, 228, 0.18],
+        spotX: 52,
+        spotY: 50
+      }
+    };
+
+    let museumRafPending = false;
+    function lerpVal(a, b, t) { return a + (b - a) * t; }
+    function lerpRgb(c1, c2, t) {
+      return `rgb(${Math.round(lerpVal(c1[0], c2[0], t))}, ${Math.round(lerpVal(c1[1], c2[1], t))}, ${Math.round(lerpVal(c1[2], c2[2], t))})`;
+    }
+    function lerpRgba(c1, c2, t) {
+      return `rgba(${Math.round(lerpVal(c1[0], c2[0], t))}, ${Math.round(lerpVal(c1[1], c2[1], t))}, ${Math.round(lerpVal(c1[2], c2[2], t))}, ${lerpVal(c1[3], c2[3], t).toFixed(3)})`;
+    }
+
+    function updateMuseumScrollGradient() {
+      museumRafPending = false;
+      if (document.body.getAttribute('data-theme') !== 'museum-gallery') return;
+      const bgEl = document.getElementById('museum-ambient-bg');
+      if (!bgEl) return;
+
+      const stops = [];
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const viewH = window.innerHeight || 800;
+      const anchorY = scrollY + viewH * 0.45;
+
+      const heroEl = document.getElementById('hero-showcase-shell');
+      if (heroEl) {
+        const r = heroEl.getBoundingClientRect();
+        stops.push({ y: r.top + scrollY + r.height * 0.5, pal: MUSEUM_PALETTES.hero });
+      }
+
+      document.querySelectorAll('#projects-list [data-project-card-id]').forEach((el, idx) => {
+        const id = el.getAttribute('data-project-card-id');
+        const fallbackKeys = ['proj-01-fashion', 'proj-02-music-cafe', 'proj-04-perfume-popup'];
+        const pal = MUSEUM_PALETTES[id] || MUSEUM_PALETTES[fallbackKeys[idx % fallbackKeys.length]];
+        const r = el.getBoundingClientRect();
+        stops.push({ y: r.top + scrollY + r.height * 0.5, pal });
+      });
+
+      const profEl = document.getElementById('designer-profile');
+      if (profEl) {
+        const r = profEl.getBoundingClientRect();
+        stops.push({ y: r.top + scrollY + r.height * 0.45, pal: MUSEUM_PALETTES.profile });
+      }
+
+      if (stops.length === 0) return;
+
+      let a = stops[0], b = stops[0], t = 0;
+      if (anchorY <= stops[0].y) {
+        a = b = stops[0]; t = 0;
+      } else if (anchorY >= stops[stops.length - 1].y) {
+        a = b = stops[stops.length - 1]; t = 0;
+      } else {
+        for (let i = 0; i < stops.length - 1; i++) {
+          if (anchorY >= stops[i].y && anchorY <= stops[i + 1].y) {
+            a = stops[i];
+            b = stops[i + 1];
+            const span = Math.max(1, b.y - a.y);
+            const raw = (anchorY - a.y) / span;
+            t = raw * raw * (3 - 2 * raw); // smoothstep
+            break;
+          }
+        }
+      }
+
+      const topC = lerpRgb(a.pal.top, b.pal.top, t);
+      const midC = lerpRgb(a.pal.mid, b.pal.mid, t);
+      const botC = lerpRgb(a.pal.bot, b.pal.bot, t);
+      const spotC = lerpRgba(a.pal.spot, b.pal.spot, t);
+      const sx = lerpVal(a.pal.spotX, b.pal.spotX, t).toFixed(1);
+      const sy = lerpVal(a.pal.spotY, b.pal.spotY, t).toFixed(1);
+
+      bgEl.style.background =
+        `radial-gradient(ellipse 68% 58% at ${sx}% ${sy}%, ${spotC} 0%, transparent 72%), ` +
+        `linear-gradient(160deg, ${topC} 0%, ${midC} 52%, ${botC} 100%)`;
+
+      const activePal = t < 0.5 ? a.pal : b.pal;
+      const dotEl = document.getElementById('museum-room-dot');
+      const lblEl = document.getElementById('museum-room-label');
+      if (dotEl) dotEl.style.background = activePal.swatch;
+      if (lblEl && lblEl.innerText !== activePal.label) lblEl.innerText = activePal.label;
+    }
+
+    function scheduleMuseumScrollUpdate() {
+      if (museumRafPending) return;
+      museumRafPending = true;
+      requestAnimationFrame(updateMuseumScrollGradient);
+    }
+    window.addEventListener('scroll', scheduleMuseumScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleMuseumScrollUpdate, { passive: true });
 
     function setPortfolioTheme(themeId) {
       LANDING_DATA.theme = themeId;
       applyPortfolioTheme(themeId);
       triggerLandingAutoSave();
       const names = {
+        'pompidou-white': '퐁피두 화이트',
+        'museum-gallery': '미술관 그라데이션',
+        'black-watercolor': '블랙 수채화',
+        'raw-steel': '리얼 엠보스 스틸',
+        'frosted-mist': '프로스트 미스트',
+        'reeded-glass': '모루유리 실버',
+        'warm-plaster': '웜 미스트 스톤',
+        'smoked-glass': '스모크 글래스',
         'brushed-silver': '브러시드 실버',
         'dark-titanium': '다크 티타늄',
         'chrome-minimal': '크롬 미니멀',
         'champagne-steel': '샴페인 스틸'
       };
-      showUploadToast(`🔩 '${names[themeId] || themeId}' 스틸 테마가 적용되었습니다!`);
+      showUploadToast(`'${names[themeId] || themeId}' 테마가 적용되었습니다.`);
+    }
+
+    function applyPortfolioFont(fontId) {
+      const validFonts = ['pretendard-clean', 'suit-neo', 'space-grotesk', 'syne-studio', 'wanted-sans', 'maruburi-soft'];
+      const chosen = validFonts.includes(fontId) ? fontId : 'pretendard-clean';
+      document.body.setAttribute('data-font', chosen);
+      document.querySelectorAll('.font-opt-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-font-opt') === chosen;
+        btn.classList.toggle('ring-2', isMatch);
+        btn.classList.toggle('ring-stone-900', isMatch);
+        btn.classList.toggle('bg-amber-100', isMatch);
+      });
+    }
+
+    function setPortfolioFont(fontId) {
+      LANDING_DATA.font = fontId;
+      applyPortfolioFont(fontId);
+      triggerLandingAutoSave();
+      const names = {
+        'pretendard-clean': '프리텐다드 모던',
+        'suit-neo': '수트 네오',
+        'space-grotesk': '스페이스 아키텍처',
+        'syne-studio': '시네 에디토리얼',
+        'wanted-sans': '원티드 산스',
+        'maruburi-soft': '마루부리 모던명조'
+      };
+      showUploadToast(`'${names[fontId] || fontId}' 폰트가 적용되었습니다.`);
     }
 
     function updateLandingWebDOM() {
-      applyPortfolioTheme(LANDING_DATA.theme || 'brushed-silver');
+      applyPortfolioTheme(LANDING_DATA.theme || 'pompidou-white');
+      applyPortfolioFont(LANDING_DATA.font || 'pretendard-clean');
       const badgeEl = document.getElementById('web-hero-badge');
       if (badgeEl) {
         badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span><span>${LANDING_DATA.heroBadge || 'Junior Interior Architect & Spatial Designer Portfolio'}</span>`;
@@ -4347,7 +5562,7 @@
       if (seqBadge) {
         const shortName = item.mediaType === '3d'
           ? (item.isPrimary ? '3D 메인' : `3D #${item.renderIndex + 1}`)
-          : `${item.icon || '📐'} 2D ${item.title.split('(')[0].trim().replace(/^\d+\.\s*/, '')}`;
+          : `2D · ${item.title.split('(')[0].trim().replace(/^\d+\.\s*/, '')}`;
         seqBadge.innerText = `${currentActiveMediaIndex + 1} / ${mediaList.length} · ${shortName}`;
       }
 
@@ -4406,9 +5621,9 @@
           imgEl.className = "w-full h-full object-contain md:object-cover";
           // ⭐️ 노란색 대표 썸네일 박스 전면 제거 (오직 감상용 단정한 모노크롬 텍스트만 유지) ⭐️
           if (isEditorMode && !item.isPrimary) {
-            tagEl.innerHTML = `<span>🖼️ 3D Perspective (${item.renderIndex + 1}/${rendersCount})</span> <button type="button" onclick="setPrimaryFromViewer()" class="bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-mono text-[10px] px-2 py-0.5 shadow-sm transition-all cursor-pointer flex items-center gap-1" title="이 렌더를 대표 메인 썸네일로 지정">대표로 지정</button>`;
+            tagEl.innerHTML = `<span>3D PERSPECTIVE (${item.renderIndex + 1}/${rendersCount})</span> <button type="button" onclick="setPrimaryFromViewer()" class="bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-mono text-[10px] px-2 py-0.5 shadow-sm transition-all cursor-pointer flex items-center gap-1" title="이 렌더를 대표 메인 썸네일로 지정">대표로 지정</button>`;
           } else {
-            tagEl.innerHTML = `<span>🖼️ 3D Perspective (${item.renderIndex + 1}/${rendersCount})</span>`;
+            tagEl.innerHTML = `<span>3D PERSPECTIVE (${item.renderIndex + 1}/${rendersCount})</span>`;
           }
           tagEl.className = "hidden sm:flex absolute bottom-4 right-4 bg-black/85 text-stone-200 text-xs px-3.5 py-1.5 font-mono border border-stone-700 items-center gap-2 z-10";
 
@@ -4416,7 +5631,7 @@
           scaleBadge.className = "px-2 py-0.5 bg-stone-800 md:bg-stone-900 text-white font-mono font-bold text-[10.5px] sm:text-[11px] shrink-0";
         } else {
           imgEl.className = "w-full h-full object-contain bg-white p-2";
-          tagEl.innerHTML = `<span>📐 한국 실내건축 국가기술표준 도면 (${item.drawingIndex + 1}/${activeDrawingsCount}) · ${item.title}</span>`;
+          tagEl.innerHTML = `<span class="inline-flex items-center gap-1.5">${getArchDrawingSvg(item.drawingKey || item.id)}<span>CAD DRAWING (${item.drawingIndex + 1}/${activeDrawingsCount}) · ${item.title}</span></span>`;
           tagEl.className = "hidden sm:flex absolute bottom-4 right-4 bg-stone-900 text-white text-xs px-3.5 py-1.5 font-mono border border-stone-700 shadow-md font-bold z-10 items-center gap-2";
 
           scaleBadge.innerText = item.scale;
@@ -4528,8 +5743,8 @@
               <div class="w-full h-7 bg-white flex items-center justify-center overflow-hidden">
                 <img src="${item.image}" alt="${item.title}" class="w-full h-full object-contain" />
               </div>
-              <div class="text-[9px] font-mono truncate text-stone-800 font-bold text-center border-t border-stone-100 pt-0.5">
-                ${item.icon || '📐'} ${shortTitle}
+              <div class="text-[9px] font-mono truncate text-stone-800 font-bold text-center border-t border-stone-100 pt-0.5 flex items-center justify-center gap-1">
+                ${shortTitle}
               </div>
               <span class="absolute top-0.5 right-0.5 bg-stone-900 text-stone-200 font-mono text-[8px] px-1 font-bold">2D</span>
             </button>
@@ -8109,7 +9324,33 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
+    const PORTFOLIO_DATA_VERSION = '2026-12-11-v16';
+
+    async function clearStalePortfolioCacheIfNeeded() {
+      try {
+        if (localStorage.getItem('kd_portfolio_data_version') === PORTFOLIO_DATA_VERSION) return;
+        const db = await openDB();
+        await new Promise(resolve => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith('proj_v2_') || k.startsWith('portfolio_')) {
+            localStorage.removeItem(k);
+          }
+        });
+        localStorage.setItem('kd_portfolio_data_version', PORTFOLIO_DATA_VERSION);
+      } catch (e) {
+        console.warn('Cache sync notice:', e);
+      }
+    }
+
     async function initCustomUploads() {
+      // 0. 최신 index.html 배포 버전과 브라우저 구버전 캐시 자동 동기화
+      await clearStalePortfolioCacheIfNeeded();
+
       // 1. 구버전 v1 IndexedDB 데이터 감지 시 안전 마이그레이션
       await migrateLegacyV1Uploads();
 
