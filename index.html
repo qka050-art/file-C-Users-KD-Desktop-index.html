@@ -981,11 +981,17 @@
         border-radius: 0px !important;
         border: none !important;
         box-shadow: none !important;
-        height: 620px;
+        height: 700px;
+      }
+      body[data-theme="pompidou-white"] #hero-render-strip-track img {
+        image-rendering: -webkit-optimize-contrast;
       }
       @media (max-width: 640px) {
+        body[data-theme="pompidou-white"] #web-layout section:first-of-type {
+          padding: 0 !important;
+        }
         body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell {
-          height: 480px;
+          height: 520px;
         }
       }
       body[data-theme="pompidou-white"] #web-layout #portfolio,
@@ -1044,9 +1050,13 @@
       body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
       body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-badge-"],
       body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-area-"] {
-        border-radius: 0px !important;
+        border-radius: 9999px !important;
         box-shadow: none !important;
         text-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #designer-profile button,
+      body[data-theme="pompidou-white"] #web-layout #projects-list button[onclick*="openModal"][onclick*="'render'"] {
+        border-radius: 1rem !important;
       }
       body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-badge-"] {
         background: rgba(0, 0, 0, 0.78) !important;
@@ -1059,7 +1069,7 @@
         border: 1px solid #E2E2E2 !important;
         color: #111111 !important;
       }
-      /* 퐁피두 시그니처 블랙 바 버튼 */
+      /* 퐁피두 모던 라운드 블랙 버튼 */
       body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
       body[data-theme="pompidou-white"] #web-layout button[onclick*="openModal"][onclick*="'render'"],
       body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"],
@@ -1067,7 +1077,6 @@
         background: #000000 !important;
         color: #FFFFFF !important;
         border: 1px solid #000000 !important;
-        border-left: 4px solid #000000 !important;
         transform: none !important;
       }
       body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):hover,
@@ -1257,7 +1266,7 @@
         id="hero-showcase-shell"
         onmouseenter="setHeroHoverPaused(true)"
         onmouseleave="setHeroHoverPaused(false)"
-        class="relative w-full h-[540px] sm:h-[600px] lg:h-[640px] rounded-2xl overflow-hidden bg-stone-950 shadow-2xl border border-stone-300/40"
+        class="relative w-full h-[560px] sm:h-[660px] lg:h-[700px] rounded-2xl overflow-hidden bg-stone-950 shadow-2xl border border-stone-300/40"
       >
         <!-- 배경: 가로 스크롤 가능한 풀사이즈 3D 렌더링 트랙 -->
         <div
