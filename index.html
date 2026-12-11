@@ -8536,21 +8536,47 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       try {
         showModeToast(true, "⏳ <strong>수정본을 패키징하는 중입니다...</strong>");
 
-        // 1. 현재 배포된 원본 index.html 가져오기
+        // 1. 현재 배포된 원본 index.html 가져오기 (http/https는 fetch, file:// 로컬은 DOM 직렬화 fallback)
         let html = "";
-        try {
-          const targetUrl = window.location.pathname.endsWith('.html') ? window.location.pathname : './index.html';
-          const resp = await fetch(targetUrl, { cache: 'no-store' });
-          if (resp.ok) {
-            html = await resp.text();
+        if (window.location.protocol !== 'file:') {
+          try {
+            const targetUrl = window.location.pathname.endsWith('.html') ? window.location.pathname : './index.html';
+            const resp = await fetch(targetUrl, { cache: 'no-store' });
+            if (resp.ok) {
+              html = await resp.text();
+            }
+          } catch (e) {
+            console.warn("Fetch failed, trying DOM fallback", e);
           }
-        } catch (e) {
-          console.warn("Fetch failed, trying fallback", e);
         }
 
         if (!html) {
-          alert("원본 파일을 읽어오지 못했습니다. 인터넷 연결 또는 로컬 환경을 확인해 주세요.");
-          return;
+          const clone = document.documentElement.cloneNode(true);
+          const cloneBody = clone.querySelector('body');
+          if (cloneBody) {
+            cloneBody.classList.remove('is-editor-mode', 'is-admin-authorized');
+            cloneBody.style.overflow = '';
+          }
+          const cloneModeBtn = clone.querySelector('#portfolio-mode-toggle-btn');
+          if (cloneModeBtn) cloneModeBtn.removeAttribute('style');
+          const cloneToast = clone.querySelector('#mode-change-toast');
+          if (cloneToast) cloneToast.remove();
+          const clonePrint = clone.querySelector('#print-area');
+          if (clonePrint) clonePrint.innerHTML = '';
+          const cloneProjects = clone.querySelector('#projects-list');
+          if (cloneProjects) cloneProjects.innerHTML = '<!-- JS 렌더링 -->';
+          const cloneHeroTrack = clone.querySelector('#hero-render-strip-track');
+          if (cloneHeroTrack) cloneHeroTrack.innerHTML = '<!-- JS 동적 렌더링 -->';
+          const cloneDots = clone.querySelector('#hero-slide-dots');
+          if (cloneDots) cloneDots.innerHTML = '<!-- JS 동적 렌더링 -->';
+          ['#modal-container', '#upload-modal', '#project-order-modal', '#resume-modal', '#ai-proofread-modal', '#export-success-modal'].forEach(sel => {
+            const m = clone.querySelector(sel);
+            if (m) {
+              m.classList.add('hidden');
+              m.classList.remove('flex');
+            }
+          });
+          html = '<!DOCTYPE html>\n' + clone.outerHTML;
         }
 
         // 2. DEFAULT_RESUME_DATA 치환 (현재 메모리/로컬저장소 최신값 반영)
