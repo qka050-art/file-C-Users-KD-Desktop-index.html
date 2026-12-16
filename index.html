@@ -3457,11 +3457,11 @@
         "id": "ceiling",
         "key": "ceiling",
         "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "S = 1:50",
-        "desc": "시향 테이블 상부 집중 조명 및 브랜드 사인 간접 조명 계획도",
-        "image": "assets/cad/p4_ceiling.svg?v=6",
+        "scale": "S = 1:100",
+        "desc": "26,100×14,500mm 향수 팝업 스토어 전 구역의 중앙 원형 시향 아일랜드·곡선 트랙·매입 다운라이트·스포트 조명 및 시스템 에어컨·디퓨저 공조 배치를 정밀 계획한 천장도입니다.",
+        "image": "assets/user_drawings/perfume_ceiling_plan.jpg",
         "enabled": true,
-        "isCustom": false,
+        "isCustom": true,
         "isDefault": true
       },
       {
@@ -9333,7 +9333,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-11-v16';
+    const PORTFOLIO_DATA_VERSION = '2026-12-15-v22';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
@@ -9622,8 +9622,17 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       if (e.target.id === 'ai-proofread-modal') closeAIProofreadModal();
     });
 
-    // 초기 실행: IndexedDB에서 커스텀 업로드 데이터 복원 후 렌더링
-    initCustomUploads();
+    // 초기 실행: 방문자 브라우저(카톡/사파리 시크릿 등 IndexedDB 제한 환경 포함)에서도 즉시 작품이 100% 노출되도록 선행 렌더링 후 복원
+    try {
+      updateResumeWebDOM();
+      updateLandingWebDOM();
+      updateProjectNumbers();
+      renderProjects();
+      updatePortfolioHeaderSummary();
+    } catch (e) {
+      console.warn('Initial sync render warning:', e);
+    }
+    initCustomUploads().catch(err => console.warn('IndexedDB restore skipped:', err));
 
     // ========================================================
     // ⭐️ [보안 관리자 인증 & 본인 전용 편집 모드 시스템] ⭐️
