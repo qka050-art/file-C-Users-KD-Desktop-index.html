@@ -1220,6 +1220,23 @@
         box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.45);
       }
 
+      /* ⭐️ [스크롤 연동 3D 입체 돌출(Pop-Forward) 효과] ⭐️ */
+      #projects-list,
+      #our-space-grid {
+        perspective: 1400px;
+      }
+      .scroll-3d-artwork {
+        transform-style: preserve-3d;
+        will-change: transform, box-shadow;
+        transition: box-shadow 0.25s ease-out;
+      }
+      @media print {
+        .scroll-3d-artwork {
+          transform: none !important;
+          box-shadow: none !important;
+        }
+      }
+
       /* ⭐️ [상단 풀사이즈 히어로 렌더링 스크롤 쇼케이스] ⭐️ */
       .no-scrollbar::-webkit-scrollbar {
         display: none;
@@ -4146,11 +4163,11 @@
         const rendersCount = p.renders ? p.renders.length : 1;
 
         return `
-        <div data-project-card-id="${p.id}" class="bg-white border border-stone-200 shadow-sm overflow-hidden flex flex-col transition-all hover:border-stone-400">
-          <!-- 상단: 100% 풀와이드 대형 3D 렌더링 작품 (미술관 대형 액자 비율) -->
+        <div data-project-card-id="${p.id}" class="bg-white border border-stone-200 shadow-sm overflow-visible flex flex-col transition-all hover:border-stone-400">
+          <!-- 상단: 100% 풀와이드 대형 3D 렌더링 작품 (스크롤 시 3D 입체 돌출) -->
           <div 
             onclick="openModal('${p.id}', 'render', 0)"
-            class="w-full relative aspect-[16/10] sm:aspect-[16/9] lg:h-[580px] bg-stone-950 cursor-pointer group overflow-hidden"
+            class="scroll-3d-artwork w-full relative aspect-[16/10] sm:aspect-[16/9] lg:h-[580px] bg-stone-950 cursor-pointer group overflow-hidden"
           >
             <img
               src="${thumb}"
@@ -4634,7 +4651,7 @@
           <div
             onmouseenter="setHomieFeatureBg('${thumb}')"
             onclick="openModal('${p.id}', '${clickMode}', 0)"
-            class="group cursor-pointer bg-white p-2.5 shadow-xl transition-transform duration-300 hover:-translate-y-1"
+            class="scroll-3d-artwork group cursor-pointer bg-white p-2.5 shadow-xl"
           >
             <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
               <img src="${thumb}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -10653,6 +10670,57 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
         isVisible = false;
         cursorEl.style.opacity = '0';
       });
+    })();
+
+    // ⭐️ [스크롤 연동 3D 작품 입체 돌출 엔진 (부드러운 60fps 감쇠 보간)] ⭐️
+    (function initScroll3DPopEffect() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let rafScheduled = false;
+
+      function update3DScrollArtworks() {
+        rafScheduled = false;
+        const vh = window.innerHeight || 800;
+        const centerY = vh * 0.5;
+        const cards = document.querySelectorAll('.scroll-3d-artwork');
+
+        cards.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) return;
+
+          const elCenter = rect.top + rect.height * 0.5;
+          // -1 (화면 아래 진입) ~ 0 (화면 정중앙) ~ +1 (화면 위로 퇴장)
+          const rawDist = (centerY - elCenter) / (vh * 0.68);
+          const clamped = Math.max(-1, Math.min(1, rawDist));
+          const closeness = Math.max(0, 1 - Math.abs(clamped));
+          // 부드러운 S-curve 보간
+          const ease = closeness * closeness * (3 - 2 * closeness);
+
+          const isSmallCard = el.closest('#our-space-grid') !== null;
+          const minScale = isSmallCard ? 0.94 : 0.93;
+          const maxScale = isSmallCard ? 1.035 : 1.024;
+          const scale = minScale + (maxScale - minScale) * ease;
+          const translateZ = (-24 + 54 * ease).toFixed(1);
+          // 아래에서 올라올 때 살짝 뒤로 누웠다가 중앙에서 정면으로 튀어나옴
+          const rotateX = (-clamped * (isSmallCard ? 4.2 : 5.2)).toFixed(2);
+          const shadowAlpha = (0.08 + 0.24 * ease).toFixed(3);
+          const shadowBlur = Math.round(20 + 52 * ease);
+          const shadowY = Math.round(10 + 26 * ease);
+
+          el.style.transform = `perspective(1400px) translate3d(0, 0, ${translateZ}px) rotateX(${rotateX}deg) scale(${scale.toFixed(4)})`;
+          el.style.boxShadow = `0 ${shadowY}px ${shadowBlur}px -16px rgba(15, 23, 42, ${shadowAlpha})`;
+        });
+      }
+
+      function requestUpdate() {
+        if (!rafScheduled) {
+          rafScheduled = true;
+          requestAnimationFrame(update3DScrollArtworks);
+        }
+      }
+
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate, { passive: true });
+      setTimeout(requestUpdate, 120);
     })();
 
     // ========================================================
