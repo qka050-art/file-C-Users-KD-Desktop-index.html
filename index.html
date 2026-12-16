@@ -1602,7 +1602,7 @@
         <!-- Full-bleed 2K Render Backdrop (switches cleanly on card hover) -->
         <img
           id="homie-feature-bg"
-          src="assets/user_drawings/music_cafe_render_03.jpg"
+          src="assets/user_drawings/fashion_ai_render_01.jpg"
           alt="Spatial Feature Showcase"
           class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
         />
@@ -1916,27 +1916,57 @@
 
           <!-- ⭐️ [간결한 2D / 3D 전환 툴바 & 연속 순서 인디케이터] ⭐️ -->
           <div class="flex items-center justify-between gap-2 border-b border-stone-800 md:border-stone-200 pb-2.5 pt-1 flex-wrap">
-            <!-- 2D / 3D 간단 전환 버튼 세트 -->
-            <div class="flex items-center gap-1.5 p-1 bg-stone-900 md:bg-stone-100 border border-stone-800 md:border-stone-300">
+            <!-- 전체 비교 / SketchUp / 3D 렌더링 / CAD 도면 전용 필터 버튼 세트 -->
+            <div class="flex flex-wrap items-center gap-1 p-1 bg-stone-900 md:bg-stone-100 border border-stone-800 md:border-stone-300">
+              <button 
+                id="modal-btn-type-all" 
+                type="button"
+                onclick="jumpToMediaType('all')" 
+                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer"
+                title="같은 장면 SketchUp → 3D 렌더링 순으로 비교 보기"
+              >
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="16"/></svg>비교</span>
+                <span id="modal-badge-count-all" class="text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono">전체</span>
+              </button>
+              <button 
+                id="modal-btn-type-sketchup" 
+                type="button"
+                onclick="jumpToMediaType('sketchup')" 
+                class="hidden flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer"
+                title="SketchUp 3D 모델링만 모아보기"
+              >
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 21 6.5 12 11 3 6.5 12 2"/><polyline points="3 11.5 12 16 21 11.5"/><polyline points="3 16.5 12 21 21 16.5"/></svg>SketchUp</span>
+                <span id="modal-badge-count-sketchup" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">4컷</span>
+              </button>
               <button 
                 id="modal-btn-type-3d" 
                 type="button"
                 onclick="jumpToMediaType('3d')" 
-                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer"
-                title="3D 렌더 투시도 구역으로 이동"
+                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer"
+                title="3D 렌더링 투시도만 모아보기"
               >
-                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>3D</span>
-                <span id="modal-badge-count-3d" class="text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono">2컷</span>
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>3D 렌더링</span>
+                <span id="modal-badge-count-3d" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">4컷</span>
+              </button>
+              <button 
+                id="modal-btn-type-ai" 
+                type="button"
+                onclick="jumpToMediaType('ai')" 
+                class="hidden flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer"
+                title="AI 렌더링 이미지만 모아보기"
+              >
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>AI 렌더링</span>
+                <span id="modal-badge-count-ai" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">1컷</span>
               </button>
               <button 
                 id="modal-btn-type-2d" 
                 type="button"
                 onclick="jumpToMediaType('2d')" 
                 class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer"
-                title="2D CAD 실시도면 구역으로 이동"
+                title="2D CAD 실시도면만 모아보기"
               >
-                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><line x1="12" y1="3" x2="12" y2="12"/><line x1="3" y1="13" x2="9" y2="13"/></svg>2D</span>
-                <span id="modal-badge-count-2d" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">3종</span>
+                <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><line x1="12" y1="3" x2="12" y2="12"/><line x1="3" y1="13" x2="9" y2="13"/></svg>CAD 도면</span>
+                <span id="modal-badge-count-2d" class="text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono">2종</span>
               </button>
             </div>
 
@@ -3518,6 +3548,46 @@
         "desc": "대리석 카운터와 블랙 하이그로시 가방 진열장, 피팅룸 내부 거울·옷걸이 디테일을 담아낸 공간 컷입니다.",
         "image": "assets/user_drawings/fashion_render_04.jpg",
         "isCustom": true
+      },
+      {
+        "id": "sk1",
+        "title": "SketchUp 3D 모델링 #1 · 피팅룸 & 비정형 거울 라운지",
+        "desc": "SketchUp으로 직접 모델링한 피팅룸(2실), 비정형 전신 거울, 대리석 카운터 및 원형 디스플레이 좌대의 매스·동선 구성 컷입니다.",
+        "image": "assets/user_drawings/fashion_sketchup_01.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk2",
+        "title": "SketchUp 3D 모델링 #2 · 전면 쇼윈도 & 라운지 소파",
+        "desc": "전면 통유리 파사드, 원형 마네킹 좌대, 곡선형 라운지 소파, 벽면 행거 및 슈즈 선반을 정밀 모델링한 컷입니다.",
+        "image": "assets/user_drawings/fashion_sketchup_02.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk3",
+        "title": "SketchUp 3D 모델링 #3 · 대리석 카운터 & 백 진열장",
+        "desc": "리셉션 카운터, 벽면 4단 가방 진열장, 전신 거울 및 중앙 디스플레이 존의 수직 비례를 검증한 SketchUp 모델링 뷰입니다.",
+        "image": "assets/user_drawings/fashion_sketchup_03.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk4",
+        "title": "SketchUp 3D 모델링 #4 · 중앙 링 조명 & 메인 홀 전체",
+        "desc": "천장 3연속 원형 링 조명과 스포트 트랙 조명, 메인 홀 전체 집기 배치를 한눈에 확인할 수 있는 SketchUp 전체 모델링 뷰입니다.",
+        "image": "assets/user_drawings/fashion_sketchup_04.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "ai1",
+        "title": "AI 렌더링 · 고객 체험 메인 홀 & 라운지 (People View)",
+        "desc": "AI 활용 렌더링으로 방문객이 의류 행거와 가방 진열장을 둘러보고 곡선형 라운지 소파에서 휴식하는 생동감 있는 매장 스케일과 동선 흐름을 시각화한 컷입니다.",
+        "image": "assets/user_drawings/fashion_ai_render_01.jpg",
+        "isCustom": true,
+        "isAIRender": true
       }
     ],
     "drawings": [
@@ -3624,6 +3694,46 @@
         "desc": "대형 프로젝션 스크린과 플로어 스탠딩 스피커, 블랙 레더 청음 좌석, 중앙 북 디스플레이와 우드 천장·라인 조명이 조화된 리스닝룸 메인 뷰입니다.",
         "image": "assets/user_drawings/music_cafe_render_04.jpg",
         "isCustom": true
+      },
+      {
+        "id": "sk1",
+        "title": "SketchUp 3D 모델링 #1 · 중앙 계단식 서가 & 리스닝 라운지",
+        "desc": "월넛 계단식 북 디스플레이와 블랙 레더 소파, 창가 바 테이블, 우드 천장 라인 조명을 정밀하게 구성한 SketchUp 모델링 뷰입니다.",
+        "image": "assets/user_drawings/music_cafe_sketchup_01.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk2",
+        "title": "SketchUp 3D 모델링 #2 · 유리블록 바 & 창가 케인 좌석",
+        "desc": "전면 통창 채광과 유리블록 에스프레소 바, 케인 체어 좌석, 계단식 서가와 LP 월의 동선 관계를 검증한 SketchUp 모델링 컷입니다.",
+        "image": "assets/user_drawings/music_cafe_sketchup_02.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk3",
+        "title": "SketchUp 3D 모델링 #3 · 대형 프로젝션 스크린 리스닝룸",
+        "desc": "프로젝터·스크린·플로어 스탠딩 스피커 배치와 천장 시스템 에어컨 및 조명 라인을 한눈에 확인하는 SketchUp 전체 뷰입니다.",
+        "image": "assets/user_drawings/music_cafe_sketchup_03.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk4",
+        "title": "SketchUp 3D 모델링 #4 · 유리블록 에스프레소 바 & LP 바이닐 월",
+        "desc": "유리블록 모듈 분할, 에스프레소 머신·포스 기기 집기 및 벽면 LP 레코드 진열장의 수직 비례를 정밀 모델링한 컷입니다.",
+        "image": "assets/user_drawings/music_cafe_sketchup_04.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "ai1",
+        "title": "AI 렌더링 · 창가 케인 좌석 & 유리블록 바 (People View)",
+        "desc": "AI 활용 렌더링으로 전면 통창 밖 도심 풍경과 자연 채광, 유리블록 에스프레소 바의 바리스타와 창가 좌석 고객이 어우러진 생동감 있는 공간 분위기를 시각화한 컷입니다.",
+        "image": "assets/user_drawings/music_cafe_ai_render_01.jpg",
+        "isCustom": true,
+        "isAIRender": true
       }
     ],
     "drawings": [
@@ -3704,18 +3814,19 @@
     ],
     "renders": [
       {
-        "id": "r2",
-        "title": "3D 고객 체험 시향 라운지 뷰 (People View)",
-        "desc": "실제 방문객이 중앙 시향 아일랜드와 블랙 마블 디스플레이 존을 체험하는 공간 스케일과 동선 흐름을 시각화한 컷입니다.",
-        "image": "assets/user_drawings/perfume_render_02.jpg",
-        "isCustom": true
-      },
-      {
         "id": "r1",
         "title": "3D 향수 팝업 스토어 메인 아일랜드 뷰",
         "desc": "브러시드 스테인리스 원형 시향 아일랜드와 중앙 플랜테리어, 미러 천장, 유리 루버 파티션, 대형 브랜드 비주얼 월이 어우러진 메인 투시도입니다.",
-        "image": "assets/user_drawings/perfume_render_01.jpg",
+        "image": "assets/user_drawings/perfume_render_01.jpg?v=3",
         "isCustom": true
+      },
+      {
+        "id": "r2",
+        "title": "AI 렌더링 · 고객 체험 시향 라운지 뷰 (People View)",
+        "desc": "AI 활용 렌더링으로 실제 방문객이 중앙 시향 아일랜드와 블랙 마블 디스플레이 존을 체험하는 공간 스케일과 생동감 있는 동선 흐름을 시각화한 컷입니다.",
+        "image": "assets/user_drawings/perfume_render_02.jpg",
+        "isCustom": true,
+        "isAIRender": true
       },
       {
         "id": "r3",
@@ -3758,6 +3869,62 @@
         "desc": "대형 모노톤 웨이브 아트월과 곡선형 펜던트 트랙 조명 아래, 다단 블랙 대리석 육각 좌대에 향수·캔들 오브제를 대칭 구성한 정면 디스플레이 뷰입니다.",
         "image": "assets/user_drawings/perfume_render_08.jpg",
         "isCustom": true
+      },
+      {
+        "id": "sk1",
+        "title": "SketchUp 3D 모델링 #1 · 중앙 원형 시향 아일랜드 & 메인 홀",
+        "desc": "곡면 브러시드 스틸 시향 아일랜드와 천장 사각·원형 트랙 조명, 유리 루버 파티션 및 메인 브랜드 월을 정밀 모델링한 뷰입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_01.jpg?v=8",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk2",
+        "title": "SketchUp 3D 모델링 #2 · 시향 상담 테이블 & 벽면 진열장",
+        "desc": "블랙 대리석 상담 테이블 2조와 3면 매립형 제품 진열장, 스포트 트랙 조명 배치를 검증한 SketchUp 모델링 뷰입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_02.jpg",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk3",
+        "title": "SketchUp 3D 모델링 #3 · 블랙 마블 육각 단차 디스플레이 존",
+        "desc": "높낮이가 다른 육각 좌대 군집과 모노톤 웨이브 아트월, 곡선형 천장 레일 조명의 입체 비례를 구현한 SketchUp 컷입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_03.jpg?v=2",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk4",
+        "title": "SketchUp 3D 모델링 #4 · 대형 보틀 오브제 포토존 & 시향 테이블",
+        "desc": "초대형 향수 보틀·캔들 오브제와 스모크 그래픽 월, 조형적인 곡선 메탈 시향 테이블을 정밀 모델링한 포토존 뷰입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_04.jpg?v=3",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk5",
+        "title": "SketchUp 3D 모델링 #5 · 바이오필릭 이끼 & 대형 오브제 포토존",
+        "desc": "노출 콘크리트 벽면 코너에 자연 이끼·식재와 대형 향수·캔들 오브제, 원통형 메탈 좌대를 배치한 SketchUp 상세 뷰입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_05.jpg?v=2",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk6",
+        "title": "SketchUp 3D 모델링 #6 · 브러시드 스틸 카운터 & 진열 월",
+        "desc": "곡면 스테인리스 리셉션 카운터, 리니어 펜던트 조명, 오픈 프레임 메탈 진열장의 수직 비례를 검증한 모델링 뷰입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_06.jpg?v=2",
+        "isCustom": true,
+        "isSketchUp": true
+      },
+      {
+        "id": "sk7",
+        "title": "SketchUp 3D 모델링 #7 · 모노톤 아트월 & 육각 좌대 정면 뷰",
+        "desc": "대형 웨이브 아트월 정면으로 대칭 구성한 다단 블랙 마블 육각 좌대와 곡선 트랙 조명 모델링 컷입니다.",
+        "image": "assets/user_drawings/perfume_sketchup_07.jpg?v=2",
+        "isCustom": true,
+        "isSketchUp": true
       }
     ],
     "drawings": [
@@ -3833,46 +4000,131 @@
       return p.drawings.find(d => d.enabled) || null;
     }
 
-    // ⭐️ [프로젝트 활성 미디어(3D 렌더 + 활성화된 2D 도면) 통합 목록 헬퍼] ⭐️
-    function getProjectActiveMedia(p) {
+    // ⭐️ [같은 장면 SketchUp → 3D 렌더링 페어링 매핑표 (메인 대표사진은 그대로 유지)] ⭐️
+    const SCENE_COMPARE_ORDERS = {
+      'proj-01-fashion': ['sk1', 'r3', 'sk2', 'r1', 'sk3', 'r4', 'sk4', 'r2'],
+      'proj-02-music-cafe': ['sk1', 'r3', 'sk2', 'r1', 'sk3', 'r4', 'sk4', 'r2'],
+      'proj-04-perfume-popup': ['sk1', 'r1', 'sk2', 'r3', 'sk3', 'r5', 'sk4', 'r4', 'sk5', 'r6', 'sk6', 'r7', 'sk7', 'r8']
+    };
+    let currentModalFilter = 'all';
+
+    // ⭐️ [프로젝트 활성 미디어(SketchUp → 3D 비교 페어 + 2D 도면) 통합 목록 헬퍼] ⭐️
+    function getProjectActiveMedia(p, filterMode = 'all') {
       if (!p) return [];
       const items = [];
+      const allRenders = p.renders || [];
+      const finalRenders = allRenders.filter(r => r && !r.isSketchUp && !r.isAIRender);
+      const aiRenders = allRenders.filter(r => r && r.isAIRender);
+      const sketchupViews = allRenders.filter(r => r && r.isSketchUp);
 
-      // 1. 3D 렌더 목록
-      const renders = p.renders || [];
-      renders.forEach((r, idx) => {
-        items.push({
+      const build3DItem = (r) => {
+        const origIdx = allRenders.indexOf(r);
+        const subIdx = finalRenders.indexOf(r);
+        return {
           mediaType: '3d',
-          id: r.id || `render_${idx}`,
-          renderIndex: idx,
-          title: r.title || `3D 하이퍼리얼 렌더 컷 #${idx + 1}`,
+          id: r.id || `render_${subIdx}`,
+          renderIndex: origIdx >= 0 ? origIdx : subIdx,
+          subIndex: subIdx >= 0 ? subIdx : 0,
+          title: r.title || `3D 하이퍼리얼 렌더 컷 #${subIdx + 1}`,
           desc: r.desc || '공간의 마감재 질감과 조명 연출을 실시간 레이트레이싱 기법으로 시각화한 투시도입니다.',
           image: r.image,
-          scale: idx === 0 ? '⭐ 3D MAIN' : '3D VIEW',
-          tag: `🖼️ 3D Render Perspective (${idx + 1}/${renders.length || 1})`,
-          isPrimary: idx === 0
-        });
-      });
+          scale: subIdx === 0 ? '⭐ 3D MAIN' : '3D VIEW',
+          tag: `3D Render Perspective (${subIdx + 1}/${finalRenders.length || 1})`,
+          isPrimary: subIdx === 0,
+          isAIRender: false
+        };
+      };
 
-      // 2. 활성화된 2D 도면 목록 (⚠️ d.enabled === true인 도면만 엄격히 수록)
-      const drawings = p.drawings || [];
-      const activeDrawings = drawings.filter(d => d.enabled === true);
-      activeDrawings.forEach((d, idx) => {
-        const icon = d.key === 'floor' ? '📐' : (d.key === 'ceiling' ? '💡' : (d.key === 'elevation' ? '🏛️' : (d.key === 'detail' ? '🔍' : '📄')));
-        items.push({
-          mediaType: '2d',
-          id: d.id,
-          drawingKey: d.key || d.id,
-          drawingIndex: idx,
-          title: d.title,
-          scale: d.scale || '2D CAD',
-          desc: d.desc,
-          image: d.image,
-          tag: `📐 2D CAD 도면 (${idx + 1}/${activeDrawings.length}) · ${d.title}`,
-          icon: icon,
+      const buildAIItem = (r) => {
+        const origIdx = allRenders.indexOf(r);
+        const aiIdx = aiRenders.indexOf(r);
+        return {
+          mediaType: 'ai',
+          id: r.id || `ai_${aiIdx}`,
+          renderIndex: origIdx >= 0 ? origIdx : aiIdx,
+          aiIndex: aiIdx >= 0 ? aiIdx : 0,
+          title: r.title || `AI 렌더링 #${aiIdx + 1}`,
+          desc: r.desc || 'AI 활용 렌더링으로 공간의 스케일과 생동감 있는 분위기를 시각화한 컷입니다.',
+          image: r.image,
+          scale: 'AI RENDER',
+          tag: `AI Rendering (${aiIdx + 1}/${aiRenders.length})`,
+          isPrimary: origIdx === 0,
+          isAIRender: true
+        };
+      };
+
+      const buildSketchUpItem = (r) => {
+        const origIdx = allRenders.indexOf(r);
+        const skIdx = sketchupViews.indexOf(r);
+        return {
+          mediaType: 'sketchup',
+          id: r.id || `sketchup_${skIdx}`,
+          renderIndex: origIdx >= 0 ? origIdx : skIdx,
+          sketchupIndex: skIdx >= 0 ? skIdx : 0,
+          title: r.title || `SketchUp 3D 모델링 #${skIdx + 1}`,
+          desc: r.desc || 'SketchUp으로 직접 모델링한 공간 매스, 집기 비례 및 동선 구성 컷입니다.',
+          image: r.image,
+          scale: 'SKETCHUP 3D',
+          tag: `SketchUp Modeling (${skIdx + 1}/${sketchupViews.length})`,
           isPrimary: false
+        };
+      };
+
+      const buildItemForRender = (r) => {
+        if (r.isSketchUp) return buildSketchUpItem(r);
+        if (r.isAIRender) return buildAIItem(r);
+        return build3DItem(r);
+      };
+
+      if (filterMode === '3d') {
+        finalRenders.forEach(r => items.push(build3DItem(r)));
+      } else if (filterMode === 'ai') {
+        aiRenders.forEach(r => items.push(buildAIItem(r)));
+      } else if (filterMode === 'sketchup') {
+        sketchupViews.forEach(r => items.push(buildSketchUpItem(r)));
+      } else if (filterMode === 'all') {
+        const order = SCENE_COMPARE_ORDERS[p.id];
+        if (order && sketchupViews.length > 0) {
+          const used = new Set();
+          order.forEach(id => {
+            const found = allRenders.find(r => r && r.id === id && !r.isAIRender);
+            if (found) {
+              used.add(found);
+              items.push(buildItemForRender(found));
+            }
+          });
+          allRenders.forEach(r => {
+            if (r && !r.isAIRender && !used.has(r)) {
+              items.push(buildItemForRender(r));
+            }
+          });
+        } else {
+          finalRenders.forEach(r => items.push(build3DItem(r)));
+          sketchupViews.forEach(r => items.push(buildSketchUpItem(r)));
+        }
+      }
+
+      // 2D 도면 목록 (⚠️ d.enabled === true인 도면만 엄격히 수록)
+      if (filterMode === 'all' || filterMode === '2d') {
+        const drawings = p.drawings || [];
+        const activeDrawings = drawings.filter(d => d.enabled === true);
+        activeDrawings.forEach((d, idx) => {
+          const icon = d.key === 'floor' ? '📐' : (d.key === 'ceiling' ? '💡' : (d.key === 'elevation' ? '🏛️' : (d.key === 'detail' ? '🔍' : '📄')));
+          items.push({
+            mediaType: '2d',
+            id: d.id,
+            drawingKey: d.key || d.id,
+            drawingIndex: idx,
+            title: d.title,
+            scale: d.scale || '2D CAD',
+            desc: d.desc,
+            image: d.image,
+            tag: `📐 2D CAD 도면 (${idx + 1}/${activeDrawings.length}) · ${d.title}`,
+            icon: icon,
+            isPrimary: false
+          });
         });
-      });
+      }
 
       return items;
     }
@@ -4022,6 +4274,37 @@
                         </button>
                       `;
                     }).join('')}
+                    ${(() => {
+                      const skIdx = (p.renders || []).findIndex(r => r && r.isSketchUp);
+                      const skCount = (p.renders || []).filter(r => r && r.isSketchUp).length;
+                      const aiCount = (p.renders || []).filter(r => r && r.isAIRender).length;
+                      let extraBtns = '';
+                      if (skIdx !== -1) {
+                        extraBtns += `
+                          <button 
+                            onclick="openModal('${p.id}', 'sketchup', 0)" 
+                            class="px-3.5 py-2 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 text-xs font-mono transition-all group inline-flex items-center gap-1.5 cursor-pointer"
+                            title="SketchUp 3D 모델링 원본 뷰 보기"
+                          >
+                            <span class="font-semibold">SketchUp (${skCount})</span>
+                            <span class="opacity-60 text-[10px]">↗</span>
+                          </button>
+                        `;
+                      }
+                      if (aiCount > 0) {
+                        extraBtns += `
+                          <button 
+                            onclick="openModal('${p.id}', 'ai', 0)" 
+                            class="px-3.5 py-2 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 text-xs font-mono transition-all group inline-flex items-center gap-1.5 cursor-pointer"
+                            title="AI 렌더링 뷰 보기"
+                          >
+                            <span class="font-semibold">AI Render (${aiCount})</span>
+                            <span class="opacity-60 text-[10px]">↗</span>
+                          </button>
+                        `;
+                      }
+                      return extraBtns;
+                    })()}
                     <button 
                       onclick="focusProjectIn3D('${p.id}')" 
                       class="px-3.5 py-2 bg-stone-950 hover:bg-stone-800 text-white border border-stone-950 text-xs font-mono transition-all inline-flex items-center gap-1.5 cursor-pointer"
@@ -4343,12 +4626,14 @@
       const gridEl = document.getElementById('our-space-grid');
       if (!gridEl) return;
       gridEl.innerHTML = PROJECTS.map((p, idx) => {
-        const thumb = getProjectThumbnail(p);
+        const aiObj = (p.renders || []).find(r => r && r.isAIRender);
+        const thumb = (aiObj && aiObj.image) ? aiObj.image : getProjectThumbnail(p);
+        const clickMode = aiObj ? 'ai' : 'render';
         const num = String(idx + 1).padStart(2, '0');
         return `
           <div
             onmouseenter="setHomieFeatureBg('${thumb}')"
-            onclick="openModal('${p.id}', 'render', 0)"
+            onclick="openModal('${p.id}', '${clickMode}', 0)"
             class="group cursor-pointer bg-white p-2.5 shadow-xl transition-transform duration-300 hover:-translate-y-1"
           >
             <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
@@ -4430,7 +4715,7 @@
       const items = [];
       PROJECTS.forEach(p => {
         (p.renders || []).forEach((r, rIdx) => {
-          if (r && r.image) {
+          if (r && r.image && !r.isSketchUp) {
             items.push({
               projectId: p.id,
               number: p.number,
@@ -6126,16 +6411,27 @@
       document.body.style.overflow = 'hidden';
     }
 
-    // 모달 상단 2D/3D 툴바 및 썸네일 동기화 함수
+    // 모달 상단 2D/3D/SketchUp 툴바 및 썸네일 동기화 함수
     function renderModalTabs(projectId, activeView) {
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
       const badge3d = document.getElementById('modal-badge-count-3d');
       const badge2d = document.getElementById('modal-badge-count-2d');
-      const rendersCount = p.renders ? p.renders.length : 1;
+      const btnSk = document.getElementById('modal-btn-type-sketchup');
+      const badgeSk = document.getElementById('modal-badge-count-sketchup');
+      const rendersCount = (p.renders || []).filter(r => r && !r.isSketchUp).length || 1;
+      const skCount = (p.renders || []).filter(r => r && r.isSketchUp).length;
       const activeDrawingsCount = (p.drawings || []).filter(d => d.enabled === true).length;
       if (badge3d) badge3d.innerText = `${rendersCount}컷`;
       if (badge2d) badge2d.innerText = activeDrawingsCount > 0 ? `${activeDrawingsCount}종` : '0개 (제외됨)';
+      if (btnSk) {
+        if (skCount > 0) {
+          btnSk.classList.remove('hidden');
+          if (badgeSk) badgeSk.innerText = `${skCount}컷`;
+        } else {
+          btnSk.classList.add('hidden');
+        }
+      }
       renderUnifiedThumbnails(p, currentActiveMediaIndex);
     }
 
@@ -6145,7 +6441,7 @@
     function switchModalMediaByIndex(mediaIndex, direction = 0) {
       if (!currentActiveProject) return;
       const p = currentActiveProject;
-      const mediaList = getProjectActiveMedia(p);
+      const mediaList = getProjectActiveMedia(p, currentModalFilter);
       if (mediaList.length === 0) return;
 
       currentActiveMediaIndex = (mediaIndex + mediaList.length) % mediaList.length;
@@ -6159,52 +6455,87 @@
       const prevBtn = document.getElementById('modal-btn-prev-render');
       const nextBtn = document.getElementById('modal-btn-next-render');
       const seqBadge = document.getElementById('modal-media-sequence-badge');
+      const btnAll = document.getElementById('modal-btn-type-all');
       const btn3d = document.getElementById('modal-btn-type-3d');
+      const btnAi = document.getElementById('modal-btn-type-ai');
       const btn2d = document.getElementById('modal-btn-type-2d');
+      const btnSk = document.getElementById('modal-btn-type-sketchup');
+      const badgeAll = document.getElementById('modal-badge-count-all');
       const badge3d = document.getElementById('modal-badge-count-3d');
+      const badgeAi = document.getElementById('modal-badge-count-ai');
       const badge2d = document.getElementById('modal-badge-count-2d');
+      const badgeSk = document.getElementById('modal-badge-count-sketchup');
       const setPrimaryBtn = document.getElementById('modal-btn-set-primary');
       const excludeBtn = document.getElementById('modal-btn-exclude-drawing');
 
-      const rendersCount = p.renders ? p.renders.length : 1;
+      const rendersCount = (p.renders || []).filter(r => r && !r.isSketchUp && !r.isAIRender).length || 1;
+      const aiCount = (p.renders || []).filter(r => r && r.isAIRender).length;
+      const skCount = (p.renders || []).filter(r => r && r.isSketchUp).length;
       const activeDrawingsCount = (p.drawings || []).filter(d => d.enabled === true).length;
+      const allCount = rendersCount + skCount + activeDrawingsCount;
 
-      // 1. 2D / 3D 버튼군 및 수량 뱃지 상태 업데이트
+      // 1. 전체 비교 / SketchUp / 3D 렌더링 / AI 렌더링 / CAD 도면 버튼군 및 수량 뱃지 상태 업데이트
+      if (badgeAll) badgeAll.innerText = `${allCount}`;
       if (badge3d) badge3d.innerText = `${rendersCount}컷`;
-      if (badge2d) badge2d.innerText = activeDrawingsCount > 0 ? `${activeDrawingsCount}종` : '0개 (제외됨)';
+      if (badge2d) badge2d.innerText = activeDrawingsCount > 0 ? `${activeDrawingsCount}종` : '0종';
+      if (btnAi) {
+        if (aiCount > 0) {
+          btnAi.classList.remove('hidden');
+          if (badgeAi) badgeAi.innerText = `${aiCount}컷`;
+        } else {
+          btnAi.classList.add('hidden');
+        }
+      }
+      if (btnSk) {
+        if (skCount > 0) {
+          btnSk.classList.remove('hidden');
+          if (badgeSk) badgeSk.innerText = `${skCount}컷`;
+        } else {
+          btnSk.classList.add('hidden');
+        }
+      }
 
-      if (item.mediaType === '3d') {
-        currentActiveView = 'render';
+      const activeBtnCls = "flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer";
+      const activeBadgeCls = "text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono";
+      const idleBtnCls = "flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer";
+      const idleBadgeCls = "text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono";
+
+      if (btnAll) { btnAll.className = currentModalFilter === 'all' ? activeBtnCls : idleBtnCls; }
+      if (badgeAll) { badgeAll.className = currentModalFilter === 'all' ? activeBadgeCls : idleBadgeCls; }
+      if (btn3d) { btn3d.className = currentModalFilter === '3d' ? activeBtnCls : idleBtnCls; }
+      if (badge3d) { badge3d.className = currentModalFilter === '3d' ? activeBadgeCls : idleBadgeCls; }
+      if (btnAi && aiCount > 0) {
+        btnAi.className = currentModalFilter === 'ai' ? activeBtnCls : idleBtnCls;
+        if (badgeAi) badgeAi.className = currentModalFilter === 'ai' ? activeBadgeCls : idleBadgeCls;
+      }
+      if (btn2d) {
+        btn2d.className = activeDrawingsCount === 0
+          ? "flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold transition-all text-stone-500 opacity-40 cursor-not-allowed"
+          : (currentModalFilter === '2d' ? activeBtnCls : idleBtnCls);
+        btn2d.title = activeDrawingsCount === 0 ? "포함된 2D 도면이 없습니다 (모두 제외됨)" : "2D CAD 실시도면만 모아보기";
+      }
+      if (badge2d) { badge2d.className = currentModalFilter === '2d' ? activeBadgeCls : idleBadgeCls; }
+      if (btnSk && skCount > 0) {
+        btnSk.className = currentModalFilter === 'sketchup' ? activeBtnCls : idleBtnCls;
+        if (badgeSk) badgeSk.className = currentModalFilter === 'sketchup' ? activeBadgeCls : idleBadgeCls;
+      }
+
+      if (item.mediaType === '3d' || item.mediaType === 'sketchup' || item.mediaType === 'ai') {
+        currentActiveView = item.mediaType === 'sketchup' ? 'sketchup' : (item.mediaType === 'ai' ? 'ai' : 'render');
         currentActiveRenderIndex = item.renderIndex;
-        if (btn3d) {
-          btn3d.className = "flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer";
-          if (badge3d) badge3d.className = "text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono";
-        }
-        if (btn2d) {
-          btn2d.className = activeDrawingsCount === 0
-            ? "flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-bold transition-all text-stone-500 opacity-40 cursor-not-allowed"
-            : "flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer";
-          if (badge2d) badge2d.className = "text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono";
-          btn2d.title = activeDrawingsCount === 0 ? "포함된 2D 도면이 없습니다 (모두 제외됨)" : "2D CAD 실시도면 구역으로 이동";
-        }
       } else {
         currentActiveView = item.id;
-        if (btn3d) {
-          btn3d.className = "flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-bold transition-all text-stone-400 md:text-stone-700 hover:bg-stone-800 md:hover:bg-stone-200 cursor-pointer";
-          if (badge3d) badge3d.className = "text-[10px] px-1.5 py-0.5 bg-stone-800 md:bg-stone-200 text-stone-300 md:text-stone-700 font-semibold font-mono";
-        }
-        if (btn2d) {
-          btn2d.className = "flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-bold transition-all shadow-xs bg-stone-800 md:bg-stone-900 text-white cursor-pointer";
-          if (badge2d) badge2d.className = "text-[10px] px-1.5 py-0.5 bg-stone-700 md:bg-stone-800 text-stone-200 font-semibold font-mono";
-          btn2d.title = "2D CAD 실시도면 구역 (현재 선택됨)";
-        }
       }
 
       // 2. 통합 순서 인디케이터 배지 갱신
       if (seqBadge) {
         const shortName = item.mediaType === '3d'
-          ? (item.isPrimary ? '3D 메인' : `3D #${item.renderIndex + 1}`)
-          : `2D · ${item.title.split('(')[0].trim().replace(/^\d+\.\s*/, '')}`;
+          ? (item.isPrimary ? '3D 메인' : `3D #${(item.subIndex ?? item.renderIndex) + 1}`)
+          : (item.mediaType === 'ai'
+            ? `AI 렌더링 #${(item.aiIndex ?? 0) + 1}`
+            : (item.mediaType === 'sketchup'
+              ? `SketchUp #${(item.sketchupIndex ?? 0) + 1}`
+              : `2D · ${item.title.split('(')[0].trim().replace(/^\d+\.\s*/, '')}`));
         seqBadge.innerText = `${currentActiveMediaIndex + 1} / ${mediaList.length} · ${shortName}`;
       }
 
@@ -6262,14 +6593,27 @@
         if (item.mediaType === '3d') {
           imgEl.className = "w-full h-full object-contain md:object-cover";
           // ⭐️ 노란색 대표 썸네일 박스 전면 제거 (오직 감상용 단정한 모노크롬 텍스트만 유지) ⭐️
+          const renderLabelPrefix = item.isAIRender ? 'AI RENDERING' : '3D PERSPECTIVE';
           if (isEditorMode && !item.isPrimary) {
-            tagEl.innerHTML = `<span>3D PERSPECTIVE (${item.renderIndex + 1}/${rendersCount})</span> <button type="button" onclick="setPrimaryFromViewer()" class="bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-mono text-[10px] px-2 py-0.5 shadow-sm transition-all cursor-pointer flex items-center gap-1" title="이 렌더를 대표 메인 썸네일로 지정">대표로 지정</button>`;
+            tagEl.innerHTML = `<span>${renderLabelPrefix} (${(item.subIndex ?? item.renderIndex) + 1}/${rendersCount})</span> <button type="button" onclick="setPrimaryFromViewer()" class="bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-mono text-[10px] px-2 py-0.5 shadow-sm transition-all cursor-pointer flex items-center gap-1" title="이 렌더를 대표 메인 썸네일로 지정">대표로 지정</button>`;
           } else {
-            tagEl.innerHTML = `<span>3D PERSPECTIVE (${item.renderIndex + 1}/${rendersCount})</span>`;
+            tagEl.innerHTML = `<span>${renderLabelPrefix} (${(item.subIndex ?? item.renderIndex) + 1}/${rendersCount})</span>`;
           }
           tagEl.className = "hidden sm:flex absolute bottom-4 right-4 bg-black/85 text-stone-200 text-xs px-3.5 py-1.5 font-mono border border-stone-700 items-center gap-2 z-10";
 
-          scaleBadge.innerText = (item.scale === '⭐ 3D MAIN' || item.scale === '3D MAIN') ? '3D PERSPECTIVE' : item.scale;
+          scaleBadge.innerText = item.isAIRender ? 'AI RENDER' : ((item.scale === '⭐ 3D MAIN' || item.scale === '3D MAIN') ? '3D PERSPECTIVE' : item.scale);
+          scaleBadge.className = "px-2 py-0.5 bg-stone-800 md:bg-stone-900 text-white font-mono font-bold text-[10.5px] sm:text-[11px] shrink-0";
+        } else if (item.mediaType === 'ai') {
+          imgEl.className = "w-full h-full object-contain md:object-cover";
+          tagEl.innerHTML = `<span>AI RENDERING (${(item.aiIndex ?? 0) + 1}/${aiCount})</span>`;
+          tagEl.className = "hidden sm:flex absolute bottom-4 right-4 bg-black/85 text-stone-200 text-xs px-3.5 py-1.5 font-mono border border-stone-700 items-center gap-2 z-10";
+          scaleBadge.innerText = 'AI RENDER';
+          scaleBadge.className = "px-2 py-0.5 bg-stone-800 md:bg-stone-900 text-white font-mono font-bold text-[10.5px] sm:text-[11px] shrink-0";
+        } else if (item.mediaType === 'sketchup') {
+          imgEl.className = "w-full h-full object-contain md:object-cover";
+          tagEl.innerHTML = `<span>SKETCHUP 3D MODELING (${(item.sketchupIndex ?? 0) + 1}/${skCount})</span>`;
+          tagEl.className = "hidden sm:flex absolute bottom-4 right-4 bg-black/85 text-stone-200 text-xs px-3.5 py-1.5 font-mono border border-stone-700 items-center gap-2 z-10";
+          scaleBadge.innerText = 'SKETCHUP 3D';
           scaleBadge.className = "px-2 py-0.5 bg-stone-800 md:bg-stone-900 text-white font-mono font-bold text-[10.5px] sm:text-[11px] shrink-0";
         } else {
           imgEl.className = "w-full h-full object-contain bg-white p-2";
@@ -6325,32 +6669,51 @@
       }
     }
 
-    // ⭐️ [기존 switchModalView 호환 브릿지] ⭐️
+    // ⭐️ [기존 switchModalView 호환 브릿지 — 클릭한 버튼에 맞춰 전용 필터 또는 비교 모드 진입] ⭐️
     function switchModalView(mode, renderIndex = 0, direction = 0) {
       if (!currentActiveProject) return;
-      const mediaList = getProjectActiveMedia(currentActiveProject);
-      if (mediaList.length === 0) return;
+      if (mode === 'render') {
+        currentModalFilter = 'all';
+      } else if (mode === 'sketchup') {
+        currentModalFilter = 'sketchup';
+      } else if (mode === 'ai') {
+        currentModalFilter = 'ai';
+      } else {
+        currentModalFilter = '2d';
+      }
+      const mediaList = getProjectActiveMedia(currentActiveProject, currentModalFilter);
+      if (mediaList.length === 0) {
+        currentModalFilter = 'all';
+      }
+      const finalList = getProjectActiveMedia(currentActiveProject, currentModalFilter);
+      if (finalList.length === 0) return;
 
       let targetIdx = 0;
       if (mode === 'render') {
-        targetIdx = mediaList.findIndex(m => m.mediaType === '3d' && m.renderIndex === renderIndex);
+        if (renderIndex === 0) {
+          targetIdx = 0;
+        } else {
+          targetIdx = finalList.findIndex(m => (m.mediaType === '3d' || m.mediaType === 'ai') && m.renderIndex === renderIndex);
+          if (targetIdx === -1) targetIdx = 0;
+        }
+      } else if (mode === 'sketchup') {
+        targetIdx = finalList.findIndex(m => m.mediaType === 'sketchup' && m.sketchupIndex === renderIndex);
+        if (targetIdx === -1) targetIdx = 0;
+      } else if (mode === 'ai') {
+        targetIdx = finalList.findIndex(m => m.mediaType === 'ai' && m.aiIndex === renderIndex);
         if (targetIdx === -1) targetIdx = 0;
       } else {
-        targetIdx = mediaList.findIndex(m => m.mediaType === '2d' && (m.id === mode || m.drawingKey === mode));
-        if (targetIdx === -1) {
-          // 해당 도면이 제외되었거나 없으면 첫 번째 2D 도면 혹은 3D 메인으로 폴백
-          const fallback2d = mediaList.findIndex(m => m.mediaType === '2d');
-          targetIdx = fallback2d !== -1 ? fallback2d : 0;
-        }
+        targetIdx = finalList.findIndex(m => m.mediaType === '2d' && (m.id === mode || m.drawingKey === mode));
+        if (targetIdx === -1) targetIdx = 0;
       }
       switchModalMediaByIndex(targetIdx, direction);
     }
 
-    // ⭐️ [이미지 밑에서 골라서 볼 수 있는 3D & 2D 통합 썸네일 스트립 렌더링] ⭐️
+    // ⭐️ [이미지 밑에서 골라서 볼 수 있는 필터 연동 썸네일 스트립 렌더링] ⭐️
     function renderUnifiedThumbnails(p, activeMediaIndex) {
       const thumbStrip = document.getElementById('modal-unified-thumbnails');
       if (!thumbStrip) return;
-      const mediaList = getProjectActiveMedia(p);
+      const mediaList = getProjectActiveMedia(p, currentModalFilter);
       if (mediaList.length <= 1) {
         thumbStrip.classList.add('hidden');
         return;
@@ -6359,7 +6722,10 @@
 
       thumbStrip.innerHTML = mediaList.map((item, idx) => {
         const isActive = idx === activeMediaIndex;
-        if (item.mediaType === '3d') {
+        if (item.mediaType === '3d' || item.mediaType === 'sketchup' || item.mediaType === 'ai') {
+          const badgeLabel = item.mediaType === 'sketchup'
+            ? `SK #${(item.sketchupIndex ?? 0) + 1}`
+            : (item.mediaType === 'ai' ? `AI #${(item.aiIndex ?? 0) + 1}` : `3D #${(item.subIndex ?? item.renderIndex) + 1}`);
           return `
             <button 
               type="button"
@@ -6369,7 +6735,7 @@
               title="${item.title}"
             >
               <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
-              <span class="absolute bottom-0 right-0 bg-stone-950/85 text-white font-mono text-[9px] px-1 font-bold">3D #${item.renderIndex + 1}</span>
+              <span class="absolute bottom-0 right-0 bg-stone-950/85 text-white font-mono text-[9px] px-1 font-bold">${badgeLabel}</span>
             </button>
           `;
         } else {
@@ -6401,53 +6767,28 @@
       }
     }
 
-    // ⭐️ [미디어 통합 연속 슬라이드 네비게이션: 3D ~ 2D 모두 이어져서 순환] ⭐️
+    // ⭐️ [현재 선택된 탭(비교 / SketchUp / 3D 렌더링 / CAD 도면) 내 연속 슬라이드 네비게이션] ⭐️
     function navigateModalMedia(direction) {
       if (!currentActiveProject) return;
-      const mediaList = getProjectActiveMedia(currentActiveProject);
+      const mediaList = getProjectActiveMedia(currentActiveProject, currentModalFilter);
       if (mediaList.length <= 1) return;
       const nextIndex = (currentActiveMediaIndex + direction + mediaList.length) % mediaList.length;
       switchModalMediaByIndex(nextIndex, direction);
     }
 
-    // ⭐️ [2D / 3D 버튼 클릭 시 섹션 원클릭 전환 헬퍼] ⭐️
+    // ⭐️ [비교 / SketchUp / 3D 렌더링 / CAD 도면 전용 필터 원클릭 전환] ⭐️
     function jumpToMediaType(type) {
       if (!currentActiveProject) return;
-      const mediaList = getProjectActiveMedia(currentActiveProject);
-      if (mediaList.length === 0) return;
-
-      const currentItem = mediaList[currentActiveMediaIndex];
-
-      if (type === '3d') {
-        if (!currentItem || currentItem.mediaType !== '3d') {
-          const targetIdx = mediaList.findIndex(m => m.mediaType === '3d');
-          if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, -1);
-        } else {
-          // 이미 3D를 보고 있다면 다음 3D 컷으로 순환
-          const renders = mediaList.filter(m => m.mediaType === '3d');
-          if (renders.length > 1) {
-            const nextRenderSubIdx = (currentItem.renderIndex + 1) % renders.length;
-            const targetIdx = mediaList.findIndex(m => m.mediaType === '3d' && m.renderIndex === nextRenderSubIdx);
-            if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, 1);
-          }
-        }
-      } else if (type === '2d') {
-        const drawings = mediaList.filter(m => m.mediaType === '2d');
-        if (drawings.length === 0) {
-          showUploadToast('⚠️ 이 프로젝트에 포함된 2D 도면이 없습니다. (모두 제외됨)');
-          return;
-        }
-        if (!currentItem || currentItem.mediaType !== '2d') {
-          const targetIdx = mediaList.findIndex(m => m.mediaType === '2d');
-          if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, 1);
-        } else {
-          // 이미 2D를 보고 있다면 다음 2D 도면으로 순환
-          if (drawings.length > 1) {
-            const nextDrawSubIdx = (currentItem.drawingIndex + 1) % drawings.length;
-            const targetIdx = mediaList.findIndex(m => m.mediaType === '2d' && m.drawingIndex === nextDrawSubIdx);
-            if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, 1);
-          }
-        }
+      const filtered = getProjectActiveMedia(currentActiveProject, type);
+      if (filtered.length === 0) {
+        if (type === '2d') showUploadToast('⚠️ 이 프로젝트에 포함된 2D 도면이 없습니다.');
+        return;
+      }
+      if (currentModalFilter === type) {
+        if (filtered.length > 1) switchModalMediaByIndex((currentActiveMediaIndex + 1) % filtered.length, 1);
+      } else {
+        currentModalFilter = type;
+        switchModalMediaByIndex(0, 0);
       }
     }
 
@@ -9966,7 +10307,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-16-v33';
+    const PORTFOLIO_DATA_VERSION = '2026-12-16-v60';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
