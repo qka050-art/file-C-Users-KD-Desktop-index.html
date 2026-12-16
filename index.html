@@ -178,11 +178,13 @@
         background-image: var(--t-glow);
       }
       #web-hero-badge {
-        background-color: rgba(15, 23, 42, 0.55) !important;
-        color: #F8FAFC !important;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        border-radius: 9999px;
-        backdrop-filter: blur(10px);
+        background-color: transparent !important;
+        color: #64748B !important;
+        border: none !important;
+        border-radius: 0 !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        font-weight: 600 !important;
       }
       #portfolio-section-title, #web-profile-name {
         color: var(--t-text) !important;
@@ -191,13 +193,19 @@
         color: var(--t-muted) !important;
       }
       #web-hero-title1 {
-        color: #FFFFFF !important;
+        background: linear-gradient(135deg, #7C8594 0%, #A3ACB9 48%, #646E7D 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
       }
       #web-hero-title2 {
-        color: #E2E8F0 !important;
+        background: linear-gradient(135deg, #2D3748 0%, #526277 48%, #1A202C 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
       }
       #web-hero-desc {
-        color: rgba(248, 250, 252, 0.9) !important;
+        color: #4B5563 !important;
       }
       #web-layout #portfolio {
         background-color: var(--t-surface-alt) !important;
@@ -234,57 +242,36 @@
       #web-layout #projects-list p {
         color: var(--t-muted) !important;
       }
-      #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
+      #web-layout section:first-of-type a[href="#portfolio"],
       #web-layout button[onclick*="openModal"][onclick*="'render'"],
       #web-layout header button[onclick="generatePDF('portfolio')"],
-      #web-layout #designer-profile button[onclick="generatePDF('resume')"] {
-        background: linear-gradient(145deg, #FFFFFF 0%, #E2E8F0 35%, #B8C4D2 72%, #EDF2F7 100%) !important;
-        color: #141A22 !important;
-        border: 1px solid #8E9CAD !important;
-        box-shadow:
-          inset 0 2px 0 rgba(255, 255, 255, 0.96),
-          inset 0 -2px 4px rgba(15, 23, 42, 0.16),
-          0 4px 0 #7C8A9B,
-          0 10px 22px -6px rgba(15, 23, 42, 0.36) !important;
-        border-radius: 0.85rem;
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.25s ease !important;
+      #web-layout #designer-profile button[onclick="generatePDF('resume')"],
+      #web-layout button[onclick="openHeroCurrentModal()"] {
+        background: #0B0B0C !important;
+        color: #FFFFFF !important;
+        border: 1px solid #0B0B0C !important;
+        box-shadow: none !important;
+        border-radius: 9999px !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
       }
-      #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):hover,
+      #web-layout section:first-of-type a[href="#portfolio"]:hover,
       #web-layout button[onclick*="openModal"][onclick*="'render'"]:hover,
       #web-layout header button[onclick="generatePDF('portfolio')"]:hover,
-      #web-layout #designer-profile button[onclick="generatePDF('resume')"]:hover {
-        background: linear-gradient(145deg, #FFFFFF 0%, #EDF2F7 35%, #C8D3DF 72%, #F8FAFC 100%) !important;
-        border-color: #748396 !important;
-        transform: translateY(-2px);
-        box-shadow:
-          inset 0 2px 0 rgba(255, 255, 255, 1),
-          inset 0 -2px 4px rgba(15, 23, 42, 0.14),
-          0 6px 0 #7C8A9B,
-          0 14px 26px -6px rgba(15, 23, 42, 0.42) !important;
+      #web-layout #designer-profile button[onclick="generatePDF('resume')"]:hover,
+      #web-layout button[onclick="openHeroCurrentModal()"]:hover {
+        background: #27272A !important;
+        border-color: #27272A !important;
+        color: #FFFFFF !important;
+        transform: translateY(-1px) !important;
+        box-shadow: none !important;
       }
-      #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):active,
+      #web-layout section:first-of-type a[href="#portfolio"]:active,
       #web-layout button[onclick*="openModal"][onclick*="'render'"]:active,
       #web-layout header button[onclick="generatePDF('portfolio')"]:active,
-      #web-layout #designer-profile button[onclick="generatePDF('resume')"]:active {
-        transform: translateY(2px);
-        box-shadow:
-          inset 0 2px 4px rgba(15, 23, 42, 0.22),
-          0 1px 0 #7C8A9B,
-          0 4px 10px -4px rgba(15, 23, 42, 0.28) !important;
-      }
-      #web-layout button[onclick="openHeroCurrentModal()"] {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(180, 194, 210, 0.2) 55%, rgba(235, 241, 248, 0.28) 100%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.55) !important;
-        color: #FFFFFF !important;
-        box-shadow:
-          inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
-          inset 0 -2px 4px rgba(0, 0, 0, 0.28),
-          0 4px 0 rgba(15, 23, 42, 0.48),
-          0 10px 22px -6px rgba(0, 0, 0, 0.5) !important;
-      }
-      #web-layout button[onclick="openHeroCurrentModal()"]:hover {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(203, 213, 225, 0.3) 100%) !important;
-        transform: translateY(-2px);
+      #web-layout #designer-profile button[onclick="generatePDF('resume')"]:active,
+      #web-layout button[onclick="openHeroCurrentModal()"]:active {
+        transform: translateY(0px) !important;
+        box-shadow: none !important;
       }
       #web-layout button[onclick*="generatePDF"],
       #web-layout #web-profile-software > div,
@@ -972,6 +959,26 @@
         border-bottom: 1px solid #EAEAEA !important;
         box-shadow: none !important;
       }
+      body[data-theme="pompidou-white"] #web-hero-title1 {
+        background: linear-gradient(135deg, #7C8594 0%, #A3ACB9 48%, #646E7D 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+      }
+      body[data-theme="pompidou-white"] #web-hero-title2 {
+        background: linear-gradient(135deg, #2D3748 0%, #526277 48%, #1A202C 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+      }
+      body[data-theme="pompidou-white"] #web-hero-desc {
+        color: #4B5563 !important;
+      }
+      body[data-theme="pompidou-white"] #web-hero-badge {
+        background-color: transparent !important;
+        color: #64748B !important;
+        font-weight: 600 !important;
+      }
       body[data-theme="pompidou-white"] #web-layout section:first-of-type {
         max-width: 100% !important;
         padding: 0 !important;
@@ -981,7 +988,7 @@
         border-radius: 0px !important;
         border: none !important;
         box-shadow: none !important;
-        height: 700px;
+        height: 500px;
       }
       body[data-theme="pompidou-white"] #hero-render-strip-track img {
         image-rendering: -webkit-optimize-contrast;
@@ -991,7 +998,7 @@
           padding: 0 !important;
         }
         body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell {
-          height: 520px;
+          height: 300px;
         }
       }
       body[data-theme="pompidou-white"] #web-layout #portfolio,
@@ -1047,7 +1054,7 @@
         box-shadow: none !important;
       }
       body[data-theme="pompidou-white"] #web-layout button,
-      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
+      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):not(#homie-about-section a),
       body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-badge-"],
       body[data-theme="pompidou-white"] #web-layout #projects-list [id^="card-area-"] {
         border-radius: 9999px !important;
@@ -1069,8 +1076,8 @@
         border: 1px solid #E2E2E2 !important;
         color: #111111 !important;
       }
-      /* 퐁피두 모던 라운드 블랙 버튼 */
-      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio),
+      /* 호미 모던 라운드 블랙 버튼 */
+      body[data-theme="pompidou-white"] #web-layout section:first-of-type a[href="#portfolio"],
       body[data-theme="pompidou-white"] #web-layout button[onclick*="openModal"][onclick*="'render'"],
       body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"],
       body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('resume')"] {
@@ -1079,13 +1086,23 @@
         border: 1px solid #000000 !important;
         transform: none !important;
       }
-      body[data-theme="pompidou-white"] #web-layout a[href="#portfolio"]:not(#web-nav-portfolio):hover,
+      body[data-theme="pompidou-white"] #web-layout section:first-of-type a[href="#portfolio"]:hover,
       body[data-theme="pompidou-white"] #web-layout button[onclick*="openModal"][onclick*="'render'"]:hover,
       body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"]:hover,
       body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('resume')"]:hover {
         background: #262626 !important;
         border-color: #262626 !important;
         transform: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #homie-feature-showcase a[href="#portfolio"] {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #FFFFFF !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout #homie-feature-showcase a[href="#portfolio"]:hover {
+        background: #000000 !important;
+        color: #FFFFFF !important;
+        border-color: #000000 !important;
       }
       body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
       body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
@@ -1106,14 +1123,101 @@
         transform: none !important;
       }
       body[data-theme="pompidou-white"] #web-layout button[onclick="openHeroCurrentModal()"] {
-        background: rgba(255, 255, 255, 0.92) !important;
-        border: 1px solid #FFFFFF !important;
-        color: #000000 !important;
+        background: #0B0B0C !important;
+        border: 1px solid #0B0B0C !important;
+        color: #FFFFFF !important;
+        box-shadow: none !important;
         transform: none !important;
       }
       body[data-theme="pompidou-white"] #web-layout button[onclick="openHeroCurrentModal()"]:hover {
-        background: #000000 !important;
+        background: #27272A !important;
+        border-color: #27272A !important;
         color: #FFFFFF !important;
+      }
+
+      /* ⭐️ [시그니처 <333* 투명 누끼 커스텀 마우스 커서] ⭐️ */
+      #custom-333-cursor {
+        display: none;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        body.has-custom-cursor,
+        body.has-custom-cursor a,
+        body.has-custom-cursor button,
+        body.has-custom-cursor [onclick] {
+          cursor: none !important;
+        }
+        body.has-custom-cursor input,
+        body.has-custom-cursor textarea,
+        body.has-custom-cursor select {
+          cursor: text !important;
+        }
+        body.has-custom-cursor #custom-333-cursor {
+          display: block;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 48px;
+          pointer-events: none;
+          z-index: 2147483647;
+          mix-blend-mode: difference;
+          opacity: 0;
+          transform: translate3d(-120px, -120px, 0);
+          transition: opacity 0.2s ease;
+          will-change: transform;
+        }
+        body.has-custom-cursor #custom-333-cursor img {
+          display: block;
+          width: 100%;
+          height: auto;
+          filter: invert(1);
+          transform-origin: 8% 50%;
+          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          user-select: none;
+          -webkit-user-drag: none;
+        }
+        body.has-custom-cursor #custom-333-cursor.is-hover img {
+          transform: scale(1.22) rotate(-4deg);
+        }
+        body.has-custom-cursor #custom-333-cursor.is-down img {
+          transform: scale(0.9);
+        }
+      }
+
+      /* ⭐️ [인터랙티브 3D 공간 오빗 & 뎁스 뷰어 스타일] ⭐️ */
+      #stage-3d-viewport {
+        perspective: 1450px;
+        perspective-origin: 50% 48%;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: pan-y;
+      }
+      #stage-3d-ring {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .stage-3d-panel {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform-style: preserve-3d;
+        backface-visibility: visible;
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        overflow: hidden;
+        background: #111111;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.42);
+      }
+      .stage-3d-panel:hover {
+        border-color: rgba(255, 255, 255, 0.65);
+      }
+      #stage-3d-depth-card {
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition: transform 0.12s ease-out;
+        box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.45);
       }
 
       /* ⭐️ [상단 풀사이즈 히어로 렌더링 스크롤 쇼케이스] ⭐️ */
@@ -1139,7 +1243,7 @@
       body > *:not(#print-area) {
         display: none !important;
       }
-      #web-layout, #museum-ambient-bg, #museum-room-pill, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { 
+      #web-layout, #museum-ambient-bg, #museum-room-pill, #custom-333-cursor, #portfolio-mode-toggle-btn, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { 
         display: none !important; 
       }
       #print-area {
@@ -1153,6 +1257,9 @@
   </style>
 </head>
 <body data-theme="pompidou-white" data-font="pretendard-clean" class="bg-white text-stone-900 antialiased font-sans pb-16">
+
+  <!-- ⭐️ [시그니처 <333* 투명 누끼 커스텀 마우스 커서] ⭐️ -->
+  <div id="custom-333-cursor" aria-hidden="true"><img src="assets/user_drawings/cursor_333.png" alt="" draggable="false" /></div>
 
   <!-- ⭐️ [미술관 전시실 스크롤 연동 그라데이션 배경 & 현재 전시실 인디케이터] ⭐️ -->
   <div id="museum-ambient-bg" aria-hidden="true"></div>
@@ -1188,249 +1295,338 @@
   <!-- ========================================== -->
   <div id="web-layout">
 
-    <!-- ⭐️ [최상단 포트폴리오 안내 띠 배너] ⭐️ -->
-    <div class="bg-stone-950 text-white text-xs py-2 px-6 border-b border-stone-800">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs font-mono">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span class="font-bold text-white tracking-wider">SPATIAL DESIGN &amp; INTERIOR ARCHITECTURE</span>
+    <!-- Header (Homie Minimal Studio Navigation) -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-stone-200/80 py-4 sticky top-0 z-40">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+        <!-- Left Navigation Links -->
+        <div class="hidden md:flex items-center gap-8 text-[11px] font-medium uppercase tracking-[0.12em] text-stone-600">
+          <a href="#web-layout" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
+            <span class="text-stone-400">+</span><span>Home</span>
+          </a>
+          <a href="#homie-about-section" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
+            <span class="text-stone-400">+</span><span>About</span>
+          </a>
+          <a href="#portfolio" id="web-nav-portfolio" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
+            <span class="text-stone-400">+</span><span>Project</span>
+          </a>
         </div>
-        <div class="flex items-center gap-3">
-          <span class="text-stone-400">신입 실내건축 디자이너 입사지원 공식 포트폴리오</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Header -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-stone-200 py-3.5 sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="onSecretLogoClick()" title="KD Portfolio">
-            <span class="text-2xl sm:text-[26px] font-semibold tracking-[0.08em] text-stone-950 font-display">
-              PORTFOLIO
-            </span>
-            <span class="px-2 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-stone-100 text-stone-800 border border-stone-300 font-bold">
-              Selected Works
-            </span>
-          </div>
-          <span class="text-[10px] tracking-[0.2em] text-stone-500 uppercase ml-5 font-mono">
-            Junior Interior Architect Portfolio
+        <!-- Center Minimal Architectural Mark (3-click secret admin preserved) -->
+        <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="onSecretLogoClick()" title="Lee Suyeong Portfolio">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20V9.5L12 4L20 9.5V20H4Z" stroke="#111111" stroke-width="1.6"/>
+            <path d="M12 4V20M12 12H20" stroke="#111111" stroke-width="1.4"/>
+            <rect x="4.8" y="12.6" width="6.5" height="6.6" fill="#111111"/>
+          </svg>
+          <span class="text-sm sm:text-[15px] font-bold tracking-[0.14em] uppercase text-black font-display">
+            LEE SUYEONG
           </span>
         </div>
 
-        <nav class="hidden md:flex items-center space-x-7 text-xs font-semibold uppercase tracking-wider text-stone-600">
-          <a href="#portfolio" id="web-nav-portfolio" class="hover:text-stone-950 transition-colors">핵심 프로젝트 보기</a>
-          <a href="#designer-profile" class="hover:text-stone-950 transition-colors">지원자 프로필 (Profile)</a>
+        <!-- Right Navigation & Action Pills -->
+        <nav class="flex items-center gap-2 sm:gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-stone-600">
+          <a href="#interactive-3d-section" class="hidden lg:inline-flex items-center gap-1.5 hover:text-black transition-colors">
+            <span class="text-stone-400">+</span><span>3D View</span>
+          </a>
+          <a href="#designer-profile" class="hidden lg:inline-flex items-center gap-1.5 hover:text-black transition-colors">
+            <span class="text-stone-400">+</span><span>Profile</span>
+          </a>
           <div class="flex items-center gap-2">
             <button 
               onclick="openResumeModal('landing')"
-              class="editor-only px-3 py-2 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              class="editor-only px-3 py-1.5 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-300 text-stone-900 text-[11px] font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer rounded-full"
               title="대문(홈) 상단 배지, 메인 슬로건 및 소개글을 직접 수정합니다"
             >
-              <span>🏠 대문 문구 수정</span>
+              <span>🏠 대문 수정</span>
             </button>
             <button 
               onclick="openResumeModal('resume')"
-              class="editor-only px-3 py-2 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              class="editor-only px-3 py-1.5 bg-stone-100 hover:bg-stone-900 hover:text-white border border-stone-300 text-stone-900 text-[11px] font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer rounded-full"
               title="이력서와 자기소개서 세부 내용을 실시간으로 직접 수정합니다"
             >
-              <span>✏️ 이력서·자소서 편집</span>
+              <span>✏️ 이력서 편집</span>
             </button>
             <button 
               onclick="exportCurrentWebsiteHTML()"
-              class="editor-only px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-700 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+              class="editor-only px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-700 text-[11px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer rounded-full"
               title="현재까지 수정한 모든 내용이 영구 반영된 최신 index.html 파일을 다운로드합니다"
             >
-              <span>💾 수정본 영구 저장</span>
+              <span>💾 영구 저장</span>
             </button>
             <button 
               onclick="generatePDF('resume')"
-              class="px-3.5 py-2 bg-white border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider hover:border-stone-950 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              class="px-3.5 py-1.5 bg-white border border-stone-300 text-stone-900 text-[11px] font-semibold uppercase tracking-wider hover:bg-black hover:text-white hover:border-black transition-all cursor-pointer rounded-full"
             >
-              <span>📄 이력서·자소서 다운로드</span>
+              <span>Resume &amp; CV</span>
             </button>
             <button 
               onclick="generatePDF('portfolio')"
-              class="px-4 py-2 bg-stone-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+              class="px-4 py-1.5 bg-black text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all cursor-pointer rounded-full"
             >
-              <span>📥 포트폴리오 다운로드</span>
+              <span>Portfolio PDF</span>
             </button>
           </div>
         </nav>
       </div>
     </header>
 
-    <!-- Hero Section: 풀사이즈 렌더링 스크롤 + 대문 문구 오버레이 -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-10">
-      <div
-        id="hero-showcase-shell"
-        onmouseenter="setHeroHoverPaused(true)"
-        onmouseleave="setHeroHoverPaused(false)"
-        class="relative w-full h-[560px] sm:h-[660px] lg:h-[700px] rounded-2xl overflow-hidden bg-stone-950 shadow-2xl border border-stone-300/40"
-      >
-        <!-- 배경: 가로 스크롤 가능한 풀사이즈 3D 렌더링 트랙 -->
+    <!-- Hero Section: Homie 2-Tier Editorial Header + 2K Full-Width Render Strip -->
+    <section class="bg-white">
+      <!-- Tier 1: White Editorial Band (Title Left | Intro + Pill CTA Center | 3D Cutout Model Right) -->
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          <!-- Left: Giant Bold Geometric Title -->
+          <div class="lg:col-span-5 space-y-2">
+            <div id="web-hero-badge" class="text-[11px] font-mono uppercase tracking-[0.18em] text-stone-400">
+              <span>Junior Interior Architect · Lee Suyeong</span>
+            </div>
+            <h1 class="text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-[-0.04em] text-black leading-[0.98] font-display">
+              <span id="web-hero-title1">Interior</span><br />
+              <span id="web-hero-title2">Design</span>
+            </h1>
+          </div>
+
+          <!-- Center: Concise Editorial Description + Pill CTA -->
+          <div class="lg:col-span-4 space-y-5">
+            <p id="web-hero-desc" class="text-stone-600 text-[13px] sm:text-sm font-normal leading-[1.7] whitespace-pre-line break-keep max-w-sm">
+              Interior architecture portfolio by Lee Suyeong.
+              Crafting commercial and cultural spaces through spatial logic, precision 2D CAD drafting, and 3D visualization.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="#portfolio"
+                class="px-6 py-2.5 bg-black text-white text-xs font-semibold tracking-wide hover:bg-stone-800 transition-all inline-flex items-center gap-2 rounded-full"
+              >
+                <span>Learn More</span>
+              </a>
+              <button
+                onclick="openHeroCurrentModal()"
+                type="button"
+                class="px-5 py-2.5 bg-white border border-stone-300 text-stone-900 text-xs font-semibold tracking-wide hover:bg-black hover:text-white hover:border-black transition-all inline-flex items-center gap-1.5 cursor-pointer rounded-full"
+              >
+                <span>View Detail</span>
+              </button>
+              <button
+                onclick="openResumeModal('landing')"
+                class="editor-only px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 border border-stone-400 cursor-pointer rounded-full"
+              >
+                <span>🏠 대문 수정</span>
+              </button>
+              <button
+                onclick="openResumeModal('resume')"
+                class="editor-only px-4 py-2 bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 border border-stone-900 cursor-pointer rounded-full"
+              >
+                <span>✏️ 이력서 수정</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Floating 3D Cutout Floorplan Model (Homie Signature Accent) -->
+          <div class="lg:col-span-3 flex justify-start lg:justify-end">
+            <div
+              onclick="openModal('proj-04-perfume-popup', 'render', 0)"
+              class="group cursor-pointer relative w-52 sm:w-64 lg:w-[270px] transition-transform duration-500 hover:scale-105"
+              title="향수 팝업 스토어 3D 공간 모델 보기"
+            >
+              <img
+                src="assets/user_drawings/hero_3d_iso_cutout.png?v=2"
+                alt="3D Spatial Plan Cutout"
+                class="w-full h-auto object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.16)] transition-transform duration-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- ⭐️ [배경 질감 & 스틸 테마 옵션 선택기 (관리자 편집 모드 전용)] ⭐️ -->
+        <div class="editor-only pt-5">
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-white/95 border border-stone-300 rounded-xl shadow-sm text-[11px] font-mono">
+            <span class="px-1.5 font-bold text-stone-700">배경 테마:</span>
+            <button type="button" onclick="setPortfolioTheme('pompidou-white')" data-theme-opt="pompidou-white" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-white border-2 border-black"></span>
+              <span>호미 화이트</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('museum-gallery')" data-theme-opt="museum-gallery" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#D8CBB8] via-[#4D3424] to-[#2C333D] border border-stone-400"></span>
+              <span>미술관 그라데이션</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('black-watercolor')" data-theme-opt="black-watercolor" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#525862] via-[#1B1E23] to-[#08090B] border border-stone-400"></span>
+              <span>블랙 수채화</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('raw-steel')" data-theme-opt="raw-steel" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#F3F5F7] via-[#9AA1A8] to-[#3B4046] border border-stone-500"></span>
+              <span>리얼 엠보스 스틸</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('frosted-mist')" data-theme-opt="frosted-mist" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#B9B9B6] border border-stone-500"></span>
+              <span>프로스트 미스트</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('reeded-glass')" data-theme-opt="reeded-glass" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C9D2DC] border border-stone-500"></span>
+              <span>모루유리 실버</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('warm-plaster')" data-theme-opt="warm-plaster" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D8D1C5] border border-stone-500"></span>
+              <span>웜 미스트 스톤</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('smoked-glass')" data-theme-opt="smoked-glass" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#252930] border border-stone-400"></span>
+              <span>스모크 글래스</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('brushed-silver')" data-theme-opt="brushed-silver" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C3CBD4] border border-stone-500"></span>
+              <span>브러시드 실버</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('dark-titanium')" data-theme-opt="dark-titanium" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#181D23] border border-[#C5CFD9]"></span>
+              <span>다크 티타늄</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('chrome-minimal')" data-theme-opt="chrome-minimal" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#E6EAF0] border border-[#223042]"></span>
+              <span>크롬 미니멀</span>
+            </button>
+            <button type="button" onclick="setPortfolioTheme('champagne-steel')" data-theme-opt="champagne-steel" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D4CFC7] border border-[#55524C]"></span>
+              <span>샴페인 스틸</span>
+            </button>
+          </div>
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 mt-1.5 bg-white/95 border border-stone-300 rounded-xl shadow-sm text-[11px]">
+            <span class="px-1.5 font-mono font-bold text-stone-700">인기 폰트:</span>
+            <button type="button" onclick="setPortfolioFont('pretendard-clean')" data-font-opt="pretendard-clean" style="font-family:'Plus Jakarta Sans','Pretendard',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">프리텐다드 모던</button>
+            <button type="button" onclick="setPortfolioFont('suit-neo')" data-font-opt="suit-neo" style="font-family:'Outfit','SUIT',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">수트 네오</button>
+            <button type="button" onclick="setPortfolioFont('space-grotesk')" data-font-opt="space-grotesk" style="font-family:'Space Grotesk','Pretendard',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">스페이스 아키텍처</button>
+            <button type="button" onclick="setPortfolioFont('syne-studio')" data-font-opt="syne-studio" style="font-family:'Syne','SUIT',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">시네 에디토리얼</button>
+            <button type="button" onclick="setPortfolioFont('wanted-sans')" data-font-opt="wanted-sans" style="font-family:'Wanted Sans Variable','Wanted Sans',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">원티드 산스</button>
+            <button type="button" onclick="setPortfolioFont('maruburi-soft')" data-font-opt="maruburi-soft" style="font-family:'Playfair Display','MaruBuri',serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">마루부리 모던명조</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 2: Crisp 2K Full-Width Render Banner (Safe Aspect Ratio, Zero Pixelation) -->
+      <div class="max-w-[1440px] mx-auto">
         <div
-          id="hero-render-strip-track"
-          onscroll="onHeroStripScroll()"
-          class="w-full h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"
+          id="hero-showcase-shell"
+          onmouseenter="setHeroHoverPaused(true)"
+          onmouseleave="setHeroHoverPaused(false)"
+          class="relative w-full h-[300px] sm:h-[420px] lg:h-[500px] overflow-hidden bg-stone-100"
         >
-          <!-- JS 동적 렌더링 -->
-        </div>
-
-        <!-- 밝고 화사한 미술관 채광 느낌의 최소 하단 가독성 오버레이 -->
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/38 via-transparent to-white/15"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/58 via-black/18 to-transparent"></div>
-
-        <!-- 상단 컨트롤 바: 배지 + 스크롤 화살표/일시정지/인디케이터 -->
-        <div class="absolute top-4 left-4 right-4 sm:top-6 sm:left-8 sm:right-8 flex flex-wrap items-center justify-between gap-3 z-20 pointer-events-none">
-          <div id="web-hero-badge" class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 text-[11px] sm:text-xs tracking-widest uppercase font-mono font-medium">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Junior Interior Architect &amp; Spatial Designer Portfolio</span>
+          <div
+            id="hero-render-strip-track"
+            onscroll="onHeroStripScroll()"
+            class="w-full h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"
+          >
+            <!-- JS 동적 렌더링 -->
           </div>
 
-          <div class="pointer-events-auto flex items-center gap-1.5 bg-black/55 backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1 text-white text-[11px] font-mono">
-            <span id="hero-slide-caption" class="hidden md:inline max-w-[190px] truncate text-stone-200 px-1.5"></span>
-            <button type="button" onclick="scrollHeroSlide(-1)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center cursor-pointer" title="이전 렌더링">◀</button>
-            <span id="hero-slide-counter" class="px-1 font-bold">1 / 16</span>
-            <button type="button" onclick="scrollHeroSlide(1)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center cursor-pointer" title="다음 렌더링">▶</button>
-            <button type="button" id="hero-marquee-toggle-btn" onclick="toggleHeroMarquee()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] cursor-pointer">⏸</button>
+          <!-- 하단 미니멀 컨트롤 필 (작품 가림 최소화) -->
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex items-center justify-between gap-3 z-20 pointer-events-none">
+            <div class="pointer-events-auto inline-flex items-center gap-2 bg-white/90 backdrop-blur-md text-stone-900 rounded-full px-3.5 py-1.5 text-[11px] font-mono shadow-sm">
+              <span id="hero-slide-caption" class="max-w-[200px] sm:max-w-xs truncate font-medium">PROJECT 01 · 여성의류 복합 매장</span>
+            </div>
+
+            <div class="pointer-events-auto flex items-center gap-1 bg-black/70 backdrop-blur-md rounded-full px-2.5 py-1 text-white text-[11px] font-mono">
+              <button type="button" onclick="scrollHeroSlide(-1)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center cursor-pointer" title="이전 렌더링">◀</button>
+              <span id="hero-slide-counter" class="px-1.5 font-bold">1 / 16</span>
+              <button type="button" onclick="scrollHeroSlide(1)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center cursor-pointer" title="다음 렌더링">▶</button>
+              <button type="button" id="hero-marquee-toggle-btn" onclick="toggleHeroMarquee()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] cursor-pointer">⏸</button>
+            </div>
+          </div>
+
+          <div id="hero-slide-dots" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⭐️ [Homie Style About & Key Metrics Band] ⭐️ -->
+    <section id="homie-about-section" class="bg-white py-16 sm:py-24 border-b border-stone-200/80">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: About label + Square Thumbnail Preview + Our Project link -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-10 lg:gap-20">
+          <span class="text-xs font-medium text-stone-400 tracking-wide">About Me</span>
+          <div class="space-y-3">
+            <div
+              onclick="openModal('proj-02-music-cafe', 'render', 0)"
+              class="w-40 sm:w-44 aspect-square overflow-hidden bg-stone-100 cursor-pointer group"
+              title="뮤직 북카페 3D 렌더링 보기"
+            >
+              <img
+                src="assets/user_drawings/music_cafe_render_01.jpg"
+                alt="Music Book Cafe Preview"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <a href="#portfolio" class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-800 hover:text-black transition-colors">
+              <span class="text-stone-400">+</span>
+              <span>Our Project</span>
+            </a>
           </div>
         </div>
 
-        <!-- 하단/좌측: 렌더링 사진 위에 얹힌 대문 문구 & 액션 버튼 -->
-        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-10 lg:p-12 z-20 pointer-events-none">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div class="max-w-2xl space-y-3.5 pointer-events-auto">
-              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] font-display drop-shadow-md">
-                <span id="web-hero-title1">Logic in Design,</span> <br />
-                <span id="web-hero-title2" class="font-normal text-stone-200">Precision in Drafting.</span>
-              </h1>
+        <!-- Right Column: Editorial Statement + Live Font Selector + Oversized Bold Metrics -->
+        <div class="lg:col-span-8 space-y-8 sm:space-y-10">
+          <div class="space-y-5">
+            <p id="homie-about-statement" class="text-xl sm:text-2xl lg:text-[30px] font-medium text-stone-900 leading-[1.42] tracking-[-0.02em] max-w-2xl font-display">
+              Spaces shaped by experience, defined by precision. Blending AutoCAD technical drafting with SketchUp, D5 Render, and AI visualization to craft interiors that don’t just look refined, but work effortlessly.
+            </p>
+          </div>
 
-              <p id="web-hero-desc" class="text-stone-200 text-xs sm:text-base font-light leading-relaxed whitespace-pre-line drop-shadow">
-                신입 실내건축 디자이너 이수영의 입사지원 포트폴리오입니다.
-                공간 기획 논리부터 정밀 2D CAD 실시도면, 3D 실시간 렌더링 및 디테일로 완성한 프로젝트를 확인하세요.
-              </p>
-
-              <!-- 신입 서류 제출 핵심 액션 버튼 -->
-              <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                <a
-                  href="#portfolio"
-                  class="px-4 py-2.5 sm:px-5 sm:py-3 bg-stone-950 text-white text-xs font-semibold tracking-widest uppercase hover:bg-stone-800 transition-all shadow-lg inline-flex items-center gap-2 rounded-xl"
-                >
-                  <span>프로젝트 보기 ↓</span>
-                </a>
-
-                <button
-                  onclick="openHeroCurrentModal()"
-                  type="button"
-                  class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 shadow-md cursor-pointer rounded-xl"
-                >
-                  <span>현재 작품 상세 보기</span>
-                </button>
-
-                <button
-                  onclick="generatePDF('resume')"
-                  class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white/95 hover:bg-white border border-stone-300 text-stone-900 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 shadow-md cursor-pointer rounded-xl"
-                >
-                  <span>📄 이력서 &amp; 자소서</span>
-                </button>
-
-                <button
-                  onclick="generatePDF('portfolio')"
-                  class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white/95 hover:bg-white border border-stone-300 text-stone-900 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 shadow-md cursor-pointer rounded-xl"
-                >
-                  <span>📥 포트폴리오 북</span>
-                </button>
-
-                <button
-                  onclick="openResumeModal('landing')"
-                  class="editor-only px-4 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 shadow-sm border border-stone-400 cursor-pointer rounded-xl"
-                  title="대문(홈) 상단 배지, 메인 슬로건 및 소개글을 직접 수정합니다"
-                >
-                  <span>🏠 대문 문구 수정</span>
-                </button>
-
-                <button
-                  onclick="openResumeModal('resume')"
-                  class="editor-only px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 shadow-sm border border-stone-900 cursor-pointer rounded-xl"
-                  title="이력서와 자기소개서 세부 내용을 실시간으로 직접 수정합니다"
-                >
-                  <span>✏️ 이력서·자소서 수정</span>
-                </button>
+          <div class="border-t border-stone-200 pt-10 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div class="space-y-1.5">
+              <div class="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.04em] text-black leading-none font-display flex items-start">
+                <span>03</span><span class="text-[#2F6BFF] text-3xl sm:text-4xl font-bold ml-1 mt-1">+</span>
               </div>
-
-              <!-- ⭐️ [배경 질감 & 스틸 테마 옵션 선택기 (관리자 편집 모드 전용)] ⭐️ -->
-              <div class="editor-only pt-1">
-                <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-white/92 backdrop-blur-md border border-stone-300 rounded-xl shadow-md text-[11px] font-mono">
-                  <span class="px-1.5 font-bold text-stone-700">배경 테마:</span>
-                  <button type="button" onclick="setPortfolioTheme('pompidou-white')" data-theme-opt="pompidou-white" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-white border-2 border-black"></span>
-                    <span>퐁피두 화이트</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('museum-gallery')" data-theme-opt="museum-gallery" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#D8CBB8] via-[#4D3424] to-[#2C333D] border border-stone-400"></span>
-                    <span>미술관 그라데이션</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('black-watercolor')" data-theme-opt="black-watercolor" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#525862] via-[#1B1E23] to-[#08090B] border border-stone-400"></span>
-                    <span>블랙 수채화</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('raw-steel')" data-theme-opt="raw-steel" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#F3F5F7] via-[#9AA1A8] to-[#3B4046] border border-stone-500"></span>
-                    <span>리얼 엠보스 스틸</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('frosted-mist')" data-theme-opt="frosted-mist" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#B9B9B6] border border-stone-500"></span>
-                    <span>프로스트 미스트</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('reeded-glass')" data-theme-opt="reeded-glass" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#C9D2DC] border border-stone-500"></span>
-                    <span>모루유리 실버</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('warm-plaster')" data-theme-opt="warm-plaster" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#D8D1C5] border border-stone-500"></span>
-                    <span>웜 미스트 스톤</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('smoked-glass')" data-theme-opt="smoked-glass" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#252930] border border-stone-400"></span>
-                    <span>스모크 글래스</span>
-                  </button>
-                  <span class="text-stone-300 px-0.5">|</span>
-                  <button type="button" onclick="setPortfolioTheme('brushed-silver')" data-theme-opt="brushed-silver" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#C3CBD4] border border-stone-500"></span>
-                    <span>브러시드 실버</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('dark-titanium')" data-theme-opt="dark-titanium" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#181D23] border border-[#C5CFD9]"></span>
-                    <span>다크 티타늄</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('chrome-minimal')" data-theme-opt="chrome-minimal" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#E6EAF0] border border-[#223042]"></span>
-                    <span>크롬 미니멀</span>
-                  </button>
-                  <button type="button" onclick="setPortfolioTheme('champagne-steel')" data-theme-opt="champagne-steel" class="theme-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer flex items-center gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#D4CFC7] border border-[#55524C]"></span>
-                    <span>샴페인 스틸</span>
-                  </button>
-                </div>
-
-                <!-- ⭐️ [요즘 인기있는 폰트 6종 실시간 선택기] ⭐️ -->
-                <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 mt-1.5 bg-white/92 backdrop-blur-md border border-stone-300 rounded-xl shadow-md text-[11px]">
-                  <span class="px-1.5 font-mono font-bold text-stone-700">인기 폰트:</span>
-                  <button type="button" onclick="setPortfolioFont('pretendard-clean')" data-font-opt="pretendard-clean" style="font-family:'Plus Jakarta Sans','Pretendard',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">프리텐다드 모던</button>
-                  <button type="button" onclick="setPortfolioFont('suit-neo')" data-font-opt="suit-neo" style="font-family:'Outfit','SUIT',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">수트 네오</button>
-                  <button type="button" onclick="setPortfolioFont('space-grotesk')" data-font-opt="space-grotesk" style="font-family:'Space Grotesk','Pretendard',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">스페이스 아키텍처</button>
-                  <button type="button" onclick="setPortfolioFont('syne-studio')" data-font-opt="syne-studio" style="font-family:'Syne','SUIT',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">시네 에디토리얼</button>
-                  <button type="button" onclick="setPortfolioFont('wanted-sans')" data-font-opt="wanted-sans" style="font-family:'Wanted Sans Variable','Wanted Sans',sans-serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">원티드 산스</button>
-                  <button type="button" onclick="setPortfolioFont('maruburi-soft')" data-font-opt="maruburi-soft" style="font-family:'Playfair Display','MaruBuri',serif" class="font-opt-btn px-2.5 py-1 rounded-lg border border-stone-300 text-stone-900 font-semibold transition-all cursor-pointer">마루부리 모던명조</button>
-                </div>
-              </div>
+              <p class="text-xs text-stone-400 font-medium pt-1">Core Spatial Projects</p>
             </div>
 
-            <!-- 우측 하단: 스크롤 점 인디케이터 -->
-            <div id="hero-slide-dots" class="pointer-events-auto flex items-center gap-1.5 self-start lg:self-end bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
-              <!-- JS 동적 렌더링 -->
+            <div class="space-y-1.5">
+              <div class="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.04em] text-black leading-none font-display flex items-start">
+                <span>108</span><span class="text-[#FF5A36] text-3xl sm:text-4xl font-bold ml-1 mt-1">+</span>
+              </div>
+              <p class="text-xs text-stone-400 font-medium pt-1">Design &amp; Rendering Hours</p>
             </div>
+
+            <div class="space-y-1.5 col-span-2 sm:col-span-1">
+              <div class="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.04em] text-black leading-none font-display flex items-start">
+                <span>16</span><span class="text-stone-900 text-3xl sm:text-4xl font-bold ml-1 mt-1">+</span>
+              </div>
+              <p class="text-xs text-stone-400 font-medium pt-1">2K Renders &amp; CAD Plans</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⭐️ [Homie Style Split Feature Showcase: Where Style Meets Function] ⭐️ -->
+    <section id="homie-feature-showcase" class="bg-white">
+      <div class="max-w-[1440px] mx-auto relative overflow-hidden min-h-[560px] lg:min-h-[680px] bg-stone-900">
+        <!-- Full-bleed 2K Render Backdrop (switches cleanly on card hover) -->
+        <img
+          id="homie-feature-bg"
+          src="assets/user_drawings/music_cafe_render_01.jpg"
+          alt="Spatial Feature Showcase"
+          class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-black/15"></div>
+
+        <div class="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left: Editorial White Display Title + VIEW ALL Pill -->
+          <div class="lg:col-span-7 space-y-7">
+            <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.02] text-white font-display drop-shadow-sm">
+              Where<br />Style Meets<br />Function
+            </h2>
+            <div>
+              <a
+                href="#portfolio"
+                class="inline-flex items-center justify-center px-7 py-2.5 bg-white text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-black hover:text-white transition-colors"
+              >
+                VIEW ALL
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: 3 Crisp White-Framed Editorial Project Cards -->
+          <div id="our-space-grid" class="lg:col-span-5 flex flex-col gap-4 max-w-sm lg:ml-auto w-full">
+            <!-- JS 동적 렌더링 -->
           </div>
         </div>
       </div>
@@ -1478,21 +1674,88 @@
       </div>
     </section>
 
-    <!-- ⭐️ [Our Space: 퐁피두 스타일 3열 공간 아카이브 요약] ⭐️ -->
-    <section id="our-space-section" class="py-16 sm:py-20 bg-white border-t border-stone-200">
+    <!-- ⭐️ [Interactive 3D View: 마우스 드래그 360° 회전 & 3D 뎁스 공간 뷰어] ⭐️ -->
+    <section id="interactive-3d-section" class="py-16 sm:py-24 bg-white border-t border-stone-200">
       <div class="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-        <div class="flex items-end justify-between gap-4">
-          <h2 id="our-space-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-950 font-display">
-            Our Space
-          </h2>
-          <span class="text-xs font-mono text-stone-400 uppercase tracking-widest hidden sm:inline">03 SPATIAL ARCHIVES</span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] text-stone-400">INTERACTIVE SPATIAL GALLERY</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-950 font-display">
+              3D View
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-500 font-light">
+              마우스로 화면을 좌우·상하 드래그하여 각 공간의 3D 렌더링을 입체적으로 회전하며 감상하세요.
+            </p>
+          </div>
+
+          <!-- 프로젝트 선택 탭 + 모드 전환 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="stage-3d-project-tabs" class="flex flex-wrap items-center gap-1.5">
+              <!-- JS 동적 렌더링 -->
+            </div>
+          </div>
         </div>
-        <div id="our-space-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <!-- JS 동적 렌더링 -->
+
+        <!-- 3D 인터랙티브 스테이지 캔버스 -->
+        <div class="relative w-full h-[460px] sm:h-[540px] lg:h-[600px] bg-gradient-to-b from-[#F4F4F2] via-[#ECECE9] to-[#E2E2DE] border border-stone-200 overflow-hidden">
+          <!-- 상단 컨트롤 바 -->
+          <div class="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <div class="pointer-events-auto flex items-center gap-1.5 bg-white/90 backdrop-blur-md border border-stone-200 px-3 py-1.5 text-[11px] font-mono text-stone-800">
+              <span id="stage-3d-active-title" class="font-bold">PROJECT 01 · 여성의류 복합 매장</span>
+              <span class="text-stone-300">|</span>
+              <span id="stage-3d-drag-hint" class="text-stone-500">DRAG TO ROTATE 360°</span>
+            </div>
+
+            <div class="pointer-events-auto flex items-center gap-1.5">
+              <button type="button" id="stage-3d-mode-orbit" onclick="set3DStageMode('orbit')" class="px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-black text-white border border-black cursor-pointer transition-colors">
+                360° Orbit
+              </button>
+              <button type="button" id="stage-3d-mode-depth" onclick="set3DStageMode('depth')" class="px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-white text-stone-900 border border-stone-300 hover:bg-black hover:text-white cursor-pointer transition-colors">
+                3D Depth
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D 오빗 & 뎁스 뷰포트 -->
+          <div id="stage-3d-viewport" class="w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing">
+            <div id="stage-3d-ring">
+              <!-- JS 3D 패널 동적 렌더링 -->
+            </div>
+            <!-- 3D 뎁스 싱글 포커스 뷰 (Depth 모드 시 표시) -->
+            <div id="stage-3d-depth-wrap" class="hidden w-full h-full flex items-center justify-center p-10 sm:p-16">
+              <div id="stage-3d-depth-card" class="relative w-full max-w-4xl aspect-[16/9] bg-stone-950 overflow-hidden border border-white/40">
+                <img id="stage-3d-depth-img" src="" alt="3D Depth View" class="w-full h-full object-cover pointer-events-none select-none" />
+                <div id="stage-3d-depth-sheen" class="pointer-events-none absolute inset-0 opacity-35"></div>
+                <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm text-white text-[11px] font-mono px-3 py-1">
+                  <span id="stage-3d-depth-caption">3D View</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단 컨트롤 바 -->
+          <div class="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <div class="pointer-events-auto flex items-center gap-1.5 bg-white/90 backdrop-blur-md border border-stone-200 px-2.5 py-1.5 text-[11px] font-mono text-stone-800">
+              <button type="button" onclick="step3DStage(-1)" class="px-2 py-0.5 hover:bg-black hover:text-white cursor-pointer transition-colors" title="이전 컷">← Prev</button>
+              <span class="text-stone-300">|</span>
+              <button type="button" onclick="step3DStage(1)" class="px-2 py-0.5 hover:bg-black hover:text-white cursor-pointer transition-colors" title="다음 컷">Next →</button>
+              <span class="text-stone-300">|</span>
+              <button type="button" id="stage-3d-auto-btn" onclick="toggle3DAutoRotate()" class="px-2 py-0.5 bg-black text-white cursor-pointer transition-colors">Auto: ON</button>
+            </div>
+
+            <div class="pointer-events-auto flex items-center gap-1.5 bg-white/90 backdrop-blur-md border border-stone-200 px-2.5 py-1.5 text-[11px] font-mono text-stone-800">
+              <button type="button" onclick="zoom3DStage(-0.12)" class="px-2 py-0.5 hover:bg-black hover:text-white cursor-pointer transition-colors">−</button>
+              <span id="stage-3d-zoom-label" class="px-1 font-bold">100%</span>
+              <button type="button" onclick="zoom3DStage(0.12)" class="px-2 py-0.5 hover:bg-black hover:text-white cursor-pointer transition-colors">+</button>
+              <span class="text-stone-300">|</span>
+              <button type="button" onclick="reset3DStage()" class="px-2 py-0.5 hover:bg-black hover:text-white cursor-pointer transition-colors">Reset</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ⭐️ [Our Space: 퐁피두 스타일 3열 공간 아카이브 요약] ⭐️ -->
     <!-- 신입 디자이너 프로필 & 서류 다운로드 섹션 -->
     <section id="designer-profile" class="py-20 bg-white border-t border-b border-stone-200">
       <div class="max-w-7xl mx-auto px-6 sm:px-8">
@@ -1568,7 +1831,7 @@
                 onclick="generatePDF('resume')"
                 class="w-full py-3.5 bg-stone-950 text-white font-semibold text-center block uppercase tracking-wider hover:bg-stone-800 transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>📄 신입 이력서 &amp; 자기소개서 다운로드</span>
+                <span>Download Resume &amp; Cover Letter</span>
               </button>
 
               <button 
@@ -1576,10 +1839,10 @@
                 onclick="generatePDF('portfolio')"
                 class="w-full py-3 bg-white border border-stone-400 text-stone-900 font-semibold text-center block uppercase tracking-wider hover:border-stone-950 transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <span>📥 포트폴리오 북 다운로드</span>
+                <span>Download Portfolio Book</span>
               </button>
               
-              <span class="text-[11px] text-stone-400 block text-center">
+              <span class="editor-only text-[11px] text-stone-400 block text-center">
                 💡 수정하신 모든 내용이 실시간으로 A4 인쇄물과 웹 화면에 100% 반영됩니다.
               </span>
             </div>
@@ -3052,6 +3315,62 @@
       "name": "한국미용기능경기대회 전시작 은상",
       "issuer": "한국미용기능경기대회",
       "note": "출품작 수상"
+    },
+    {
+      "date": "2019",
+      "name": "NCS활용 병원코디네이터",
+      "issuer": "사단법인 병원코디네이터협회",
+      "note": "자격증"
+    }
+  ],
+  "careers": [
+    {
+      "period": "2025.05 ~ 2026.06",
+      "duration": "1년 2개월",
+      "company": "신세계백화점 알로소",
+      "role": "가구, 매장관리, 판매, 고객응대, 상담"
+    },
+    {
+      "period": "2024.11 ~ 2025.10",
+      "duration": "1년",
+      "company": "휘트니스 플레이스",
+      "role": "트레이너"
+    },
+    {
+      "period": "2021.09 ~ 2023.12",
+      "duration": "2년 4개월",
+      "company": "신세계백화점 알로소",
+      "role": "가구, 매장관리, 판매, 고객응대, 상담"
+    },
+    {
+      "period": "2021.07 ~ 2021.08",
+      "duration": "2개월",
+      "company": "크는나무미술학원",
+      "role": "미술교육 및 지도"
+    },
+    {
+      "period": "2021.01 ~ 2021.03",
+      "duration": "3개월",
+      "company": "서울신세계안과",
+      "role": "병원코디네이터"
+    },
+    {
+      "period": "2020.05 ~ 2020.05",
+      "duration": "1개월",
+      "company": "허쉬성형외과",
+      "role": "병원코디네이터"
+    },
+    {
+      "period": "2019.07 ~ 2019.08",
+      "duration": "2개월",
+      "company": "주식회사 채온 (학교실습)",
+      "role": "뷰티 온라인 유통MD, 상품·가격 수정, 포토샵 작업, 판매 채널 관리, 고객 CS"
+    },
+    {
+      "period": "2016.09 ~ 2021.12",
+      "duration": "5년 4개월",
+      "company": "롯데리아",
+      "role": "롯데리아(리더) 캐셔, 고객응대, 판매"
     }
   ],
   "software": [
@@ -3128,12 +3447,12 @@
     };
 
     const DEFAULT_LANDING_DATA = {
-  "heroBadge": "Junior Interior Architect & Spatial Designer Portfolio",
-  "heroTitleLine1": "Logic in Design,",
-  "heroTitleLine2": "Precision in Drafting.",
-  "heroDesc": "신입 실내건축 디자이너 이수영의 입사지원 포트폴리오입니다.\n공간 기획 논리부터 정밀 2D CAD 실시도면, 3D 실시간 렌더링 및 디테일로 완성한 프로젝트를 확인하세요.",
-  "projectSectionTitle": "Exhibitions",
-  "projectSectionBadge": "Selected Works",
+  "heroBadge": "Junior Interior Architect · Lee Suyeong",
+  "heroTitleLine1": "Interior",
+  "heroTitleLine2": "Design",
+  "heroDesc": "Interior architecture portfolio by Lee Suyeong.\nCrafting commercial and cultural spaces through spatial logic, precision 2D CAD drafting, and 3D visualization.",
+  "projectSectionTitle": "Selected Projects",
+  "projectSectionBadge": "Portfolio Archive",
   "theme": "pompidou-white",
   "font": "pretendard-clean"
 };
@@ -3690,19 +4009,27 @@
                 ${activeDrawings.length > 0 ? `
                   <div class="flex flex-wrap gap-2">
                     ${activeDrawings.map(d => {
-                      const svgIcon = getArchDrawingSvg(d.key || d.id);
-                      const cleanName = (d.title.split(' ')[1] || d.title).replace(/\(.*\)/, '').trim();
+                      const engMap = { floor: 'Floor Plan', ceiling: 'Ceiling Plan', elevation: 'Elevation', detail: 'Detail' };
+                      const cleanName = engMap[d.key || d.id] || (d.title.match(/\(([^)]+)\)/)?.[1] || d.title);
                       return `
                         <button 
                           onclick="openModal('${p.id}', '${d.id}')" 
                           class="px-3.5 py-2 bg-stone-50 hover:bg-stone-900 hover:text-white border border-stone-200 text-xs font-mono transition-all group inline-flex items-center gap-1.5 cursor-pointer"
-                          title="${d.title} 열람"
+                          title="${d.title}"
                         >
                           <span class="font-semibold">${cleanName}</span>
                           <span class="opacity-60 text-[10px]">↗</span>
                         </button>
                       `;
                     }).join('')}
+                    <button 
+                      onclick="focusProjectIn3D('${p.id}')" 
+                      class="px-3.5 py-2 bg-stone-950 hover:bg-stone-800 text-white border border-stone-950 text-xs font-mono transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                      title="3D 인터랙티브 회전 뷰어로 보기"
+                    >
+                      <span class="font-semibold">3D View</span>
+                      <span class="opacity-75 text-[10px]">↻</span>
+                    </button>
                   </div>
                 ` : ''}
 
@@ -3711,7 +4038,7 @@
                     onclick="openModal('${p.id}', 'render', 0)"
                     class="viewer-expand w-full py-3 bg-stone-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
                   >
-                    <span>3D 렌더 &amp; 도면 전체 보기</span>
+                    <span>View 3D &amp; Drawings</span>
                     <span>→</span>
                   </button>
                   <button
@@ -3730,25 +4057,306 @@
 
       renderHeroRenderStrip();
       renderOurSpaceStrip();
+      init3DStageProjects();
       requestAnimationFrame(updateMuseumScrollGradient);
+    }
+
+    // ========================================================
+    // ⭐️ [인터랙티브 3D 오빗 & 뎁스 공간 뷰어 엔진] ⭐️
+    // ========================================================
+    let stage3DProjectId = null;
+    let stage3DMode = 'orbit'; // 'orbit' | 'depth'
+    let stage3DRotY = 0;
+    let stage3DRotX = -3;
+    let stage3DVelY = 0;
+    let stage3DZoom = 1.0;
+    let stage3DAuto = true;
+    let stage3DDragging = false;
+    let stage3DDragMoved = false;
+    let stage3DLastX = 0;
+    let stage3DLastY = 0;
+    let stage3DDepthIdx = 0;
+    let stage3DLoopStarted = false;
+
+    function init3DStageProjects() {
+      if (!PROJECTS || PROJECTS.length === 0) return;
+      if (!stage3DProjectId || !PROJECTS.find(p => p.id === stage3DProjectId)) {
+        stage3DProjectId = PROJECTS[0].id;
+      }
+      render3DStageTabs();
+      render3DStagePanels();
+      bind3DStageEvents();
+    }
+
+    function render3DStageTabs() {
+      const tabsEl = document.getElementById('stage-3d-project-tabs');
+      if (!tabsEl) return;
+      tabsEl.innerHTML = PROJECTS.map((p, idx) => {
+        const isActive = p.id === stage3DProjectId;
+        const cnt = (p.renders || []).length;
+        return `
+          <button
+            type="button"
+            onclick="select3DStageProject('${p.id}')"
+            class="px-3.5 py-2 text-xs font-mono font-semibold transition-all cursor-pointer border ${isActive ? 'bg-black text-white border-black' : 'bg-white text-stone-700 border-stone-300 hover:border-black hover:text-black'}"
+          >
+            0${idx + 1} ${p.title} (${cnt})
+          </button>
+        `;
+      }).join('');
+    }
+
+    function select3DStageProject(projectId) {
+      stage3DProjectId = projectId;
+      stage3DRotY = 0;
+      stage3DRotX = -3;
+      stage3DVelY = 0;
+      stage3DDepthIdx = 0;
+      render3DStageTabs();
+      render3DStagePanels();
+    }
+
+    function focusProjectIn3D(projectId) {
+      select3DStageProject(projectId);
+      const sec = document.getElementById('interactive-3d-section');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function set3DStageMode(mode) {
+      stage3DMode = mode;
+      const ringEl = document.getElementById('stage-3d-ring');
+      const depthWrap = document.getElementById('stage-3d-depth-wrap');
+      const btnOrbit = document.getElementById('stage-3d-mode-orbit');
+      const btnDepth = document.getElementById('stage-3d-mode-depth');
+      const hintEl = document.getElementById('stage-3d-drag-hint');
+
+      if (mode === 'orbit') {
+        if (ringEl) ringEl.classList.remove('hidden');
+        if (depthWrap) depthWrap.classList.add('hidden');
+        if (btnOrbit) btnOrbit.className = 'px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-black text-white border border-black cursor-pointer transition-colors';
+        if (btnDepth) btnDepth.className = 'px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-white text-stone-900 border border-stone-300 hover:bg-black hover:text-white cursor-pointer transition-colors';
+        if (hintEl) hintEl.textContent = 'DRAG TO ROTATE 360°';
+      } else {
+        if (ringEl) ringEl.classList.add('hidden');
+        if (depthWrap) depthWrap.classList.remove('hidden');
+        if (btnDepth) btnDepth.className = 'px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-black text-white border border-black cursor-pointer transition-colors';
+        if (btnOrbit) btnOrbit.className = 'px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-white text-stone-900 border border-stone-300 hover:bg-black hover:text-white cursor-pointer transition-colors';
+        if (hintEl) hintEl.textContent = 'MOVE OR DRAG FOR 3D DEPTH';
+        update3DDepthView();
+      }
+    }
+
+    function render3DStagePanels() {
+      const p = PROJECTS.find(item => item.id === stage3DProjectId) || PROJECTS[0];
+      if (!p) return;
+      const renders = (p.renders && p.renders.length > 0) ? p.renders : [{ image: getProjectThumbnail(p), title: p.title }];
+      const titleEl = document.getElementById('stage-3d-active-title');
+      if (titleEl) titleEl.textContent = `${p.number} · ${p.title}`;
+
+      const ringEl = document.getElementById('stage-3d-ring');
+      const depthWrap = document.getElementById('stage-3d-depth-wrap');
+      const hintEl = document.getElementById('stage-3d-drag-hint');
+
+      if (stage3DMode === 'orbit') {
+        if (ringEl) ringEl.classList.remove('hidden');
+        if (depthWrap) depthWrap.classList.add('hidden');
+        if (hintEl) hintEl.textContent = 'DRAG TO ROTATE 360°';
+      } else {
+        if (ringEl) ringEl.classList.add('hidden');
+        if (depthWrap) depthWrap.classList.remove('hidden');
+        if (hintEl) hintEl.textContent = 'MOVE OR DRAG FOR 3D DEPTH';
+      }
+
+      if (!ringEl) return;
+
+      const isMobile = window.innerWidth < 640;
+      const count = renders.length;
+      const panelW = isMobile ? 250 : (count >= 7 ? 330 : 410);
+      const panelH = Math.round(panelW * 0.58);
+      const radius = Math.max(isMobile ? 210 : 340, Math.round((panelW / 2) / Math.tan(Math.PI / Math.max(count, 4))) + (isMobile ? 24 : 52));
+      const angleStep = 360 / count;
+
+      ringEl.innerHTML = renders.map((r, idx) => {
+        const angle = idx * angleStep;
+        return `
+          <div
+            class="stage-3d-panel group cursor-pointer"
+            onclick="if(!stage3DDragMoved){ openModal('${p.id}', 'render', ${idx}); }"
+            style="width:${panelW}px; height:${panelH}px; margin-left:${-panelW / 2}px; margin-top:${-panelH / 2}px; transform: rotateY(${angle}deg) translateZ(${radius}px);"
+          >
+            <img src="${r.image}" alt="${r.title || p.title}" class="w-full h-full object-cover pointer-events-none select-none" />
+            <div class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-black/75 via-black/30 to-transparent flex items-center justify-between text-white text-[10px] font-mono">
+              <span class="truncate pr-2">${r.title || ('3D View #' + (idx + 1))}</span>
+              <span class="shrink-0 opacity-80">0${idx + 1}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      update3DDepthView();
+      apply3DRingTransform();
+    }
+
+    function update3DDepthView() {
+      const p = PROJECTS.find(item => item.id === stage3DProjectId) || PROJECTS[0];
+      if (!p) return;
+      const renders = (p.renders && p.renders.length > 0) ? p.renders : [{ image: getProjectThumbnail(p), title: p.title }];
+      stage3DDepthIdx = ((stage3DDepthIdx % renders.length) + renders.length) % renders.length;
+      const r = renders[stage3DDepthIdx];
+      const imgEl = document.getElementById('stage-3d-depth-img');
+      const capEl = document.getElementById('stage-3d-depth-caption');
+      if (imgEl && r) imgEl.src = r.image;
+      if (capEl && r) capEl.textContent = `${stage3DDepthIdx + 1} / ${renders.length} · ${r.title || p.title}`;
+    }
+
+    function step3DStage(dir) {
+      const p = PROJECTS.find(item => item.id === stage3DProjectId) || PROJECTS[0];
+      const count = (p && p.renders && p.renders.length) ? p.renders.length : 1;
+      if (stage3DMode === 'orbit') {
+        stage3DRotY -= dir * (360 / count);
+        stage3DVelY = 0;
+        apply3DRingTransform();
+      } else {
+        stage3DDepthIdx += dir;
+        update3DDepthView();
+      }
+    }
+
+    function toggle3DAutoRotate() {
+      stage3DAuto = !stage3DAuto;
+      const btn = document.getElementById('stage-3d-auto-btn');
+      if (btn) {
+        btn.textContent = stage3DAuto ? 'Auto: ON' : 'Auto: OFF';
+        btn.className = stage3DAuto
+          ? 'px-2 py-0.5 bg-black text-white cursor-pointer transition-colors'
+          : 'px-2 py-0.5 bg-stone-200 text-stone-800 cursor-pointer transition-colors';
+      }
+    }
+
+    function zoom3DStage(delta) {
+      stage3DZoom = Math.min(1.4, Math.max(0.72, +(stage3DZoom + delta).toFixed(2)));
+      const lbl = document.getElementById('stage-3d-zoom-label');
+      if (lbl) lbl.textContent = `${Math.round(stage3DZoom * 100)}%`;
+      apply3DRingTransform();
+    }
+
+    function reset3DStage() {
+      stage3DRotY = 0;
+      stage3DRotX = -3;
+      stage3DVelY = 0;
+      stage3DZoom = 1.0;
+      const lbl = document.getElementById('stage-3d-zoom-label');
+      if (lbl) lbl.textContent = '100%';
+      const card = document.getElementById('stage-3d-depth-card');
+      if (card) card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      apply3DRingTransform();
+    }
+
+    function apply3DRingTransform() {
+      const ringEl = document.getElementById('stage-3d-ring');
+      if (!ringEl) return;
+      ringEl.style.transform = `translateZ(${Math.round((stage3DZoom - 1) * 420)}px) rotateX(${stage3DRotX.toFixed(2)}deg) rotateY(${stage3DRotY.toFixed(2)}deg)`;
+    }
+
+    function bind3DStageEvents() {
+      if (stage3DLoopStarted) return;
+      stage3DLoopStarted = true;
+      const vp = document.getElementById('stage-3d-viewport');
+      if (!vp) return;
+
+      const onDown = (clientX, clientY) => {
+        stage3DDragging = true;
+        stage3DDragMoved = false;
+        stage3DLastX = clientX;
+        stage3DLastY = clientY;
+        stage3DVelY = 0;
+      };
+      const onMove = (clientX, clientY) => {
+        if (stage3DMode === 'depth') {
+          const rect = vp.getBoundingClientRect();
+          const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
+          const card = document.getElementById('stage-3d-depth-card');
+          const sheen = document.getElementById('stage-3d-depth-sheen');
+          if (card) {
+            card.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg) scale(${stage3DZoom})`;
+          }
+          if (sheen) {
+            sheen.style.background = `radial-gradient(circle at ${((nx + 1) * 50).toFixed(0)}% ${((ny + 1) * 50).toFixed(0)}%, rgba(255,255,255,0.35), transparent 60%)`;
+          }
+          return;
+        }
+        if (!stage3DDragging) return;
+        const dx = clientX - stage3DLastX;
+        const dy = clientY - stage3DLastY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) stage3DDragMoved = true;
+        stage3DRotY += dx * 0.34;
+        stage3DRotX = Math.max(-16, Math.min(14, stage3DRotX - dy * 0.16));
+        stage3DVelY = dx * 0.22;
+        stage3DLastX = clientX;
+        stage3DLastY = clientY;
+        apply3DRingTransform();
+      };
+      const onUp = () => {
+        stage3DDragging = false;
+        setTimeout(() => { stage3DDragMoved = false; }, 60);
+      };
+
+      vp.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('mouseup', onUp);
+
+      vp.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      vp.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      vp.addEventListener('touchend', onUp);
+
+      window.addEventListener('resize', () => {
+        render3DStagePanels();
+      }, { passive: true });
+
+      function tick3D() {
+        if (stage3DMode === 'orbit' && !stage3DDragging) {
+          if (Math.abs(stage3DVelY) > 0.02) {
+            stage3DRotY += stage3DVelY;
+            stage3DVelY *= 0.93;
+            apply3DRingTransform();
+          } else if (stage3DAuto) {
+            stage3DRotY -= 0.12;
+            apply3DRingTransform();
+          }
+        }
+        requestAnimationFrame(tick3D);
+      }
+      requestAnimationFrame(tick3D);
+    }
+
+    function setHomieFeatureBg(imgSrc) {
+      const bgEl = document.getElementById('homie-feature-bg');
+      if (bgEl && imgSrc) bgEl.src = imgSrc;
     }
 
     function renderOurSpaceStrip() {
       const gridEl = document.getElementById('our-space-grid');
       if (!gridEl) return;
-      gridEl.innerHTML = PROJECTS.map((p) => {
+      gridEl.innerHTML = PROJECTS.map((p, idx) => {
         const thumb = getProjectThumbnail(p);
+        const num = String(idx + 1).padStart(2, '0');
         return `
-          <div onclick="openModal('${p.id}', 'render', 0)" class="group cursor-pointer space-y-3">
+          <div
+            onmouseenter="setHomieFeatureBg('${thumb}')"
+            onclick="openModal('${p.id}', 'render', 0)"
+            class="group cursor-pointer bg-white p-2.5 shadow-xl transition-transform duration-300 hover:-translate-y-1"
+          >
             <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
               <img src="${thumb}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <div class="space-y-1">
-              <div class="flex items-baseline justify-between gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-stone-950 font-display group-hover:underline">${p.title}</h3>
-                <span class="text-[11px] font-mono text-stone-400 shrink-0">${p.year || ''}</span>
-              </div>
-              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2 break-keep">${p.location || p.concept}</p>
+            <div class="pt-2.5 px-1 flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-semibold text-stone-900 font-display truncate">${p.title}</h3>
+              <span class="text-[11px] font-mono text-stone-400 shrink-0">${num}</span>
             </div>
           </div>
         `;
@@ -3886,7 +4494,7 @@
             @page { size: A4 landscape; margin: 8mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, #museum-ambient-bg, #museum-room-pill, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
+            #web-layout, #museum-ambient-bg, #museum-room-pill, #custom-333-cursor, #portfolio-mode-toggle-btn, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .print-card-page {
               width: 100% !important;
@@ -4222,7 +4830,7 @@
             @page { size: A4 portrait; margin: 8mm 10mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, #museum-ambient-bg, #museum-room-pill, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
+            #web-layout, #museum-ambient-bg, #museum-room-pill, #custom-333-cursor, #portfolio-mode-toggle-btn, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .resume-card-page {
               width: 100% !important;
@@ -4291,60 +4899,85 @@
               </div>
 
               <!-- 02. 학력 및 전문 교육 이수 -->
-              <div class="space-y-1">
-                <h3 class="text-[11px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
+              <div class="space-y-0.5">
+                <h3 class="text-[10.5px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
                   02. 학력 및 전문 교육 이수
                 </h3>
                 <table class="w-full text-xs text-left border border-stone-300">
-                  <thead class="bg-stone-100 font-mono text-stone-700 border-b border-stone-300 text-[10px]">
-                    <tr><th class="px-1.5 py-1 border-r w-32">기간</th><th class="px-1.5 py-1 border-r">기관 / 학교명</th><th class="px-1.5 py-1 border-r">전공 / 교육 과정</th><th class="px-1.5 py-1 w-20 text-center">구분</th></tr>
+                  <thead class="bg-stone-100 font-mono text-stone-700 border-b border-stone-300 text-[9.5px]">
+                    <tr><th class="px-1.5 py-0.5 border-r w-32">기간</th><th class="px-1.5 py-0.5 border-r">기관 / 학교명</th><th class="px-1.5 py-0.5 border-r">전공 / 교육 과정</th><th class="px-1.5 py-0.5 w-16 text-center">구분</th></tr>
                   </thead>
-                  <tbody class="divide-y divide-stone-200 text-stone-700 text-[10.5px]">
+                  <tbody class="divide-y divide-stone-200 text-stone-700 text-[9.5px]">
                     ${(RESUME_DATA.education || []).map(e => `
                       <tr>
-                        <td class="px-1.5 py-1 font-mono border-r">${e.period}</td>
-                        <td class="px-1.5 py-1 font-bold border-r text-stone-900">${e.school}</td>
-                        <td class="px-1.5 py-1 border-r">${e.major}</td>
-                        <td class="px-1.5 py-1 font-bold text-stone-900 text-center">${e.status}</td>
+                        <td class="px-1.5 py-0.5 font-mono border-r">${e.period}</td>
+                        <td class="px-1.5 py-0.5 font-bold border-r text-stone-900">${e.school}</td>
+                        <td class="px-1.5 py-0.5 border-r">${e.major}</td>
+                        <td class="px-1.5 py-0.5 font-bold text-stone-900 text-center">${e.status}</td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
 
-              <!-- 03. 보유 자격 면허 -->
-              <div class="space-y-1">
-                <h3 class="text-[11px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
-                  03. 보유 자격 면허 및 수상 내역
+              <!-- 03. 경력사항 -->
+              <div class="space-y-0.5">
+                <div class="flex items-baseline justify-between border-b border-stone-900 pb-0.5">
+                  <h3 class="text-[10.5px] font-bold text-stone-900 uppercase font-mono tracking-wider">
+                    03. 경력사항 (Career History)
+                  </h3>
+                  <span class="text-[9px] font-mono text-stone-500">총 10년 6개월 (중복 기간 제외 9년)</span>
+                </div>
+                <table class="w-full text-xs text-left border border-stone-300">
+                  <thead class="bg-stone-100 font-mono text-stone-700 border-b border-stone-300 text-[9.5px]">
+                    <tr><th class="px-1.5 py-0.5 border-r w-28">근무기간</th><th class="px-1.5 py-0.5 border-r w-16 text-center">기간</th><th class="px-1.5 py-0.5 border-r w-36">근무처</th><th class="px-1.5 py-0.5">담당 업무</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 text-stone-700 text-[9.5px]">
+                    ${(RESUME_DATA.careers || DEFAULT_RESUME_DATA.careers || []).map(c => `
+                      <tr>
+                        <td class="px-1.5 py-0.5 font-mono border-r whitespace-nowrap">${c.period}</td>
+                        <td class="px-1.5 py-0.5 font-mono border-r text-center text-stone-600 whitespace-nowrap">${c.duration || ''}</td>
+                        <td class="px-1.5 py-0.5 font-bold border-r text-stone-900">${c.company}</td>
+                        <td class="px-1.5 py-0.5">${c.role}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- 04. 보유 자격 면허 및 수상 내역 -->
+              <div class="space-y-0.5">
+                <h3 class="text-[10.5px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
+                  04. 보유 자격 면허 및 수상 내역
                 </h3>
                 <table class="w-full text-xs text-left border border-stone-300">
-                  <thead class="bg-stone-100 font-mono text-stone-700 border-b border-stone-300 text-[10px]">
-                    <tr><th class="px-1.5 py-1 border-r w-28">취득일자</th><th class="px-1.5 py-1 border-r">자격증 명칭</th><th class="px-1.5 py-1 border-r w-36">발행처</th><th class="px-1.5 py-1 w-24 text-center">비고</th></tr>
+                  <thead class="bg-stone-100 font-mono text-stone-700 border-b border-stone-300 text-[9.5px]">
+                    <tr><th class="px-1.5 py-0.5 border-r w-24">취득일자</th><th class="px-1.5 py-0.5 border-r">자격증 / 수상 명칭</th><th class="px-1.5 py-0.5 border-r w-36">발행처</th><th class="px-1.5 py-0.5 w-24 text-center">비고</th></tr>
                   </thead>
-                  <tbody class="divide-y divide-stone-200 text-stone-700 font-mono text-[10.5px]">
+                  <tbody class="divide-y divide-stone-200 text-stone-700 font-mono text-[9.5px]">
                     ${(RESUME_DATA.certificates || []).map(c => `
                       <tr>
-                        <td class="px-1.5 py-1 border-r">${c.date}</td>
-                        <td class="px-1.5 py-1 font-bold text-stone-900 border-r">${c.name}</td>
-                        <td class="px-1.5 py-1 border-r">${c.issuer}</td>
-                        <td class="px-1.5 py-1 text-center">${c.note}</td>
+                        <td class="px-1.5 py-0.5 border-r">${c.date}</td>
+                        <td class="px-1.5 py-0.5 font-bold text-stone-900 border-r">${c.name}</td>
+                        <td class="px-1.5 py-0.5 border-r">${c.issuer}</td>
+                        <td class="px-1.5 py-0.5 text-center">${c.note}</td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
 
-              <!-- 04. 소프트웨어 실무 활용 역량 -->
-              <div class="space-y-1">
-                <h3 class="text-[11px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
-                  04. 소프트웨어 실무 활용 역량 (Software Proficiency)
+              <!-- 05. 소프트웨어 실무 활용 역량 -->
+              <div class="space-y-0.5">
+                <h3 class="text-[10.5px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
+                  05. 소프트웨어 실무 활용 역량 (Software Proficiency)
                 </h3>
                 <div class="grid grid-cols-2 gap-1 text-xs font-mono">
                   ${(RESUME_DATA.software || []).map(s => {
                     const grade = s.grade || (s.level >= 80 ? '상' : (s.level >= 50 ? '중' : '하'));
                     return `
-                    <div class="px-1.5 py-0.5 border border-stone-200 bg-stone-50 flex justify-between items-center text-[10px]">
-                      <span class="truncate pr-1">• <strong>${s.name}</strong> ${s.desc ? `<span class="text-stone-500 text-[9px]">(${s.desc})</span>` : ''}</span>
+                    <div class="px-1.5 py-0.5 border border-stone-200 bg-stone-50 flex justify-between items-center text-[9.5px]">
+                      <span class="truncate pr-1">• <strong>${s.name}</strong> ${s.desc ? `<span class="text-stone-500 text-[8.5px]">(${s.desc})</span>` : ''}</span>
                       <span class="font-bold text-stone-900 shrink-0">${grade}</span>
                     </div>
                   `;
@@ -4352,10 +4985,10 @@
                 </div>
               </div>
 
-              <!-- 05. 주요 설계 프로젝트 포트폴리오 수행 실적 -->
-              <div class="space-y-1">
-                <h3 class="text-[11px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
-                  05. 주요 설계 프로젝트 포트폴리오 수행 실적 (Core Project Showcase)
+              <!-- 06. 주요 설계 프로젝트 포트폴리오 수행 실적 -->
+              <div class="space-y-0.5">
+                <h3 class="text-[10.5px] font-bold text-stone-900 uppercase font-mono tracking-wider border-b border-stone-900 pb-0.5">
+                  06. 주요 설계 프로젝트 포트폴리오 수행 실적 (Core Project Showcase)
                 </h3>
                 <table class="w-full text-xs text-left border border-stone-300">
                   <thead class="bg-stone-100 font-mono text-stone-700 border-b border-stone-300 text-[9.5px]">
@@ -5295,7 +5928,7 @@
       applyPortfolioFont(LANDING_DATA.font || 'pretendard-clean');
       const badgeEl = document.getElementById('web-hero-badge');
       if (badgeEl) {
-        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span><span>${LANDING_DATA.heroBadge || 'Junior Interior Architect & Spatial Designer Portfolio'}</span>`;
+        badgeEl.innerHTML = `<span>${LANDING_DATA.heroBadge || 'Junior Interior Architect & Spatial Designer Portfolio'}</span>`;
       }
       const title1El = document.getElementById('web-hero-title1');
       if (title1El) title1El.innerText = LANDING_DATA.heroTitleLine1 || 'Logic in Design,';
@@ -9333,7 +9966,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-15-v22';
+    const PORTFOLIO_DATA_VERSION = '2026-12-16-v30';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
@@ -9346,10 +9979,14 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
           tx.onerror = () => resolve();
         });
         Object.keys(localStorage).forEach(k => {
-          if (k.startsWith('proj_v2_') || k.startsWith('portfolio_')) {
+          if (k.startsWith('proj_v2_') || k.startsWith('portfolio_') || k === 'kd_admin_auth' || k === 'kd_portfolio_mode') {
             localStorage.removeItem(k);
           }
         });
+        document.body.classList.remove('is-editor-mode', 'is-admin-authorized');
+        isAdminAuthorized = false;
+        isEditorMode = false;
+        if (typeof applyPortfolioModeUI === 'function') applyPortfolioModeUI();
         localStorage.setItem('kd_portfolio_data_version', PORTFOLIO_DATA_VERSION);
       } catch (e) {
         console.warn('Cache sync notice:', e);
@@ -9634,6 +10271,49 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
     }
     initCustomUploads().catch(err => console.warn('IndexedDB restore skipped:', err));
 
+    // ⭐️ [시그니처 <333* 투명 누끼 커스텀 마우스 커서 엔진 (PC 전용, 터치 기기 자동 비활성)] ⭐️
+    (function initCustom333Cursor() {
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const cursorEl = document.getElementById('custom-333-cursor');
+      if (!cursorEl) return;
+
+      document.body.classList.add('has-custom-cursor');
+      let mouseX = -120, mouseY = -120;
+      let isVisible = false;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        const h = cursorEl.offsetHeight || 23;
+        // '<' 뾰족한 좌측 끝부분을 실제 클릭 포인트에 맞춤
+        cursorEl.style.transform = `translate3d(${(mouseX - 3).toFixed(1)}px, ${(mouseY - h * 0.5).toFixed(1)}px, 0)`;
+
+        const target = e.target;
+        const isInput = target && target.closest && target.closest('input, textarea, select');
+        const isInteractive = target && target.closest && target.closest('a, button, [onclick]');
+
+        if (isInput) {
+          cursorEl.style.opacity = '0';
+          isVisible = false;
+        } else {
+          if (!isVisible) {
+            cursorEl.style.opacity = '1';
+            isVisible = true;
+          }
+          if (isInteractive) cursorEl.classList.add('is-hover');
+          else cursorEl.classList.remove('is-hover');
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', () => cursorEl.classList.add('is-down'), { passive: true });
+      window.addEventListener('mouseup', () => cursorEl.classList.remove('is-down'), { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        isVisible = false;
+        cursorEl.style.opacity = '0';
+      });
+    })();
+
     // ========================================================
     // ⭐️ [보안 관리자 인증 & 본인 전용 편집 모드 시스템] ⭐️
     // ========================================================
@@ -9648,24 +10328,25 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
 
       // 1. 비밀 URL 접속 확인 (예: ?admin=1234 또는 ?admin=kd1234)
       if (adminParam === ADMIN_SECRET_PIN || adminParam === 'kd1234' || adminParam === 'master') {
-        localStorage.setItem('kd_admin_auth', 'true');
-        localStorage.setItem('kd_portfolio_mode', 'edit');
-        // 주소창에서 파라미터 흔적을 지워 다른 사람에게 노출 방지
+        sessionStorage.setItem('kd_admin_auth', 'true');
+        sessionStorage.setItem('kd_portfolio_mode', 'edit');
         try {
           window.history.replaceState({}, document.title, window.location.pathname);
         } catch(e) {}
       }
 
-      // 2. 관리자 인증 여부 확인 (인증된 브라우저만 편집 가능)
-      isAdminAuthorized = (localStorage.getItem('kd_admin_auth') === 'true');
+      // 2. 기본적으로 방문자(입사지원본) 모드 고정 — 우측 하단 플로팅 바 미노출
+      localStorage.removeItem('kd_admin_auth');
+      localStorage.removeItem('kd_portfolio_mode');
+      isAdminAuthorized = (sessionStorage.getItem('kd_admin_auth') === 'true');
 
       if (isAdminAuthorized) {
         document.body.classList.add('is-admin-authorized');
-        const savedMode = localStorage.getItem('kd_portfolio_mode');
+        const savedMode = sessionStorage.getItem('kd_portfolio_mode');
         isEditorMode = (savedMode !== 'viewer');
       } else {
         document.body.classList.remove('is-admin-authorized');
-        isEditorMode = false; // 일반 방문자는 100% 뷰어 모드 고정
+        isEditorMode = false;
       }
 
       applyPortfolioModeUI();
