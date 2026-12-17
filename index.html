@@ -1454,6 +1454,73 @@
         border: 1px solid #D0D0D0;
       }
 
+      /* ⭐️ [Where Style Meets Function: 같은 프로젝트 2장 겹침 → 호버 시 나란히 펼침 포토카드] ⭐️ */
+      .ai-stack-group {
+        position: relative;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .ai-stack-track {
+        position: relative;
+        width: 248px;
+        height: 186px;
+        transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .ai-stack-group:hover .ai-stack-track {
+        width: 508px;
+      }
+      .ai-stack-card {
+        position: absolute;
+        top: 0;
+        width: 246px;
+        background: #FFFFFF;
+        padding: 8px;
+        box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.45);
+        transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, z-index 0s;
+      }
+      .ai-stack-card-front {
+        right: 0;
+        z-index: 20;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      .ai-stack-card-back {
+        right: 0;
+        z-index: 10;
+        transform: translate3d(-18px, 6px, 0) rotate(-3.2deg) scale(0.97);
+        opacity: 0.94;
+      }
+      .ai-stack-group:hover .ai-stack-card-front {
+        transform: translate3d(0, -3px, 0) rotate(0deg) scale(1);
+        box-shadow: 0 22px 42px -12px rgba(0, 0, 0, 0.52);
+      }
+      .ai-stack-group:hover .ai-stack-card-back {
+        transform: translate3d(-260px, -3px, 0) rotate(0deg) scale(1);
+        opacity: 1;
+        z-index: 20;
+        box-shadow: 0 22px 42px -12px rgba(0, 0, 0, 0.52);
+      }
+      @media (max-width: 640px) {
+        .ai-stack-track,
+        .ai-stack-group:hover .ai-stack-track {
+          width: 100% !important;
+          height: auto !important;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .ai-stack-card,
+        .ai-stack-card-front,
+        .ai-stack-card-back,
+        .ai-stack-group:hover .ai-stack-card-front,
+        .ai-stack-group:hover .ai-stack-card-back {
+          position: relative !important;
+          width: 100% !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+
       /* ⭐️ [스크롤 연동 3D 입체 돌출(Pop-Forward) 효과] ⭐️ */
       #projects-list,
       #our-space-grid {
@@ -1922,7 +1989,7 @@
 
         <div class="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <!-- Left: Editorial White Display Title + VIEW ALL Pill -->
-          <div class="lg:col-span-7 space-y-7">
+          <div class="lg:col-span-6 space-y-7">
             <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.02] text-white font-display drop-shadow-sm">
               Where<br />Style Meets<br />Function
             </h2>
@@ -1936,8 +2003,8 @@
             </div>
           </div>
 
-          <!-- Right: 3 Crisp White-Framed Editorial Project Cards -->
-          <div id="our-space-grid" class="lg:col-span-5 flex flex-col gap-4 max-w-sm lg:ml-auto w-full">
+          <!-- Right: 3 Stacked Photo Card Groups (Hover to fan out side-by-side) -->
+          <div id="our-space-grid" class="lg:col-span-6 flex flex-col gap-5 items-end w-full">
             <!-- JS 동적 렌더링 -->
           </div>
         </div>
@@ -3821,14 +3888,8 @@
       "role": "병원코디네이터"
     },
     {
-      "period": "2020.05 ~ 2020.05",
-      "duration": "1개월",
-      "company": "허쉬성형외과",
-      "role": "병원코디네이터"
-    },
-    {
-      "period": "2019.07 ~ 2019.08",
-      "duration": "2개월",
+      "period": "2019.07 ~ 2019.09",
+      "duration": "3개월",
       "company": "주식회사 채온 (학교실습)",
       "role": "뷰티 온라인 유통MD, 상품·가격 수정, 포토샵 작업, 판매 채널 관리, 고객 CS"
     },
@@ -4025,6 +4086,14 @@
                             "image":  "assets/user_drawings/music_cafe_ai_render_01.jpg",
                             "isCustom":  true,
                             "isAIRender":  true
+                        },
+                        {
+                            "id":  "ai2",
+                            "title":  "AI 렌더링 #2 · 중앙 계단식 서가 \u0026 블랙 레더 라운지 (People View)",
+                            "desc":  "AI 활용 렌더링으로 월넛 계단식 서가에서 책을 고르고 블랙 레더 소파에서 독서·음악을 즐기는 방문객과 바리스타의 자연스러운 공간 흐름을 시각화한 컷입니다.",
+                            "image":  "assets/user_drawings/music_cafe_ai_render_02.jpg",
+                            "isCustom":  true,
+                            "isAIRender":  true
                         }
                     ],
         "drawings":  [
@@ -4170,6 +4239,14 @@
                             "image":  "assets/user_drawings/fashion_ai_render_01.jpg",
                             "isCustom":  true,
                             "isAIRender":  true
+                        },
+                        {
+                            "id":  "ai2",
+                            "title":  "AI 렌더링 #2 · 피팅룸·비정형 거울 라운지 \u0026 카운터 (People View)",
+                            "desc":  "AI 활용 렌더링으로 피팅룸 입구와 비정형 전신 거울, 원형 대리석 디스플레이 테이블 및 카운터에서 고객과 직원이 소통하는 생동감 있는 매장 분위기를 시각화한 컷입니다.",
+                            "image":  "assets/user_drawings/fashion_ai_render_02.jpg",
+                            "isCustom":  true,
+                            "isAIRender":  true
                         }
                     ],
         "drawings":  [
@@ -4260,7 +4337,7 @@
                             "id":  "r2",
                             "title":  "AI 렌더링 · 고객 체험 시향 라운지 뷰 (People View)",
                             "desc":  "AI 활용 렌더링으로 실제 방문객이 중앙 시향 아일랜드와 블랙 마블 디스플레이 존을 체험하는 공간 스케일과 생동감 있는 동선 흐름을 시각화한 컷입니다.",
-                            "image":  "assets/user_drawings/perfume_render_02.jpg",
+                            "image":  "assets/user_drawings/perfume_render_02.jpg?v=2",
                             "isCustom":  true,
                             "isAIRender":  true
                         },
@@ -4361,6 +4438,14 @@
                             "image":  "assets/user_drawings/perfume_sketchup_07.jpg?v=2",
                             "isCustom":  true,
                             "isSketchUp":  true
+                        },
+                        {
+                            "id":  "ai2",
+                            "title":  "AI 렌더링 #2 · 향수 공방 시향 클래스 \u0026 상담 라운지 (People View)",
+                            "desc":  "AI 활용 렌더링으로 블랙 대리석 시향 테이블과 브러시드 실버 벽면 진열장 앞에서 방문객들이 퍼퓨머와 함께 시향 클래스를 체험하는 생생한 공방 장면을 시각화한 컷입니다.",
+                            "image":  "assets/user_drawings/perfume_ai_render_02.jpg",
+                            "isCustom":  true,
+                            "isAIRender":  true
                         }
                     ],
         "drawings":  [
@@ -5161,23 +5246,46 @@
     function renderOurSpaceStrip() {
       const gridEl = document.getElementById('our-space-grid');
       if (!gridEl) return;
+
       gridEl.innerHTML = PROJECTS.map((p, idx) => {
-        const aiObj = (p.renders || []).find(r => r && r.isAIRender);
-        const thumb = (aiObj && aiObj.image) ? aiObj.image : getProjectThumbnail(p);
-        const clickMode = aiObj ? 'ai' : 'render';
+        const aiList = (p.renders || []).filter(r => r && r.isAIRender);
+        const card1 = aiList[0] ? { image: aiList[0].image, mode: 'ai', idx: 0 } : { image: getProjectThumbnail(p), mode: 'render', idx: 0 };
+        const card2 = aiList[1] ? { image: aiList[1].image, mode: 'ai', idx: 1 } : null;
         const num = String(idx + 1).padStart(2, '0');
+
         return `
-          <div
-            onmouseenter="setHomieFeatureBg('${thumb}')"
-            onclick="openModal('${p.id}', '${clickMode}', 0)"
-            class="scroll-3d-artwork group cursor-pointer bg-white p-2.5 shadow-xl"
-          >
-            <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
-              <img src="${thumb}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            </div>
-            <div class="pt-2.5 px-1 flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-semibold text-stone-900 font-display truncate">${p.title}</h3>
-              <span class="text-[11px] font-mono text-stone-400 shrink-0">${num}</span>
+          <div class="ai-stack-group">
+            <div class="ai-stack-track">
+              ${card2 ? `
+                <div
+                  onmouseenter="setHomieFeatureBg('${card2.image}')"
+                  onclick="openModal('${p.id}', '${card2.mode}', ${card2.idx})"
+                  class="ai-stack-card ai-stack-card-back cursor-pointer group"
+                  title="${p.title} · AI #2 상세 보기"
+                >
+                  <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
+                    <img src="${card2.image}" alt="${p.title} AI #2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div class="pt-2 px-1 flex items-center justify-between gap-2">
+                    <h3 class="text-[11px] font-semibold text-stone-900 font-display truncate">${p.title} · 02</h3>
+                    <span class="text-[10px] font-mono text-stone-400 shrink-0">${num}</span>
+                  </div>
+                </div>
+              ` : ''}
+              <div
+                onmouseenter="setHomieFeatureBg('${card1.image}')"
+                onclick="openModal('${p.id}', '${card1.mode}', ${card1.idx})"
+                class="ai-stack-card ai-stack-card-front cursor-pointer group"
+                title="${p.title} · AI #1 상세 보기"
+              >
+                <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
+                  <img src="${card1.image}" alt="${p.title} AI #1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div class="pt-2 px-1 flex items-center justify-between gap-2">
+                  <h3 class="text-[11px] font-semibold text-stone-900 font-display truncate">${p.title}${card2 ? ' · 01' : ''}</h3>
+                  <span class="text-[10px] font-mono text-stone-400 shrink-0">${num}</span>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -10924,7 +11032,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-17-v62';
+    const PORTFOLIO_DATA_VERSION = '2026-12-17-v65';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
@@ -11568,23 +11676,38 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
           spreads.push({ isCover: false, label: `${p.number} · COMPARE ${idx + 1}`, left: leftPage, right: rightPage });
         });
 
-        // (3) AI Spatial Rendering 전용 스프레드 (가로 16:9 무잘림 와이드 프레임)
+        // (3) AI Spatial Rendering 전용 스프레드 (2컷이면 좌·우 양면으로, 1컷이면 설명+이미지)
         if (aiRenders.length > 0) {
-          const aiObj = aiRenders[0];
+          const ai1 = aiRenders[0];
+          const ai2 = aiRenders[1] || null;
           const bgAi = nextTone();
-          const aiLeft = wrapPage(bgAi, `
+          const aiLeft = ai2 ? wrapPage(bgAi, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span class="font-bold" style="color:${pal.accent};">AI RENDER #1 · 2K</span>
+              <span>PEOPLE &amp; ATMOSPHERE</span>
+            </div>
+            <div class="my-auto py-3 space-y-2.5">
+              <div class="w-full aspect-[16/9] bg-stone-950 overflow-hidden relative shadow-md border border-black/10 flex items-center justify-center">
+                <img src="${ai1.image}" alt="${ai1.title}" onclick="openFlipbookLightbox(event, '${ai1.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 2K 원본 확대" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-bold text-stone-900 font-display truncate">${ai1.title}</div>
+                <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${ai1.desc || ''}</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span>${p.title} · AI #1</span>
+              <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${bgAi}, ${pal.accent})`) : wrapPage(bgAi, `
             <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
               <span class="font-bold" style="color:${pal.accent};">AI SPATIAL VISUALIZATION</span>
               <span>PEOPLE &amp; ATMOSPHERE</span>
             </div>
             <div class="my-auto space-y-4 py-4">
               <span class="inline-block px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest text-white" style="background:${pal.accent};">AI RENDERING</span>
-              <h3 class="text-xl sm:text-3xl font-bold font-display text-stone-950 leading-snug break-keep">${aiObj.title}</h3>
-              <p class="text-xs text-stone-700 leading-relaxed break-keep">${aiObj.desc}</p>
-              <div class="border-t pt-3 text-[10.5px] font-mono text-stone-600 space-y-1" style="border-color:rgba(0,0,0,0.14);">
-                <div>• 실무 3D 모델링 구도를 기반으로 자연 채광·인물 스케일·동선 분위기 시각화</div>
-                <div>• 클라이언트 커뮤니케이션 및 공간 경험 사전 검증용 AI 렌더링 컷</div>
-              </div>
+              <h3 class="text-xl sm:text-3xl font-bold font-display text-stone-950 leading-snug break-keep">${ai1.title}</h3>
+              <p class="text-xs text-stone-700 leading-relaxed break-keep">${ai1.desc}</p>
             </div>
             <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
               <span>${p.title}</span>
@@ -11592,19 +11715,23 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
             </div>
           `, `linear-gradient(90deg, ${bgAi}, ${pal.accent})`);
 
+          const aiRightObj = ai2 || ai1;
           const aiRight = wrapPage(bgAi, `
             <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
-              <span>AI RENDER · 2K</span>
+              <span>${ai2 ? 'AI RENDER #2 · 2K' : 'AI RENDER · 2K'}</span>
               <span class="font-bold" style="color:${pal.accent};">${p.title}</span>
             </div>
             <div class="my-auto py-3 space-y-2.5">
               <div class="w-full aspect-[16/9] bg-stone-950 overflow-hidden relative shadow-md border border-black/10 flex items-center justify-center">
-                <img src="${aiObj.image}" alt="${aiObj.title}" onclick="openFlipbookLightbox(event, '${aiObj.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 2K 원본 확대" />
+                <img src="${aiRightObj.image}" alt="${aiRightObj.title}" onclick="openFlipbookLightbox(event, '${aiRightObj.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 2K 원본 확대" />
               </div>
-              <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${aiObj.desc || ''}</p>
+              <div class="space-y-0.5">
+                <div class="text-xs font-bold text-stone-900 font-display truncate">${aiRightObj.title}</div>
+                <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${aiRightObj.desc || ''}</p>
+              </div>
             </div>
             <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
-              <span>AI Spatial Atmosphere View</span>
+              <span>${p.title} · ${ai2 ? 'AI #2' : 'AI View'}</span>
               <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
             </div>
           `, `linear-gradient(90deg, ${pal.accent}, ${bgAi})`);
