@@ -279,7 +279,7 @@
         border-radius: 0.9rem;
         border-color: var(--t-border) !important;
       }
-      #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
+      #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):not(header button),
       #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
       #web-layout #designer-profile button[onclick="generatePDF('portfolio')"] {
         background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 55%, #DCE3EC 100%) !important;
@@ -291,7 +291,7 @@
           0 3px 0 #95A2B2,
           0 8px 16px -6px rgba(15, 23, 42, 0.24) !important;
       }
-      #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):hover,
+      #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):not(header button):hover,
       #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"]:hover,
       #web-layout #designer-profile button[onclick="generatePDF('portfolio')"]:hover {
         transform: translateY(-2px);
@@ -955,9 +955,53 @@
         color: #555555 !important;
       }
       body[data-theme="pompidou-white"] #web-layout header {
-        background-color: rgba(255, 255, 255, 0.98) !important;
-        border-bottom: 1px solid #EAEAEA !important;
+        background: linear-gradient(90deg, #44484E 0%, #4B4F54 22%, #54575C 50%, #4D5055 76%, #515459 100%) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: none !important;
         box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header a,
+      body[data-theme="pompidou-white"] #web-layout header nav > button,
+      body[data-theme="pompidou-white"] #web-layout header span {
+        color: #FFFFFF !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header a:hover,
+      body[data-theme="pompidou-white"] #web-layout header nav > button:hover {
+        color: #FFFFFF !important;
+        opacity: 0.8;
+      }
+      body[data-theme="pompidou-white"] #web-layout header svg path {
+        stroke: #111111 !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header svg rect {
+        fill: #111111 !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header #header-resume-btn,
+      body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('resume')"] {
+        background: #09090B !important;
+        border: 1px solid #09090B !important;
+        color: #FFFFFF !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header #header-resume-btn:hover,
+      body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('resume')"]:hover {
+        background: #1F2024 !important;
+        border-color: #1F2024 !important;
+        color: #FFFFFF !important;
+        box-shadow: none !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"] {
+        background: #09090B !important;
+        border: 1px solid #09090B !important;
+        color: #FFFFFF !important;
+      }
+      body[data-theme="pompidou-white"] #web-layout header button[onclick="generatePDF('portfolio')"]:hover {
+        background: #1F2024 !important;
+        border-color: #1F2024 !important;
+      }
+      #hero-top-museum-band {
+        background: #FFFFFF !important;
       }
       body[data-theme="pompidou-white"] #web-hero-title1 {
         background: linear-gradient(135deg, #7C8594 0%, #A3ACB9 48%, #646E7D 100%);
@@ -1002,8 +1046,12 @@
         }
       }
       body[data-theme="pompidou-white"] #web-layout #portfolio,
+      body[data-theme="pompidou-white"] #web-layout #homie-about-section,
+      body[data-theme="pompidou-white"] #web-layout #homie-feature-showcase,
+      body[data-theme="pompidou-white"] #web-layout #interactive-3d-section,
       body[data-theme="pompidou-white"] #web-layout #our-space-section,
-      body[data-theme="pompidou-white"] #web-layout #designer-profile {
+      body[data-theme="pompidou-white"] #web-layout #designer-profile,
+      body[data-theme="pompidou-white"] #web-layout #pompidou-footer {
         background-color: #FFFFFF !important;
         background-image: none !important;
         border-color: #EAEAEA !important;
@@ -1037,7 +1085,7 @@
         padding-right: 0 !important;
       }
       body[data-theme="pompidou-white"] #web-layout #designer-profile .lg\:col-span-5 {
-        background: #F8F8F8 !important;
+        background: #FFFFFF !important;
         border: 1px solid #EAEAEA !important;
         border-radius: 0px !important;
         box-shadow: none !important;
@@ -1104,7 +1152,7 @@
         color: #FFFFFF !important;
         border-color: #000000 !important;
       }
-      body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button),
+      body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):not(header button),
       body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"],
       body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('portfolio')"],
       body[data-theme="pompidou-white"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]) {
@@ -1113,7 +1161,7 @@
         color: #111111 !important;
         transform: none !important;
       }
-      body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):hover,
+      body[data-theme="pompidou-white"] #web-layout button[onclick="generatePDF('resume')"]:not(#designer-profile button):not(header button):hover,
       body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell button[onclick="generatePDF('portfolio')"]:hover,
       body[data-theme="pompidou-white"] #web-layout #designer-profile button[onclick="generatePDF('portfolio')"]:hover,
       body[data-theme="pompidou-white"] #web-layout #projects-list button[onclick*="openModal"]:not([onclick*="'render'"]):hover {
@@ -1218,6 +1266,192 @@
         will-change: transform;
         transition: transform 0.12s ease-out;
         box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.45);
+      }
+
+      /* ⭐️ [미러급 3D 책 넘김 플립북(Flipbook) 뷰어 스타일] ⭐️ */
+      #flipbook-modal {
+        background: radial-gradient(circle at 50% 40%, #2B2C2F 0%, #17181A 64%, #0C0D0F 100%);
+      }
+      #fb-book-viewport {
+        perspective: 2600px;
+        perspective-origin: 50% 48%;
+      }
+      #fb-book-shell {
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow:
+          0 38px 90px -18px rgba(0, 0, 0, 0.72),
+          0 16px 36px -12px rgba(0, 0, 0, 0.52),
+          0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+      .fb-page-face {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        box-sizing: border-box;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .fb-page-face img {
+        image-rendering: -webkit-optimize-contrast;
+      }
+      .fb-gutter-left {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 34px;
+        background: linear-gradient(to left, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.08) 38%, rgba(0, 0, 0, 0) 100%);
+        z-index: 15;
+      }
+      .fb-gutter-right {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 34px;
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.06) 38%, rgba(0, 0, 0, 0) 100%);
+        z-index: 15;
+      }
+      .fb-page-edge-left {
+        pointer-events: none;
+        position: absolute;
+        top: 2px;
+        bottom: 2px;
+        left: -6px;
+        width: 6px;
+        background: repeating-linear-gradient(to right, #D8D4CC 0px, #EDEAE4 1.5px, #C9C4BA 2px);
+        border-radius: 2px 0 0 2px;
+        box-shadow: -3px 0 10px rgba(0, 0, 0, 0.35);
+      }
+      .fb-page-edge-right {
+        pointer-events: none;
+        position: absolute;
+        top: 2px;
+        bottom: 2px;
+        right: -6px;
+        width: 6px;
+        background: repeating-linear-gradient(to left, #D8D4CC 0px, #EDEAE4 1.5px, #C9C4BA 2px);
+        border-radius: 0 2px 2px 0;
+        box-shadow: 3px 0 10px rgba(0, 0, 0, 0.35);
+      }
+      #fb-flip-leaf {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        transform-style: preserve-3d;
+        z-index: 30;
+        pointer-events: none;
+      }
+      #fb-flip-leaf.fb-dir-next {
+        left: 50%;
+        transform-origin: left center;
+        animation: fbTurnNext 0.68s cubic-bezier(0.36, 0.04, 0.24, 1) forwards;
+      }
+      #fb-flip-leaf.fb-dir-prev {
+        left: 0;
+        transform-origin: right center;
+        animation: fbTurnPrev 0.68s cubic-bezier(0.36, 0.04, 0.24, 1) forwards;
+      }
+      .fb-leaf-side {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+      }
+      .fb-leaf-back {
+        transform: rotateY(180deg);
+      }
+      .fb-leaf-sheen {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, rgba(255,255,255,0) 25%, rgba(255,255,255,0.22) 48%, rgba(0,0,0,0.14) 54%, rgba(0,0,0,0) 78%);
+        z-index: 25;
+      }
+      @keyframes fbTurnNext {
+        0%   { transform: rotateY(0deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+        45%  { box-shadow: -28px 10px 44px rgba(0,0,0,0.34); }
+        100% { transform: rotateY(-180deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+      }
+      @keyframes fbTurnPrev {
+        0%   { transform: rotateY(0deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+        45%  { box-shadow: 28px 10px 44px rgba(0,0,0,0.34); }
+        100% { transform: rotateY(180deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+      }
+      @media print {
+        #flipbook-modal { display: none !important; }
+      }
+
+      /* ⭐️ [About Me 미니 3D 스크롤 오픈 포트폴리오 북 — 화이트 배경 위 깊은 입체 그림자] ⭐️ */
+      #mini-scroll-book-stage {
+        perspective: 1100px;
+        padding: 6px 14px 16px 4px;
+      }
+      #mini-scroll-book {
+        position: relative;
+        width: 220px;
+        height: 162px;
+        transform-style: preserve-3d;
+        transform: rotateX(7deg) rotateY(-8deg);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #mini-scroll-book:hover {
+        transform: rotateX(3deg) rotateY(-3deg) scale(1.04);
+      }
+      #mini-book-inside {
+        position: absolute;
+        inset: 0;
+        background: #FFFFFF;
+        border: 1px solid #CFCFCF;
+        box-shadow:
+          3px 0 0 #F2F2F2,
+          5px 0 0 #D4D4D4,
+          7px 0 0 #EDEDED,
+          9px 0 0 #C4C4C4,
+          14px 22px 36px -8px rgba(15, 23, 42, 0.34),
+          0 8px 18px -4px rgba(15, 23, 42, 0.22);
+        overflow: hidden;
+      }
+      #mini-book-cover {
+        position: absolute;
+        inset: 0;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        transform: rotateY(-6deg);
+        transition: transform 0.14s ease-out, box-shadow 0.2s ease-out;
+        will-change: transform;
+        z-index: 10;
+      }
+      #mini-scroll-book:hover #mini-book-cover {
+        transform: rotateY(-48deg) !important;
+      }
+      .mini-book-cover-front {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background-color: #F0F0EE;
+        border: 1px solid #CECECA;
+        box-shadow:
+          inset 12px 0 16px -8px rgba(0, 0, 0, 0.2),
+          10px 16px 28px -6px rgba(15, 23, 42, 0.32),
+          0 4px 10px rgba(15, 23, 42, 0.14);
+      }
+      .mini-book-cover-back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transform: rotateY(180deg);
+        background: linear-gradient(to left, #E2E2E2, #F7F7F7);
+        border: 1px solid #D0D0D0;
       }
 
       /* ⭐️ [스크롤 연동 3D 입체 돌출(Pop-Forward) 효과] ⭐️ */
@@ -1342,6 +1576,9 @@
 
         <!-- Right Navigation & Action Pills -->
         <nav class="flex items-center gap-2 sm:gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-stone-600">
+          <button type="button" onclick="openFlipbookModal(0)" class="hidden md:inline-flex items-center gap-1.5 hover:text-black transition-colors cursor-pointer bg-transparent border-0 p-0 uppercase tracking-[0.12em] text-[11px] font-medium text-stone-600">
+            <span class="text-stone-400">+</span><span>Flipbook</span>
+          </button>
           <a href="#interactive-3d-section" class="hidden lg:inline-flex items-center gap-1.5 hover:text-black transition-colors">
             <span class="text-stone-400">+</span><span>3D View</span>
           </a>
@@ -1371,8 +1608,9 @@
               <span>💾 영구 저장</span>
             </button>
             <button 
+              id="header-resume-btn"
               onclick="generatePDF('resume')"
-              class="px-3.5 py-1.5 bg-white border border-stone-300 text-stone-900 text-[11px] font-semibold uppercase tracking-wider hover:bg-black hover:text-white hover:border-black transition-all cursor-pointer rounded-full"
+              class="px-4 py-1.5 bg-black text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-stone-800 transition-all cursor-pointer rounded-full"
             >
               <span>Resume &amp; CV</span>
             </button>
@@ -1389,7 +1627,8 @@
 
     <!-- Hero Section: Homie 2-Tier Editorial Header + 2K Full-Width Render Strip -->
     <section class="bg-white">
-      <!-- Tier 1: White Editorial Band (Title Left | Intro + Pill CTA Center | 3D Cutout Model Right) -->
+      <!-- Tier 1: Museum Gallery Gradient Top Band (Title Left | Intro + Pill CTA Center | 3D Cutout Model Right) -->
+      <div id="hero-top-museum-band" class="w-full">
       <div class="max-w-[1360px] mx-auto px-5 sm:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           <!-- Left: Giant Bold Geometric Title -->
@@ -1424,6 +1663,14 @@
                 <span>View Detail</span>
               </button>
               <button
+                onclick="openFlipbookModal(0)"
+                type="button"
+                class="px-5 py-2.5 bg-white border border-stone-900 text-stone-900 text-xs font-semibold tracking-wide hover:bg-black hover:text-white transition-all inline-flex items-center gap-1.5 cursor-pointer rounded-full"
+                title="책 넘기듯 감상하는 3D 포트폴리오 플립북 열기"
+              >
+                <span>Flipbook</span>
+              </button>
+              <button
                 onclick="openResumeModal('landing')"
                 class="editor-only px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-bold tracking-wider uppercase transition-all inline-flex items-center gap-1.5 border border-stone-400 cursor-pointer rounded-full"
               >
@@ -1442,13 +1689,13 @@
           <div class="lg:col-span-3 flex justify-start lg:justify-end">
             <div
               onclick="openModal('proj-04-perfume-popup', 'render', 0)"
-              class="group cursor-pointer relative w-52 sm:w-64 lg:w-[270px] transition-transform duration-500 hover:scale-105"
-              title="향수 팝업 스토어 3D 공간 모델 보기"
+              class="group cursor-pointer relative w-60 sm:w-72 lg:w-[320px] transition-transform duration-500 hover:scale-105"
+              title="향수 팝업 스토어 3D 컷어웨이 공간 모델 보기"
             >
               <img
-                src="assets/user_drawings/hero_3d_iso_cutout.png?v=2"
-                alt="3D Spatial Plan Cutout"
-                class="w-full h-auto object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.16)] transition-transform duration-500"
+                src="assets/user_drawings/hero_3d_iso_cutout.png?v=5"
+                alt="3D Spatial Plan Cutaway"
+                class="w-full h-auto object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.12)] transition-transform duration-500"
               />
             </div>
           </div>
@@ -1518,6 +1765,7 @@
           </div>
         </div>
       </div>
+      </div>
 
       <!-- Tier 2: Crisp 2K Full-Width Render Banner (Safe Aspect Ratio, Zero Pixelation) -->
       <div class="max-w-[1440px] mx-auto">
@@ -1557,25 +1805,72 @@
     <!-- ⭐️ [Homie Style About & Key Metrics Band] ⭐️ -->
     <section id="homie-about-section" class="bg-white py-16 sm:py-24 border-b border-stone-200/80">
       <div class="max-w-[1360px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <!-- Left Column: About label + Square Thumbnail Preview + Our Project link -->
-        <div class="lg:col-span-4 flex flex-col justify-between gap-10 lg:gap-20">
+        <!-- Left Column: About label + Scroll-Opening 3D Mini Portfolio Book -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-8 lg:gap-12">
           <span class="text-xs font-medium text-stone-400 tracking-wide">About Me</span>
-          <div class="space-y-3">
-            <div
-              onclick="openModal('proj-02-music-cafe', 'render', 0)"
-              class="w-40 sm:w-44 aspect-square overflow-hidden bg-stone-100 cursor-pointer group"
-              title="뮤직 북카페 3D 렌더링 보기"
-            >
-              <img
-                src="assets/user_drawings/music_cafe_render_03.jpg"
-                alt="Music Book Cafe Preview"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+          <div class="space-y-4">
+            <div id="mini-scroll-book-stage" class="inline-block">
+              <div
+                id="mini-scroll-book"
+                onclick="openFlipbookModal(0)"
+                class="cursor-pointer group"
+                title="클릭하여 3D 포트폴리오 플립북 열기"
+              >
+                <!-- 책 안쪽 내지 (표지가 살짝 열리면 비치는 실제 포트폴리오 페이지) -->
+                <div id="mini-book-inside" class="p-2.5 flex flex-col justify-between">
+                  <div class="flex justify-between items-center text-[7px] font-mono text-stone-500 border-b border-stone-300 pb-1">
+                    <span class="font-bold text-stone-800">SELECTED WORKS</span>
+                    <span>P. 02</span>
+                  </div>
+                  <div class="my-1.5 flex-1 bg-stone-900 overflow-hidden">
+                    <img
+                      src="assets/user_drawings/music_cafe_render_03.jpg"
+                      alt="Portfolio Inside Spread"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex justify-between items-center text-[7px] font-mono text-stone-500">
+                    <span>Interior Architecture</span>
+                    <span>LEE SUYEONG</span>
+                  </div>
+                </div>
+
+                <!-- 3D 힌지 앞 표지 (스크롤 시 자연스럽게 살짝 열림) -->
+                <div id="mini-book-cover">
+                  <div class="mini-book-cover-front p-3 flex flex-col justify-between">
+                    <div class="flex justify-between text-[6.5px] font-mono tracking-widest text-stone-400">
+                      <span>SELECTED WORKS</span>
+                      <span></span>
+                    </div>
+                    <div class="my-auto flex items-center justify-end pr-1.5 gap-2">
+                      <div style="font-family:'Plus Jakarta Sans','Pretendard',sans-serif; font-weight:700; font-size:26px; line-height:0.76; letter-spacing:-0.06em; color:#181818; filter:blur(0.75px); text-shadow:-1px 1px 4px rgba(20,20,20,0.35);">
+                        <div>portf</div>
+                        <div style="margin-top:-1px;">olio</div>
+                      </div>
+                      <span class="text-[6.5px] font-mono font-bold tracking-wider text-stone-800 uppercase">LEE SUYEONG</span>
+                    </div>
+                    <div class="flex justify-between text-[6px] font-mono font-semibold text-stone-700">
+                      <span>Interior</span>
+                      <span>CAD</span>
+                      <span>3D</span>
+                      <span>AI</span>
+                    </div>
+                  </div>
+                  <div class="mini-book-cover-back"></div>
+                </div>
+              </div>
             </div>
-            <a href="#portfolio" class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-800 hover:text-black transition-colors">
-              <span class="text-stone-400">+</span>
-              <span>Our Project</span>
-            </a>
+
+            <div>
+              <button
+                type="button"
+                onclick="openFlipbookModal(0)"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-800 hover:text-black transition-colors cursor-pointer bg-transparent border-0 p-0"
+              >
+                <span class="text-stone-400">+</span>
+                <span>Open Portfolio Book</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1597,7 +1892,7 @@
 
             <div class="space-y-1.5">
               <div class="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.04em] text-black leading-none font-display flex items-start">
-                <span>108</span><span class="text-[#FF5A36] text-3xl sm:text-4xl font-bold ml-1 mt-1">+</span>
+                <span>128</span><span class="text-[#FF5A36] text-3xl sm:text-4xl font-bold ml-1 mt-1">+</span>
               </div>
               <p class="text-xs text-stone-400 font-medium pt-1">Design &amp; Rendering Hours</p>
             </div>
@@ -1619,7 +1914,7 @@
         <!-- Full-bleed 2K Render Backdrop (switches cleanly on card hover) -->
         <img
           id="homie-feature-bg"
-          src="assets/user_drawings/fashion_ai_render_01.jpg"
+          src="assets/user_drawings/music_cafe_ai_render_01.jpg"
           alt="Spatial Feature Showcase"
           class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
         />
@@ -1776,7 +2071,7 @@
     <!-- 신입 디자이너 프로필 & 서류 다운로드 섹션 -->
     <section id="designer-profile" class="py-20 bg-white border-t border-b border-stone-200">
       <div class="max-w-7xl mx-auto px-6 sm:px-8">
-        <div class="bg-stone-50 p-8 sm:p-12 border border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="bg-white p-8 sm:p-12 border border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="flex items-center gap-4 sm:gap-5">
               <div class="space-y-1.5 min-w-0">
@@ -1825,7 +2120,6 @@
             <div class="space-y-2 border-b border-stone-100 pb-4">
               <span class="font-mono text-stone-500 uppercase font-semibold block">Education &amp; Credentials</span>
               <div id="web-profile-education" class="space-y-1 text-stone-700">
-                <p>• <strong>운전면허 2종 보통</strong></p>
                 <p>• 서정대학교 뷰티아트과 (졸업)</p>
                 <p>• KD아카데미 컴퓨터학원 (의정부캠퍼스) AI기반 실내건축 공간설계 과정 (수료)</p>
               </div>
@@ -1874,7 +2168,7 @@
         <div class="space-y-3 text-xs text-stone-500">
           <p class="text-base font-bold text-stone-950 font-display tracking-tight">이수영 실내건축 포트폴리오</p>
           <p class="font-mono leading-relaxed">
-            경기도 의정부시 · 010-9243-3610 · qka050@gmail.com<br />
+            경기도 의정부시 · qka050@gmail.com<br />
             Junior Interior Architect &amp; Spatial Designer · Selected Works 2026
           </p>
         </div>
@@ -1896,6 +2190,131 @@
   <!-- ⭐️ [A4 인쇄 / PDF 다운로드 전용 컨테이너]                 -->
   <!-- ======================================================== -->
   <div id="print-area" class="hidden"></div>
+
+  <!-- ========================================================= -->
+  <!-- ⭐️ 미러급 3D 책 넘김 포트폴리오 플립북 뷰어 모달 ⭐️ -->
+  <!-- ========================================================= -->
+  <div id="flipbook-modal" class="fixed inset-0 z-[60] hidden flex-col justify-between text-white select-none">
+    <!-- 상단 스튜디오 툴바 -->
+    <div class="px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3 border-b border-white/10 bg-black/30 backdrop-blur-md shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="text-xs sm:text-sm font-display font-bold tracking-[0.14em] uppercase text-white truncate">PORTFOLIO FLIPBOOK</span>
+        <span class="hidden sm:inline text-white/25">|</span>
+        <span class="hidden sm:inline text-[11px] font-mono text-stone-400">LEE SUYEONG · 2026</span>
+      </div>
+
+      <!-- 챕터 빠른 이동 버튼 -->
+      <div id="fb-chapter-pills" class="hidden md:flex items-center gap-1.5">
+        <!-- JS 동적 렌더링 -->
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="fb-zoom-btn"
+          onclick="toggleFlipbookZoom()"
+          class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-mono text-white cursor-pointer transition-colors"
+          title="확대 / 기본 크기 전환"
+        >100%</button>
+        <button
+          type="button"
+          onclick="closeFlipbookModal()"
+          class="px-3.5 py-1.5 rounded-full bg-white text-black hover:bg-stone-200 text-[11px] font-mono font-bold cursor-pointer transition-colors"
+          title="플립북 닫기 (ESC)"
+        >CLOSE ✕</button>
+      </div>
+    </div>
+
+    <!-- 중앙 3D 플립북 스테이지 -->
+    <div id="fb-book-viewport" class="flex-1 relative flex items-center justify-center px-3 sm:px-14 py-4 overflow-hidden">
+      <!-- 좌측 이전 페이지 버튼 -->
+      <button
+        type="button"
+        id="fb-prev-btn"
+        onclick="fbTurnPage(-1)"
+        class="absolute left-2 sm:left-5 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center cursor-pointer transition-all shadow-xl"
+        title="이전 페이지 (←)"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+
+      <!-- 실제 3D 양면 펼침 책 쉘 (와이드 건축 화보집 비율) -->
+      <div
+        id="fb-book-shell"
+        class="relative flex bg-[#1C1C1E]"
+        style="width: min(95vw, 1380px); height: min(75vh, 660px);"
+      >
+        <div id="fb-edge-left" class="fb-page-edge-left hidden"></div>
+        <div id="fb-edge-right" class="fb-page-edge-right"></div>
+
+        <!-- 좌측 페이지 -->
+        <div
+          id="fb-left-slot"
+          onclick="fbTurnPage(-1)"
+          class="relative w-1/2 h-full cursor-pointer overflow-hidden"
+          title="클릭하여 이전 페이지로 넘기기"
+        >
+          <div id="fb-left-content" class="w-full h-full"></div>
+          <div id="fb-gutter-left" class="fb-gutter-left"></div>
+        </div>
+
+        <!-- 우측 페이지 -->
+        <div
+          id="fb-right-slot"
+          onclick="fbTurnPage(1)"
+          class="relative w-1/2 h-full cursor-pointer overflow-hidden"
+          title="클릭하여 다음 페이지로 넘기기"
+        >
+          <div id="fb-right-content" class="w-full h-full"></div>
+          <div id="fb-gutter-right" class="fb-gutter-right"></div>
+        </div>
+
+        <!-- 3D 페이지 넘김 리프 오버레이 -->
+        <div id="fb-flip-leaf" class="hidden">
+          <div id="fb-leaf-front" class="fb-leaf-side"></div>
+          <div id="fb-leaf-back" class="fb-leaf-side fb-leaf-back"></div>
+          <div class="fb-leaf-sheen"></div>
+        </div>
+      </div>
+
+      <!-- 우측 다음 페이지 버튼 -->
+      <button
+        type="button"
+        id="fb-next-btn"
+        onclick="fbTurnPage(1)"
+        class="absolute right-2 sm:right-5 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center cursor-pointer transition-all shadow-xl"
+        title="다음 페이지 (→)"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- 하단 페이지 스크러버 & 안내 바 -->
+    <div class="px-4 sm:px-8 py-3 border-t border-white/10 bg-black/35 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="text-[11px] font-mono text-stone-400 hidden sm:block">
+        마우스 휠 스크롤, 페이지 좌·우 클릭 또는 키보드 ← → 로 책장을 넘기세요 · 이미지 클릭 시 2K 원본 확대
+      </div>
+      <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-center sm:justify-end">
+        <span id="fb-spread-label" class="text-xs font-mono font-bold text-white min-w-[92px] text-right">COVER</span>
+        <input
+          id="fb-scrubber"
+          type="range"
+          min="0"
+          max="10"
+          value="0"
+          oninput="fbGoToSpread(parseInt(this.value, 10))"
+          class="w-36 sm:w-52 accent-white cursor-pointer"
+        />
+        <span id="fb-spread-counter" class="text-[11px] font-mono text-stone-400 min-w-[54px]">1 / 12</span>
+      </div>
+    </div>
+
+    <!-- 플립북 내 2K 원본 이미지 확대 라이트박스 -->
+    <div id="fb-lightbox" onclick="closeFlipbookLightbox()" class="fixed inset-0 z-[70] hidden bg-black/92 backdrop-blur-md items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+      <img id="fb-lightbox-img" src="" alt="2K High-Res Preview" class="max-w-full max-h-full object-contain shadow-2xl" />
+      <span class="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-mono">클릭하면 플립북으로 돌아갑니다</span>
+    </div>
+  </div>
 
   <!-- Modal Container -->
   <div id="modal-container" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-0 md:p-6">
@@ -3510,488 +3929,488 @@
     let LANDING_DATA = JSON.parse(JSON.stringify(DEFAULT_LANDING_DATA));
 
     let PROJECTS = [
-  {
-    "id": "proj-01-fashion",
-    "number": "PROJECT 01",
-    "categoryTag": "상업 · 패션 리테일",
-    "categoryName": "상업 · 패션 리테일",
-    "title": "여성의류 복합 매장",
-    "designer": "이수영",
-    "year": "작업시간 32시간",
-    "area": "63.88㎡ (19.32py)",
-    "location": "여성의류 복합 리테일 공간 기획",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI 활용 렌더링"
-    ],
-    "concept": "10,900×6,700mm(메인 홀 63.88㎡ / 19.32py, 피팅룸 별도) 규모의 '여성의류 복합 매장' 프로젝트입니다. 주출입구에서 중앙 마네킹 진열 공간을 중심으로 양측 의류 행거·신발 및 소품 진열 존, 후면 프라이빗 피팅룸(2실)과 카운터까지 자연스러운 쇼핑 순환 동선을 구축하고, 평면도(S=1:50) 및 천장도(S=1:50) 실시설계로 대리석 바닥과 원형 등박스·스포트 조명 계획을 도면화했습니다.",
-    "features": [
-      "주출입구-중앙 마네킹 진열 공간-벽면 의류·잡화 존-피팅룸(2실)·카운터 쇼핑 순환 동선",
-      "고급스러운 매장 분위기를 위한 대리석 바닥 마감 및 알루미늄 천장 마감 계획",
-      "중앙 원형 등박스(3개소)와 벽면 행거 라인 스포트·매립 다운라이트 조도 연출"
-    ],
-    "materials": [
-      "Marble Floor Finish",
-      "Aluminum Ceiling Finish",
-      "Circular Cove & Spot LED"
-    ],
-    "renders": [
-      {
-        "id": "r3",
-        "title": "3D 피팅룸 입구 & 비정형 전신 거울 라운지 뷰",
-        "desc": "비정형 디자인 거울과 패턴 러그, 프라이빗 피팅룸(2실), 대리석 원형 마네킹 테이블과 카운터가 어우러진 후면 라운지 뷰입니다.",
-        "image": "assets/user_drawings/fashion_render_03.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r1",
-        "title": "3D 여성의류 복합 매장 전면 쇼윈도 & 라운지 뷰",
-        "desc": "전면 통유리 채광과 원형 대리석 마네킹 좌대, 곡선형 블랙 레더 소파, 벽면 의류 행거 및 슈즈 디스플레이가 조화된 입구 메인 뷰입니다.",
-        "image": "assets/user_drawings/fashion_render_01.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r2",
-        "title": "3D 중앙 원형 링 조명 & 메인 홀 전체 뷰",
-        "desc": "천장 3연속 원형 링 조명과 대리석 패턴 바닥, 마네킹 디스플레이, 의류 행거, 백·액세서리 진열장 및 카운터까지 한눈에 담은 홀 메인 투시도입니다.",
-        "image": "assets/user_drawings/fashion_render_02.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r4",
-        "title": "3D 대리석 카운터 & 피팅룸·백 진열장 상세 뷰",
-        "desc": "대리석 카운터와 블랙 하이그로시 가방 진열장, 피팅룸 내부 거울·옷걸이 디테일을 담아낸 공간 컷입니다.",
-        "image": "assets/user_drawings/fashion_render_04.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "sk1",
-        "title": "SketchUp 3D 모델링 #1 · 피팅룸 & 비정형 거울 라운지",
-        "desc": "SketchUp으로 직접 모델링한 피팅룸(2실), 비정형 전신 거울, 대리석 카운터 및 원형 디스플레이 좌대의 매스·동선 구성 컷입니다.",
-        "image": "assets/user_drawings/fashion_sketchup_01.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk2",
-        "title": "SketchUp 3D 모델링 #2 · 전면 쇼윈도 & 라운지 소파",
-        "desc": "전면 통유리 파사드, 원형 마네킹 좌대, 곡선형 라운지 소파, 벽면 행거 및 슈즈 선반을 정밀 모델링한 컷입니다.",
-        "image": "assets/user_drawings/fashion_sketchup_02.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk3",
-        "title": "SketchUp 3D 모델링 #3 · 대리석 카운터 & 백 진열장",
-        "desc": "리셉션 카운터, 벽면 4단 가방 진열장, 전신 거울 및 중앙 디스플레이 존의 수직 비례를 검증한 SketchUp 모델링 뷰입니다.",
-        "image": "assets/user_drawings/fashion_sketchup_03.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk4",
-        "title": "SketchUp 3D 모델링 #4 · 중앙 링 조명 & 메인 홀 전체",
-        "desc": "천장 3연속 원형 링 조명과 스포트 트랙 조명, 메인 홀 전체 집기 배치를 한눈에 확인할 수 있는 SketchUp 전체 모델링 뷰입니다.",
-        "image": "assets/user_drawings/fashion_sketchup_04.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "ai1",
-        "title": "AI 렌더링 · 고객 체험 메인 홀 & 라운지 (People View)",
-        "desc": "AI 활용 렌더링으로 방문객이 의류 행거와 가방 진열장을 둘러보고 곡선형 라운지 소파에서 휴식하는 생동감 있는 매장 스케일과 동선 흐름을 시각화한 컷입니다.",
-        "image": "assets/user_drawings/fashion_ai_render_01.jpg",
-        "isCustom": true,
-        "isAIRender": true
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "S = 1:50",
-        "desc": "주출입구, 중앙 마네킹 진열 공간, 좌우측 의류 행거 및 잡화 진열대, 피팅룸(2실) 및 카운터 배치를 정밀 치수로 구성한 평면도입니다. 바닥은 대리석 마감으로 계획했습니다.",
-        "image": "assets/user_drawings/fashion_floor_plan.jpg",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "S = 1:50",
-        "desc": "중앙 마네킹 존 상부의 원형 등박스(3개소)와 벽면 의류 디스플레이 라인을 비추는 스포트·매립 다운라이트, 원형 시스템 에어컨 및 디퓨저 배치를 계획한 천장도입니다.",
-        "image": "assets/user_drawings/fashion_ceiling_plan.jpg",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "elevation",
-        "key": "elevation",
-        "title": "03. 입면도 (Elevation Plan)",
-        "scale": "S = 1:50",
-        "desc": "벽면 매립 행거·선반 집기 및 피팅룸 입면 마감 계획",
-        "image": "assets/cad/p1_elevation.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      },
-      {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 부분상세도 (Section Detail)",
-        "scale": "S = 1:10",
-        "desc": "매립 행거 및 거울 프레임 접합 상세",
-        "image": "assets/cad/p1_detail.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      }
-    ],
-    "isCustom": true
-  },
-  {
-    "id": "proj-02-music-cafe",
-    "number": "PROJECT 02",
-    "categoryTag": "상업 · F&B & 문화공간",
-    "categoryName": "상업 · F&B & 문화공간",
-    "title": "뮤직 북카페",
-    "designer": "이수영",
-    "year": "작업시간 36시간",
-    "area": "67.80㎡ (20.51py)",
-    "location": "음악과 독서가 공존하는 복합 문화 카페",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI 활용 렌더링"
-    ],
-    "concept": "음악 감상과 독서가 공존하는 67.80㎡(20.51평) 규모의 '뮤직 북카페' 프로젝트입니다. 주출입구에서 중앙 책 진열 공간을 중심으로 좌측 카운터·바(Bar) 및 좌석 존, 우측 프라이빗 리스닝룸으로 기능을 명확히 분리하고, 평면도(S=1:50)와 천장도(S=1:50) 실시설계를 통해 공간 동선과 조명·공조 계획을 정밀하게 구축했습니다.",
-    "features": [
-      "주출입구-중앙 책 진열 공간-카운터·카페 존-프라이빗 리스닝룸 기능별 조닝 계획",
-      "우드 마감 및 카펫 마감을 공간 성격에 맞게 적용한 동선·음향 분리 설계",
-      "매입 다운라이트, 라인 조명, 원형 시스템 에어컨 및 디퓨저 정밀 천장(RCP) 배치"
-    ],
-    "materials": [
-      "Glass Block Illuminated Bar",
-      "Walnut & Wood Ceiling",
-      "Acoustic Navy Carpet",
-      "Line & Pendant LED"
-    ],
-    "renders": [
-      {
-        "id": "r3",
-        "title": "3D 중앙 계단식 서가 & 블랙 레더 리스닝 라운지 뷰",
-        "desc": "간접 조명이 매립된 월넛 계단식 책 진열 공간과 블랙 레더 소파 좌석, 스피커·바이닐 월 및 출입구 동선이 어우러진 라운지 뷰입니다.",
-        "image": "assets/user_drawings/music_cafe_render_03.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r1",
-        "title": "3D 뮤직 북카페 창가 좌석 & 유리블록 바 메인 뷰",
-        "desc": "전면 통창 채광과 우드 천장·라인 조명, 유리블록 간접조명 바 카운터, 케인 체어 좌석 및 중앙 계단식 북 디스플레이가 어우러진 메인 투시도입니다.",
-        "image": "assets/user_drawings/music_cafe_render_01.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r2",
-        "title": "3D 유리블록 에스프레소 바 & LP 바이닐 월 뷰",
-        "desc": "따뜻한 백라이트가 투과되는 유리블록 바 카운터와 우드 상판, 벽면 LP 레코드 진열장, 리니어·글로브 펜던트 조명을 담아낸 바 존 상세 뷰입니다.",
-        "image": "assets/user_drawings/music_cafe_render_02.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r4",
-        "title": "3D 대형 스크린 리스닝룸 & 북 디스플레이 전체 뷰",
-        "desc": "대형 프로젝션 스크린과 플로어 스탠딩 스피커, 블랙 레더 청음 좌석, 중앙 북 디스플레이와 우드 천장·라인 조명이 조화된 리스닝룸 메인 뷰입니다.",
-        "image": "assets/user_drawings/music_cafe_render_04.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "sk1",
-        "title": "SketchUp 3D 모델링 #1 · 중앙 계단식 서가 & 리스닝 라운지",
-        "desc": "월넛 계단식 북 디스플레이와 블랙 레더 소파, 창가 바 테이블, 우드 천장 라인 조명을 정밀하게 구성한 SketchUp 모델링 뷰입니다.",
-        "image": "assets/user_drawings/music_cafe_sketchup_01.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk2",
-        "title": "SketchUp 3D 모델링 #2 · 유리블록 바 & 창가 케인 좌석",
-        "desc": "전면 통창 채광과 유리블록 에스프레소 바, 케인 체어 좌석, 계단식 서가와 LP 월의 동선 관계를 검증한 SketchUp 모델링 컷입니다.",
-        "image": "assets/user_drawings/music_cafe_sketchup_02.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk3",
-        "title": "SketchUp 3D 모델링 #3 · 대형 프로젝션 스크린 리스닝룸",
-        "desc": "프로젝터·스크린·플로어 스탠딩 스피커 배치와 천장 시스템 에어컨 및 조명 라인을 한눈에 확인하는 SketchUp 전체 뷰입니다.",
-        "image": "assets/user_drawings/music_cafe_sketchup_03.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk4",
-        "title": "SketchUp 3D 모델링 #4 · 유리블록 에스프레소 바 & LP 바이닐 월",
-        "desc": "유리블록 모듈 분할, 에스프레소 머신·포스 기기 집기 및 벽면 LP 레코드 진열장의 수직 비례를 정밀 모델링한 컷입니다.",
-        "image": "assets/user_drawings/music_cafe_sketchup_04.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "ai1",
-        "title": "AI 렌더링 · 창가 케인 좌석 & 유리블록 바 (People View)",
-        "desc": "AI 활용 렌더링으로 전면 통창 밖 도심 풍경과 자연 채광, 유리블록 에스프레소 바의 바리스타와 창가 좌석 고객이 어우러진 생동감 있는 공간 분위기를 시각화한 컷입니다.",
-        "image": "assets/user_drawings/music_cafe_ai_render_01.jpg",
-        "isCustom": true,
-        "isAIRender": true
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "S = 1:50",
-        "desc": "10,200×6,900mm(67.80㎡ / 20.51py) 규모 공간에 주출입구, 카운터, 중앙 책 진열 공간, 좌석 및 리스닝룸을 기능별로 구획한 평면 계획입니다. 바닥 마감(카펫 마감)과 가구·동선 치수를 정밀하게 도면화했습니다.",
-        "image": "assets/user_drawings/music_cafe_floor_plan.jpg",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "S = 1:50",
-        "desc": "카운터·좌석 존과 리스닝룸의 용도에 맞춰 매입 다운라이트 및 라인 조명을 배치하고, 원형 시스템 에어컨과 디퓨저 위치 및 간격 치수를 정밀하게 계획한 천장도입니다.",
-        "image": "assets/user_drawings/music_cafe_ceiling_plan.jpg",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "elevation",
-        "key": "elevation",
-        "title": "03. 입면도 (Elevation Plan)",
-        "scale": "S = 1:50",
-        "desc": "벽면 대형 서가 월 및 음료 바 카운터 수직 입면 디자인",
-        "image": "assets/cad/p3_elevation.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      },
-      {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 부분상세도 (Section Detail)",
-        "scale": "S = 1:10",
-        "desc": "맞춤 서가 매립 조명 및 바 카운터 단면 상세",
-        "image": "assets/cad/p3_detail.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      }
-    ],
-    "isCustom": true
-  },
-  {
-    "id": "proj-04-perfume-popup",
-    "number": "PROJECT 03",
-    "categoryTag": "상업 · 브랜드 팝업",
-    "categoryName": "상업 · 브랜드 팝업",
-    "title": "향수 팝업 스토어",
-    "designer": "이수영",
-    "year": "작업시간 40시간",
-    "area": "209.29㎡ (63.31py)",
-    "location": "브랜드 경험 중심의 프래그런스 팝업 공간",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI 활용 렌더링"
-    ],
-    "concept": "브러시드 스테인리스 스틸과 노출 콘크리트, 블랙 마블, 유리 루버 파티션을 결합한 모노톤 하이엔드 '향수 팝업 스토어' 프로젝트입니다. 중앙 원형 시향 아일랜드와 플랜테리어, 대형 향수·캔들 오브제 포토존, 블랙 마블 육각 단차 디스플레이, 시향 상담 라운지, 곡면 메탈 카운터까지 오감으로 브랜드를 체험하는 몰입형 순환 동선과 스포트·라인 조명 연출을 8컷의 3D 렌더링으로 완성했습니다.",
-    "features": [
-      "중앙 브러시드 스틸 원형 시향 아일랜드-블랙 마블 육각 디스플레이-상담 테이블-곡면 카운터 순환 동선",
-      "초대형 향수 보틀·캔들 오브제와 자연 이끼(바이오필릭) 연출을 대비시킨 포토존 기획",
-      "미러 천장, 스포트 트랙 조명, 백라이트 제품 진열장을 활용한 극적인 메탈릭 조도 연출"
-    ],
-    "materials": [
-      "Brushed Stainless Steel",
-      "Exposed Concrete",
-      "Black Marble Pedestal",
-      "Glass Louver & Mirror Ceiling"
-    ],
-    "renders": [
-      {
-        "id": "r1",
-        "title": "3D 향수 팝업 스토어 메인 아일랜드 뷰",
-        "desc": "브러시드 스테인리스 원형 시향 아일랜드와 중앙 플랜테리어, 미러 천장, 유리 루버 파티션, 대형 브랜드 비주얼 월이 어우러진 메인 투시도입니다.",
-        "image": "assets/user_drawings/perfume_render_01.jpg?v=3",
-        "isCustom": true
-      },
-      {
-        "id": "r2",
-        "title": "AI 렌더링 · 고객 체험 시향 라운지 뷰 (People View)",
-        "desc": "AI 활용 렌더링으로 실제 방문객이 중앙 시향 아일랜드와 블랙 마블 디스플레이 존을 체험하는 공간 스케일과 생동감 있는 동선 흐름을 시각화한 컷입니다.",
-        "image": "assets/user_drawings/perfume_render_02.jpg",
-        "isCustom": true,
-        "isAIRender": true
-      },
-      {
-        "id": "r3",
-        "title": "3D 시향 상담 테이블 & 벽면 디스플레이 존",
-        "desc": "블랙 대리석 시향 상담 테이블과 간접 조명이 매립된 벽면 제품 진열장, 스테인리스 스포트 트랙 조명을 담은 뷰입니다.",
-        "image": "assets/user_drawings/perfume_render_03.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r4",
-        "title": "3D 대형 보틀 오브제 포토존 & 시향 테이블",
-        "desc": "초대형 향수 보틀·캔들 오브제와 스모크 그래픽 월, 조형적인 곡선 메탈 시향 테이블을 중심으로 연출한 포토존 투시도입니다.",
-        "image": "assets/user_drawings/perfume_render_04.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r5",
-        "title": "3D 블랙 마블 육각 단차 디스플레이 존",
-        "desc": "높낮이가 다른 블랙 대리석 육각 좌대 위에 향수 보틀을 입체적으로 배치하고, 모노톤 아트월과 원형 펜던트 트랙 조명으로 연출한 전시 존입니다.",
-        "image": "assets/user_drawings/perfume_render_05.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r6",
-        "title": "3D 바이오필릭 오브제 & 이끼 연출 포토존",
-        "desc": "거친 노출 콘크리트 벽면과 천장 라인 조명 아래, 자연 이끼·식재와 대형 향수·캔들 오브제를 대비시켜 브랜드 무드를 극대화한 포토존 상세 뷰입니다.",
-        "image": "assets/user_drawings/perfume_render_06.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r7",
-        "title": "3D 브러시드 스틸 카운터 & 제품 진열 월",
-        "desc": "곡면 헤어라인 스테인리스 카운터, 미니멀 리니어 펜던트 조명, 백라이트 제품 진열장이 조화를 이루는 리셉션·결제 공간 뷰입니다.",
-        "image": "assets/user_drawings/perfume_render_07.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r8",
-        "title": "3D 모노톤 아트월 & 블랙 마블 좌대 정면 뷰",
-        "desc": "대형 모노톤 웨이브 아트월과 곡선형 펜던트 트랙 조명 아래, 다단 블랙 대리석 육각 좌대에 향수·캔들 오브제를 대칭 구성한 정면 디스플레이 뷰입니다.",
-        "image": "assets/user_drawings/perfume_render_08.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "sk1",
-        "title": "SketchUp 3D 모델링 #1 · 중앙 원형 시향 아일랜드 & 메인 홀",
-        "desc": "곡면 브러시드 스틸 시향 아일랜드와 천장 사각·원형 트랙 조명, 유리 루버 파티션 및 메인 브랜드 월을 정밀 모델링한 뷰입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_01.jpg?v=8",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk2",
-        "title": "SketchUp 3D 모델링 #2 · 시향 상담 테이블 & 벽면 진열장",
-        "desc": "블랙 대리석 상담 테이블 2조와 3면 매립형 제품 진열장, 스포트 트랙 조명 배치를 검증한 SketchUp 모델링 뷰입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_02.jpg",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk3",
-        "title": "SketchUp 3D 모델링 #3 · 블랙 마블 육각 단차 디스플레이 존",
-        "desc": "높낮이가 다른 육각 좌대 군집과 모노톤 웨이브 아트월, 곡선형 천장 레일 조명의 입체 비례를 구현한 SketchUp 컷입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_03.jpg?v=2",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk4",
-        "title": "SketchUp 3D 모델링 #4 · 대형 보틀 오브제 포토존 & 시향 테이블",
-        "desc": "초대형 향수 보틀·캔들 오브제와 스모크 그래픽 월, 조형적인 곡선 메탈 시향 테이블을 정밀 모델링한 포토존 뷰입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_04.jpg?v=3",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk5",
-        "title": "SketchUp 3D 모델링 #5 · 바이오필릭 이끼 & 대형 오브제 포토존",
-        "desc": "노출 콘크리트 벽면 코너에 자연 이끼·식재와 대형 향수·캔들 오브제, 원통형 메탈 좌대를 배치한 SketchUp 상세 뷰입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_05.jpg?v=2",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk6",
-        "title": "SketchUp 3D 모델링 #6 · 브러시드 스틸 카운터 & 진열 월",
-        "desc": "곡면 스테인리스 리셉션 카운터, 리니어 펜던트 조명, 오픈 프레임 메탈 진열장의 수직 비례를 검증한 모델링 뷰입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_06.jpg?v=2",
-        "isCustom": true,
-        "isSketchUp": true
-      },
-      {
-        "id": "sk7",
-        "title": "SketchUp 3D 모델링 #7 · 모노톤 아트월 & 육각 좌대 정면 뷰",
-        "desc": "대형 웨이브 아트월 정면으로 대칭 구성한 다단 블랙 마블 육각 좌대와 곡선 트랙 조명 모델링 컷입니다.",
-        "image": "assets/user_drawings/perfume_sketchup_07.jpg?v=2",
-        "isCustom": true,
-        "isSketchUp": true
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "S = 1:100",
-        "desc": "26,100×14,500mm(메인 홀 209.29㎡ / 63.31py, 체험공간 45.82㎡, 직원휴게공간 11.22㎡) 규모에 브랜드 전시공간, 육각 쇼케이스, 중앙 원형 시향 아일랜드, 체험 상담실, 진열공간 및 카운터 동선을 계획한 평면도입니다. (바닥 화강석 마감)",
-        "image": "assets/user_drawings/perfume_floor_plan.jpg",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "S = 1:100",
-        "desc": "26,100×14,500mm 향수 팝업 스토어 전 구역의 중앙 원형 시향 아일랜드·곡선 트랙·매입 다운라이트·스포트 조명 및 시스템 에어컨·디퓨저 공조 배치를 정밀 계획한 천장도입니다.",
-        "image": "assets/user_drawings/perfume_ceiling_plan.jpg",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "elevation",
-        "key": "elevation",
-        "title": "03. 입면도 (Elevation Plan)",
-        "scale": "S = 1:50",
-        "desc": "메인 브랜드 월, 제품 진열 선반 및 오브제 조형 입면 디자인",
-        "image": "assets/cad/p4_elevation.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      },
-      {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 부분상세도 (Section Detail)",
-        "scale": "S = 1:10",
-        "desc": "시향 아일랜드 테이블 상판 매립 조명 및 집기 접합 상세",
-        "image": "assets/cad/p4_detail.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      }
-    ],
-    "isCustom": true
-  }
+    {
+        "id":  "proj-02-music-cafe",
+        "number":  "PROJECT 01",
+        "categoryTag":  "상업 · F\u0026B \u0026 문화공간",
+        "categoryName":  "상업 · F\u0026B \u0026 문화공간",
+        "title":  "뮤직 북카페",
+        "designer":  "이수영",
+        "year":  "작업시간 36시간",
+        "area":  "67.80㎡ (20.51py)",
+        "location":  "음악과 독서가 공존하는 복합 문화 카페",
+        "tools":  [
+                      "AutoCAD",
+                      "SketchUp",
+                      "D5 Render",
+                      "AI 활용 렌더링"
+                  ],
+        "concept":  "음악 감상과 독서가 공존하는 67.80㎡(20.51평) 규모의 \u0027뮤직 북카페\u0027 프로젝트입니다. 주출입구에서 중앙 책 진열 공간을 중심으로 좌측 카운터·바(Bar) 및 좌석 존, 우측 프라이빗 리스닝룸으로 기능을 명확히 분리하고, 평면도(S=1:50)와 천장도(S=1:50) 실시설계를 통해 공간 동선과 조명·공조 계획을 정밀하게 구축했습니다.",
+        "features":  [
+                         "주출입구-중앙 책 진열 공간-카운터·카페 존-프라이빗 리스닝룸 기능별 조닝 계획",
+                         "우드 마감 및 카펫 마감을 공간 성격에 맞게 적용한 동선·음향 분리 설계",
+                         "매입 다운라이트, 라인 조명, 원형 시스템 에어컨 및 디퓨저 정밀 천장(RCP) 배치"
+                     ],
+        "materials":  [
+                          "Glass Block Illuminated Bar",
+                          "Walnut \u0026 Wood Ceiling",
+                          "Acoustic Navy Carpet",
+                          "Line \u0026 Pendant LED"
+                      ],
+        "renders":  [
+                        {
+                            "id":  "r3",
+                            "title":  "3D 중앙 계단식 서가 \u0026 블랙 레더 리스닝 라운지 뷰",
+                            "desc":  "간접 조명이 매립된 월넛 계단식 책 진열 공간과 블랙 레더 소파 좌석, 스피커·바이닐 월 및 출입구 동선이 어우러진 라운지 뷰입니다.",
+                            "image":  "assets/user_drawings/music_cafe_render_03.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r1",
+                            "title":  "3D 뮤직 북카페 창가 좌석 \u0026 유리블록 바 메인 뷰",
+                            "desc":  "전면 통창 채광과 우드 천장·라인 조명, 유리블록 간접조명 바 카운터, 케인 체어 좌석 및 중앙 계단식 북 디스플레이가 어우러진 메인 투시도입니다.",
+                            "image":  "assets/user_drawings/music_cafe_render_01.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r2",
+                            "title":  "3D 유리블록 에스프레소 바 \u0026 LP 바이닐 월 뷰",
+                            "desc":  "따뜻한 백라이트가 투과되는 유리블록 바 카운터와 우드 상판, 벽면 LP 레코드 진열장, 리니어·글로브 펜던트 조명을 담아낸 바 존 상세 뷰입니다.",
+                            "image":  "assets/user_drawings/music_cafe_render_02.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r4",
+                            "title":  "3D 대형 스크린 리스닝룸 \u0026 북 디스플레이 전체 뷰",
+                            "desc":  "대형 프로젝션 스크린과 플로어 스탠딩 스피커, 블랙 레더 청음 좌석, 중앙 북 디스플레이와 우드 천장·라인 조명이 조화된 리스닝룸 메인 뷰입니다.",
+                            "image":  "assets/user_drawings/music_cafe_render_04.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "sk1",
+                            "title":  "SketchUp 3D 모델링 #1 · 중앙 계단식 서가 \u0026 리스닝 라운지",
+                            "desc":  "월넛 계단식 북 디스플레이와 블랙 레더 소파, 창가 바 테이블, 우드 천장 라인 조명을 정밀하게 구성한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/user_drawings/music_cafe_sketchup_01.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk2",
+                            "title":  "SketchUp 3D 모델링 #2 · 유리블록 바 \u0026 창가 케인 좌석",
+                            "desc":  "전면 통창 채광과 유리블록 에스프레소 바, 케인 체어 좌석, 계단식 서가와 LP 월의 동선 관계를 검증한 SketchUp 모델링 컷입니다.",
+                            "image":  "assets/user_drawings/music_cafe_sketchup_02.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk3",
+                            "title":  "SketchUp 3D 모델링 #3 · 대형 프로젝션 스크린 리스닝룸",
+                            "desc":  "프로젝터·스크린·플로어 스탠딩 스피커 배치와 천장 시스템 에어컨 및 조명 라인을 한눈에 확인하는 SketchUp 전체 뷰입니다.",
+                            "image":  "assets/user_drawings/music_cafe_sketchup_03.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk4",
+                            "title":  "SketchUp 3D 모델링 #4 · 유리블록 에스프레소 바 \u0026 LP 바이닐 월",
+                            "desc":  "유리블록 모듈 분할, 에스프레소 머신·포스 기기 집기 및 벽면 LP 레코드 진열장의 수직 비례를 정밀 모델링한 컷입니다.",
+                            "image":  "assets/user_drawings/music_cafe_sketchup_04.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "ai1",
+                            "title":  "AI 렌더링 · 창가 케인 좌석 \u0026 유리블록 바 (People View)",
+                            "desc":  "AI 활용 렌더링으로 전면 통창 밖 도심 풍경과 자연 채광, 유리블록 에스프레소 바의 바리스타와 창가 좌석 고객이 어우러진 생동감 있는 공간 분위기를 시각화한 컷입니다.",
+                            "image":  "assets/user_drawings/music_cafe_ai_render_01.jpg",
+                            "isCustom":  true,
+                            "isAIRender":  true
+                        }
+                    ],
+        "drawings":  [
+                         {
+                             "id":  "floor",
+                             "key":  "floor",
+                             "title":  "01. 평면도 (Floor Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "10,200×6,900mm(67.80㎡ / 20.51py) 규모 공간에 주출입구, 카운터, 중앙 책 진열 공간, 좌석 및 리스닝룸을 기능별로 구획한 평면 계획입니다. 바닥 마감(카펫 마감)과 가구·동선 치수를 정밀하게 도면화했습니다.",
+                             "image":  "assets/user_drawings/music_cafe_floor_plan.jpg",
+                             "enabled":  true,
+                             "isCustom":  true,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "ceiling",
+                             "key":  "ceiling",
+                             "title":  "02. 천장도 (Reflected Ceiling Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "카운터·좌석 존과 리스닝룸의 용도에 맞춰 매입 다운라이트 및 라인 조명을 배치하고, 원형 시스템 에어컨과 디퓨저 위치 및 간격 치수를 정밀하게 계획한 천장도입니다.",
+                             "image":  "assets/user_drawings/music_cafe_ceiling_plan.jpg",
+                             "enabled":  true,
+                             "isCustom":  true,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "elevation",
+                             "key":  "elevation",
+                             "title":  "03. 입면도 (Elevation Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "벽면 대형 서가 월 및 음료 바 카운터 수직 입면 디자인",
+                             "image":  "assets/cad/p3_elevation.svg?v=6",
+                             "enabled":  false,
+                             "isCustom":  false,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "detail",
+                             "key":  "detail",
+                             "title":  "04. 부분상세도 (Section Detail)",
+                             "scale":  "S = 1:10",
+                             "desc":  "맞춤 서가 매립 조명 및 바 카운터 단면 상세",
+                             "image":  "assets/cad/p3_detail.svg?v=6",
+                             "enabled":  false,
+                             "isCustom":  false,
+                             "isDefault":  true
+                         }
+                     ],
+        "isCustom":  true
+    },
+    {
+        "id":  "proj-01-fashion",
+        "number":  "PROJECT 02",
+        "categoryTag":  "상업 · 패션 리테일",
+        "categoryName":  "상업 · 패션 리테일",
+        "title":  "여성의류 복합 매장",
+        "designer":  "이수영",
+        "year":  "작업시간 32시간",
+        "area":  "63.88㎡ (19.32py)",
+        "location":  "여성의류 복합 리테일 공간 기획",
+        "tools":  [
+                      "AutoCAD",
+                      "SketchUp",
+                      "D5 Render",
+                      "AI 활용 렌더링"
+                  ],
+        "concept":  "10,900×6,700mm(메인 홀 63.88㎡ / 19.32py, 피팅룸 별도) 규모의 \u0027여성의류 복합 매장\u0027 프로젝트입니다. 주출입구에서 중앙 마네킹 진열 공간을 중심으로 양측 의류 행거·신발 및 소품 진열 존, 후면 프라이빗 피팅룸(2실)과 카운터까지 자연스러운 쇼핑 순환 동선을 구축하고, 평면도(S=1:50) 및 천장도(S=1:50) 실시설계로 대리석 바닥과 원형 등박스·스포트 조명 계획을 도면화했습니다.",
+        "features":  [
+                         "주출입구-중앙 마네킹 진열 공간-벽면 의류·잡화 존-피팅룸(2실)·카운터 쇼핑 순환 동선",
+                         "고급스러운 매장 분위기를 위한 대리석 바닥 마감 및 알루미늄 천장 마감 계획",
+                         "중앙 원형 등박스(3개소)와 벽면 행거 라인 스포트·매립 다운라이트 조도 연출"
+                     ],
+        "materials":  [
+                          "Marble Floor Finish",
+                          "Aluminum Ceiling Finish",
+                          "Circular Cove \u0026 Spot LED"
+                      ],
+        "renders":  [
+                        {
+                            "id":  "r3",
+                            "title":  "3D 피팅룸 입구 \u0026 비정형 전신 거울 라운지 뷰",
+                            "desc":  "비정형 디자인 거울과 패턴 러그, 프라이빗 피팅룸(2실), 대리석 원형 마네킹 테이블과 카운터가 어우러진 후면 라운지 뷰입니다.",
+                            "image":  "assets/user_drawings/fashion_render_03.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r1",
+                            "title":  "3D 여성의류 복합 매장 전면 쇼윈도 \u0026 라운지 뷰",
+                            "desc":  "전면 통유리 채광과 원형 대리석 마네킹 좌대, 곡선형 블랙 레더 소파, 벽면 의류 행거 및 슈즈 디스플레이가 조화된 입구 메인 뷰입니다.",
+                            "image":  "assets/user_drawings/fashion_render_01.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r2",
+                            "title":  "3D 중앙 원형 링 조명 \u0026 메인 홀 전체 뷰",
+                            "desc":  "천장 3연속 원형 링 조명과 대리석 패턴 바닥, 마네킹 디스플레이, 의류 행거, 백·액세서리 진열장 및 카운터까지 한눈에 담은 홀 메인 투시도입니다.",
+                            "image":  "assets/user_drawings/fashion_render_02.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r4",
+                            "title":  "3D 대리석 카운터 \u0026 피팅룸·백 진열장 상세 뷰",
+                            "desc":  "대리석 카운터와 블랙 하이그로시 가방 진열장, 피팅룸 내부 거울·옷걸이 디테일을 담아낸 공간 컷입니다.",
+                            "image":  "assets/user_drawings/fashion_render_04.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "sk1",
+                            "title":  "SketchUp 3D 모델링 #1 · 피팅룸 \u0026 비정형 거울 라운지",
+                            "desc":  "SketchUp으로 직접 모델링한 피팅룸(2실), 비정형 전신 거울, 대리석 카운터 및 원형 디스플레이 좌대의 매스·동선 구성 컷입니다.",
+                            "image":  "assets/user_drawings/fashion_sketchup_01.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk2",
+                            "title":  "SketchUp 3D 모델링 #2 · 전면 쇼윈도 \u0026 라운지 소파",
+                            "desc":  "전면 통유리 파사드, 원형 마네킹 좌대, 곡선형 라운지 소파, 벽면 행거 및 슈즈 선반을 정밀 모델링한 컷입니다.",
+                            "image":  "assets/user_drawings/fashion_sketchup_02.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk3",
+                            "title":  "SketchUp 3D 모델링 #3 · 대리석 카운터 \u0026 백 진열장",
+                            "desc":  "리셉션 카운터, 벽면 4단 가방 진열장, 전신 거울 및 중앙 디스플레이 존의 수직 비례를 검증한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/user_drawings/fashion_sketchup_03.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk4",
+                            "title":  "SketchUp 3D 모델링 #4 · 중앙 링 조명 \u0026 메인 홀 전체",
+                            "desc":  "천장 3연속 원형 링 조명과 스포트 트랙 조명, 메인 홀 전체 집기 배치를 한눈에 확인할 수 있는 SketchUp 전체 모델링 뷰입니다.",
+                            "image":  "assets/user_drawings/fashion_sketchup_04.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "ai1",
+                            "title":  "AI 렌더링 · 고객 체험 메인 홀 \u0026 라운지 (People View)",
+                            "desc":  "AI 활용 렌더링으로 방문객이 의류 행거와 가방 진열장을 둘러보고 곡선형 라운지 소파에서 휴식하는 생동감 있는 매장 스케일과 동선 흐름을 시각화한 컷입니다.",
+                            "image":  "assets/user_drawings/fashion_ai_render_01.jpg",
+                            "isCustom":  true,
+                            "isAIRender":  true
+                        }
+                    ],
+        "drawings":  [
+                         {
+                             "id":  "floor",
+                             "key":  "floor",
+                             "title":  "01. 평면도 (Floor Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "주출입구, 중앙 마네킹 진열 공간, 좌우측 의류 행거 및 잡화 진열대, 피팅룸(2실) 및 카운터 배치를 정밀 치수로 구성한 평면도입니다. 바닥은 대리석 마감으로 계획했습니다.",
+                             "image":  "assets/user_drawings/fashion_floor_plan.jpg",
+                             "enabled":  true,
+                             "isCustom":  true,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "ceiling",
+                             "key":  "ceiling",
+                             "title":  "02. 천장도 (Reflected Ceiling Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "중앙 마네킹 존 상부의 원형 등박스(3개소)와 벽면 의류 디스플레이 라인을 비추는 스포트·매립 다운라이트, 원형 시스템 에어컨 및 디퓨저 배치를 계획한 천장도입니다.",
+                             "image":  "assets/user_drawings/fashion_ceiling_plan.jpg",
+                             "enabled":  true,
+                             "isCustom":  true,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "elevation",
+                             "key":  "elevation",
+                             "title":  "03. 입면도 (Elevation Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "벽면 매립 행거·선반 집기 및 피팅룸 입면 마감 계획",
+                             "image":  "assets/cad/p1_elevation.svg?v=6",
+                             "enabled":  false,
+                             "isCustom":  false,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "detail",
+                             "key":  "detail",
+                             "title":  "04. 부분상세도 (Section Detail)",
+                             "scale":  "S = 1:10",
+                             "desc":  "매립 행거 및 거울 프레임 접합 상세",
+                             "image":  "assets/cad/p1_detail.svg?v=6",
+                             "enabled":  false,
+                             "isCustom":  false,
+                             "isDefault":  true
+                         }
+                     ],
+        "isCustom":  true
+    },
+    {
+        "id":  "proj-04-perfume-popup",
+        "number":  "PROJECT 03",
+        "categoryTag":  "상업 · 브랜드 팝업",
+        "categoryName":  "상업 · 브랜드 팝업",
+        "title":  "향수 팝업 스토어",
+        "designer":  "이수영",
+        "year":  "작업시간 60시간",
+        "area":  "209.29㎡ (63.31py)",
+        "location":  "브랜드 경험 중심의 프래그런스 팝업 공간",
+        "tools":  [
+                      "AutoCAD",
+                      "SketchUp",
+                      "D5 Render",
+                      "AI 활용 렌더링"
+                  ],
+        "concept":  "브러시드 스테인리스 스틸과 노출 콘크리트, 블랙 마블, 유리 루버 파티션을 결합한 모노톤 하이엔드 \u0027향수 팝업 스토어\u0027 프로젝트입니다. 중앙 원형 시향 아일랜드와 플랜테리어, 대형 향수·캔들 오브제 포토존, 블랙 마블 육각 단차 디스플레이, 시향 상담 라운지, 곡면 메탈 카운터까지 오감으로 브랜드를 체험하는 몰입형 순환 동선과 스포트·라인 조명 연출을 8컷의 3D 렌더링으로 완성했습니다.",
+        "features":  [
+                         "중앙 브러시드 스틸 원형 시향 아일랜드-블랙 마블 육각 디스플레이-상담 테이블-곡면 카운터 순환 동선",
+                         "초대형 향수 보틀·캔들 오브제와 자연 이끼(바이오필릭) 연출을 대비시킨 포토존 기획",
+                         "미러 천장, 스포트 트랙 조명, 백라이트 제품 진열장을 활용한 극적인 메탈릭 조도 연출"
+                     ],
+        "materials":  [
+                          "Brushed Stainless Steel",
+                          "Exposed Concrete",
+                          "Black Marble Pedestal",
+                          "Glass Louver \u0026 Mirror Ceiling"
+                      ],
+        "renders":  [
+                        {
+                            "id":  "r1",
+                            "title":  "3D 향수 팝업 스토어 메인 아일랜드 뷰",
+                            "desc":  "브러시드 스테인리스 원형 시향 아일랜드와 중앙 플랜테리어, 미러 천장, 유리 루버 파티션, 대형 브랜드 비주얼 월이 어우러진 메인 투시도입니다.",
+                            "image":  "assets/user_drawings/perfume_render_01.jpg?v=3",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r2",
+                            "title":  "AI 렌더링 · 고객 체험 시향 라운지 뷰 (People View)",
+                            "desc":  "AI 활용 렌더링으로 실제 방문객이 중앙 시향 아일랜드와 블랙 마블 디스플레이 존을 체험하는 공간 스케일과 생동감 있는 동선 흐름을 시각화한 컷입니다.",
+                            "image":  "assets/user_drawings/perfume_render_02.jpg",
+                            "isCustom":  true,
+                            "isAIRender":  true
+                        },
+                        {
+                            "id":  "r3",
+                            "title":  "3D 시향 상담 테이블 \u0026 벽면 디스플레이 존",
+                            "desc":  "블랙 대리석 시향 상담 테이블과 간접 조명이 매립된 벽면 제품 진열장, 스테인리스 스포트 트랙 조명을 담은 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_render_03.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r4",
+                            "title":  "3D 대형 보틀 오브제 포토존 \u0026 시향 테이블",
+                            "desc":  "초대형 향수 보틀·캔들 오브제와 스모크 그래픽 월, 조형적인 곡선 메탈 시향 테이블을 중심으로 연출한 포토존 투시도입니다.",
+                            "image":  "assets/user_drawings/perfume_render_04.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r5",
+                            "title":  "3D 블랙 마블 육각 단차 디스플레이 존",
+                            "desc":  "높낮이가 다른 블랙 대리석 육각 좌대 위에 향수 보틀을 입체적으로 배치하고, 모노톤 아트월과 원형 펜던트 트랙 조명으로 연출한 전시 존입니다.",
+                            "image":  "assets/user_drawings/perfume_render_05.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r6",
+                            "title":  "3D 바이오필릭 오브제 \u0026 이끼 연출 포토존",
+                            "desc":  "거친 노출 콘크리트 벽면과 천장 라인 조명 아래, 자연 이끼·식재와 대형 향수·캔들 오브제를 대비시켜 브랜드 무드를 극대화한 포토존 상세 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_render_06.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r7",
+                            "title":  "3D 브러시드 스틸 카운터 \u0026 제품 진열 월",
+                            "desc":  "곡면 헤어라인 스테인리스 카운터, 미니멀 리니어 펜던트 조명, 백라이트 제품 진열장이 조화를 이루는 리셉션·결제 공간 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_render_07.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "r8",
+                            "title":  "3D 모노톤 아트월 \u0026 블랙 마블 좌대 정면 뷰",
+                            "desc":  "대형 모노톤 웨이브 아트월과 곡선형 펜던트 트랙 조명 아래, 다단 블랙 대리석 육각 좌대에 향수·캔들 오브제를 대칭 구성한 정면 디스플레이 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_render_08.jpg",
+                            "isCustom":  true
+                        },
+                        {
+                            "id":  "sk1",
+                            "title":  "SketchUp 3D 모델링 #1 · 중앙 원형 시향 아일랜드 \u0026 메인 홀",
+                            "desc":  "곡면 브러시드 스틸 시향 아일랜드와 천장 사각·원형 트랙 조명, 유리 루버 파티션 및 메인 브랜드 월을 정밀 모델링한 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_01.jpg?v=8",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk2",
+                            "title":  "SketchUp 3D 모델링 #2 · 시향 상담 테이블 \u0026 벽면 진열장",
+                            "desc":  "블랙 대리석 상담 테이블 2조와 3면 매립형 제품 진열장, 스포트 트랙 조명 배치를 검증한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_02.jpg",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk3",
+                            "title":  "SketchUp 3D 모델링 #3 · 블랙 마블 육각 단차 디스플레이 존",
+                            "desc":  "높낮이가 다른 육각 좌대 군집과 모노톤 웨이브 아트월, 곡선형 천장 레일 조명의 입체 비례를 구현한 SketchUp 컷입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_03.jpg?v=2",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk4",
+                            "title":  "SketchUp 3D 모델링 #4 · 대형 보틀 오브제 포토존 \u0026 시향 테이블",
+                            "desc":  "초대형 향수 보틀·캔들 오브제와 스모크 그래픽 월, 조형적인 곡선 메탈 시향 테이블을 정밀 모델링한 포토존 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_04.jpg?v=3",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk5",
+                            "title":  "SketchUp 3D 모델링 #5 · 바이오필릭 이끼 \u0026 대형 오브제 포토존",
+                            "desc":  "노출 콘크리트 벽면 코너에 자연 이끼·식재와 대형 향수·캔들 오브제, 원통형 메탈 좌대를 배치한 SketchUp 상세 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_05.jpg?v=2",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk6",
+                            "title":  "SketchUp 3D 모델링 #6 · 브러시드 스틸 카운터 \u0026 진열 월",
+                            "desc":  "곡면 스테인리스 리셉션 카운터, 리니어 펜던트 조명, 오픈 프레임 메탈 진열장의 수직 비례를 검증한 모델링 뷰입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_06.jpg?v=2",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        },
+                        {
+                            "id":  "sk7",
+                            "title":  "SketchUp 3D 모델링 #7 · 모노톤 아트월 \u0026 육각 좌대 정면 뷰",
+                            "desc":  "대형 웨이브 아트월 정면으로 대칭 구성한 다단 블랙 마블 육각 좌대와 곡선 트랙 조명 모델링 컷입니다.",
+                            "image":  "assets/user_drawings/perfume_sketchup_07.jpg?v=2",
+                            "isCustom":  true,
+                            "isSketchUp":  true
+                        }
+                    ],
+        "drawings":  [
+                         {
+                             "id":  "floor",
+                             "key":  "floor",
+                             "title":  "01. 평면도 (Floor Plan)",
+                             "scale":  "S = 1:100",
+                             "desc":  "26,100×14,500mm(메인 홀 209.29㎡ / 63.31py, 체험공간 45.82㎡, 직원휴게공간 11.22㎡) 규모에 브랜드 전시공간, 육각 쇼케이스, 중앙 원형 시향 아일랜드, 체험 상담실, 진열공간 및 카운터 동선을 계획한 평면도입니다. (바닥 화강석 마감)",
+                             "image":  "assets/user_drawings/perfume_floor_plan.jpg",
+                             "enabled":  true,
+                             "isCustom":  true,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "ceiling",
+                             "key":  "ceiling",
+                             "title":  "02. 천장도 (Reflected Ceiling Plan)",
+                             "scale":  "S = 1:100",
+                             "desc":  "26,100×14,500mm 향수 팝업 스토어 전 구역의 중앙 원형 시향 아일랜드·곡선 트랙·매입 다운라이트·스포트 조명 및 시스템 에어컨·디퓨저 공조 배치를 정밀 계획한 천장도입니다.",
+                             "image":  "assets/user_drawings/perfume_ceiling_plan.jpg",
+                             "enabled":  true,
+                             "isCustom":  true,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "elevation",
+                             "key":  "elevation",
+                             "title":  "03. 입면도 (Elevation Plan)",
+                             "scale":  "S = 1:50",
+                             "desc":  "메인 브랜드 월, 제품 진열 선반 및 오브제 조형 입면 디자인",
+                             "image":  "assets/cad/p4_elevation.svg?v=6",
+                             "enabled":  false,
+                             "isCustom":  false,
+                             "isDefault":  true
+                         },
+                         {
+                             "id":  "detail",
+                             "key":  "detail",
+                             "title":  "04. 부분상세도 (Section Detail)",
+                             "scale":  "S = 1:10",
+                             "desc":  "시향 아일랜드 테이블 상판 매립 조명 및 집기 접합 상세",
+                             "image":  "assets/cad/p4_detail.svg?v=6",
+                             "enabled":  false,
+                             "isCustom":  false,
+                             "isDefault":  true
+                         }
+                     ],
+        "isCustom":  true
+    }
 ];
 
     // 기본 제공 표준 샘플 도면/렌더 원본 복제본 (언제든지 복원 가능)
@@ -4015,6 +4434,106 @@
       const floor = p.drawings.find(d => d.enabled && (d.key === 'floor' || d.id === 'floor'));
       if (floor) return floor;
       return p.drawings.find(d => d.enabled) || null;
+    }
+
+    // ⭐️ [프로젝트별 실물 촬영 재질·컬러 모형(Material & Color) 보드 데이터] ⭐️
+    const PROJECT_MATERIAL_BOARDS = {
+      'proj-01-fashion': {
+        keyword: 'Refined',
+        subtitle: '"Sculpted luxury in warm ivory"',
+        image: 'assets/user_drawings/material_board_fashion.jpg',
+        swatches: [
+          { no: '01', en: 'CALACATTA\nIVORY', kr: '대리석 바닥' },
+          { no: '02', en: 'WARM\nPLASTER', kr: '아이보리 벽체' },
+          { no: '03', en: 'BLACK\nLEATHER', kr: '라운지 소파' },
+          { no: '04', en: 'BRUSHED\nALUMINUM', kr: '알루미늄 천장' },
+          { no: '05', en: 'CHAMPAGNE\nSILK', kr: '조명·패브릭' }
+        ]
+      },
+      'proj-02-music-cafe': {
+        keyword: 'Resonance',
+        subtitle: '"Warm timber, glass & acoustic calm"',
+        image: 'assets/user_drawings/material_board_cafe.jpg',
+        swatches: [
+          { no: '01', en: 'GLASS\nBLOCK', kr: '유리블록 바' },
+          { no: '02', en: 'DARK\nWALNUT', kr: '계단식 서가' },
+          { no: '03', en: 'NATURAL\nCANE', kr: '라탄 케인 체어' },
+          { no: '04', en: 'ACOUSTIC\nNAVY', kr: '네이비 카펫' },
+          { no: '05', en: 'MATTE\nOAK', kr: '우드 천장 마감' }
+        ]
+      },
+      'proj-04-perfume-popup': {
+        keyword: 'Monolith',
+        subtitle: '"Raw concrete, steel & botanical scent"',
+        image: 'assets/user_drawings/material_board_perfume.jpg',
+        swatches: [
+          { no: '01', en: 'BRUSHED\nSTEEL', kr: '스테인리스 아일랜드' },
+          { no: '02', en: 'RAW\nCONCRETE', kr: '노출 콘크리트' },
+          { no: '03', en: 'NERO\nMARQUINA', kr: '블랙 마블 좌대' },
+          { no: '04', en: 'FLUTED\nGLASS', kr: '유리 루버 파티션' },
+          { no: '05', en: 'BIOPHILIC\nMOSS', kr: '자연 이끼 오브제' }
+        ]
+      }
+    };
+
+    function renderMaterialBoardHTML(projectId, variant = 'web') {
+      const board = PROJECT_MATERIAL_BOARDS[projectId];
+      if (!board) return '';
+
+      if (variant === 'web') {
+        return `
+          <div class="pt-5 mt-2 border-t border-stone-200/80 bg-white">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <div class="flex items-baseline gap-2.5">
+                <span style="font-family:'Playfair Display','MaruBuri',serif;" class="text-2xl sm:text-3xl font-normal tracking-tight text-stone-950">${board.keyword}<span class="font-light text-stone-400 mx-0.5">/</span></span>
+                <span style="font-family:'Playfair Display','MaruBuri',serif;" class="text-xs sm:text-sm italic text-stone-500">${board.subtitle}</span>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-stone-400">MATERIAL &amp; COLOR BOARD</span>
+            </div>
+            <div class="w-full bg-white overflow-hidden">
+              <img src="${board.image}" alt="${board.keyword} Material Board" class="w-full h-auto object-contain block" />
+            </div>
+            <div class="grid grid-cols-5 gap-2 sm:gap-4 px-[5%] pt-1">
+              ${board.swatches.map(sw => `
+                <div class="space-y-0.5">
+                  <div class="text-[10px] font-mono font-bold text-stone-900">${sw.no}</div>
+                  <div class="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-stone-800 leading-tight whitespace-pre-line font-semibold">${sw.en}</div>
+                  <div class="text-[9px] sm:text-[9.5px] text-stone-500 font-sans pt-0.5">${sw.kr}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Flipbook / A4 PDF 전용 실물 재질 모형 보드
+      return `
+        <div class="flex flex-col justify-between h-full bg-white">
+          <div class="flex items-start gap-3 pt-1">
+            <div style="font-family:'Playfair Display','MaruBuri',serif;" class="${variant === 'pdf' ? 'text-5xl' : 'text-3xl sm:text-4xl'} font-normal tracking-tight text-stone-950 leading-none">
+              ${board.keyword}<span class="font-extralight text-stone-400 ml-0.5">/</span>
+            </div>
+            <div style="font-family:'Playfair Display','MaruBuri',serif;" class="${variant === 'pdf' ? 'text-sm pt-5' : 'text-xs pt-3'} italic text-stone-600 leading-snug">
+              ${board.subtitle}
+            </div>
+          </div>
+
+          <div class="my-auto py-1">
+            <div class="w-full bg-white overflow-hidden">
+              <img src="${board.image}" alt="${board.keyword} Material Board" ${variant === 'flipbook' ? `onclick="openFlipbookLightbox(event, '${board.image}')" class="w-full h-auto object-contain block cursor-zoom-in"` : 'class="w-full h-auto object-contain block"'} />
+            </div>
+            <div class="grid grid-cols-5 ${variant === 'pdf' ? 'gap-5 px-[5%] pt-3' : 'gap-2 px-[5%] pt-2'}">
+              ${board.swatches.map(sw => `
+                <div class="space-y-0.5">
+                  <div class="text-[10px] font-mono font-bold text-stone-900">${sw.no}</div>
+                  <div class="${variant === 'pdf' ? 'text-[10px]' : 'text-[8px] sm:text-[9px]'} font-mono uppercase tracking-wider text-stone-900 leading-tight whitespace-pre-line font-semibold">${sw.en}</div>
+                  <div class="${variant === 'pdf' ? 'text-[10px]' : 'text-[8px]'} text-stone-500 font-sans pt-0.5">${sw.kr}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     // ⭐️ [같은 장면 SketchUp → 3D 렌더링 페어링 매핑표 (메인 대표사진은 그대로 유지)] ⭐️
@@ -4730,7 +5249,12 @@
       if (!track || typeof PROJECTS === 'undefined') return;
 
       const items = [];
-      PROJECTS.forEach(p => {
+      const heroOrderIds = ['proj-04-perfume-popup', 'proj-02-music-cafe', 'proj-01-fashion'];
+      const orderedHeroProjects = [
+        ...heroOrderIds.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean),
+        ...PROJECTS.filter(p => !heroOrderIds.includes(p.id))
+      ];
+      orderedHeroProjects.forEach(p => {
         (p.renders || []).forEach((r, rIdx) => {
           if (r && r.image && !r.isSketchUp) {
             items.push({
@@ -4797,7 +5321,7 @@
             html, body {
               margin: 0 !important;
               padding: 0 !important;
-              background: #F1EFEA !important;
+              background: #FFFFFF !important;
               -webkit-print-color-adjust: exact !important;
               print-color-adjust: exact !important;
             }
@@ -4838,20 +5362,21 @@
           return `rgb(${r}, ${g}, ${bl})`;
         };
         const projectPalettes = {
-          'proj-01-fashion': { start: '#EFECE6', end: '#E7E1D7', accent: '#3B3630', label: 'Warm Marble Ivory' },
-          'proj-02-music-cafe': { start: '#EAE2D6', end: '#E0D4C4', accent: '#4A3929', label: 'Sand Linen & Walnut' },
-          'proj-04-perfume-popup': { start: '#E5E7E6', end: '#DCE2E8', accent: '#242B34', label: 'Concrete & Brushed Steel' }
+          'proj-01-fashion': { start: '#FFFFFF', end: '#FFFFFF', accent: '#111111', label: 'Pure White Gallery' },
+          'proj-02-music-cafe': { start: '#FFFFFF', end: '#FFFFFF', accent: '#111111', label: 'Pure White Gallery' },
+          'proj-04-perfume-popup': { start: '#FFFFFF', end: '#FFFFFF', accent: '#111111', label: 'Pure White Gallery' }
         };
-        const paperGrainUrl = "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E\")";
+        const paperGrainUrl = "none";
 
-        // 총 페이지 수 계산 (표지 1장 + 목차 1장 + 프로젝트별 렌더/모델링 각 1장 + 활성 2D 도면 각 1장)
+        // 총 페이지 수 계산 (표지 1장 + 목차 1장 + 프로젝트별 컬러·재질 보드 1장 + 렌더/모델링 각 1장 + 활성 2D 도면 각 1장)
         let totalPages = 2;
         const projectStartPages = {};
         PROJECTS.forEach(p => {
           projectStartPages[p.id] = totalPages + 1;
           const renders = (p.renders && p.renders.length > 0) ? p.renders : [{ image: p.thumbnail, title: '메인 투시도' }];
           const activeDrawings = (p.drawings || []).filter(d => d.enabled);
-          totalPages += (renders.length + activeDrawings.length);
+          const hasMatBoard = PROJECT_MATERIAL_BOARDS[p.id] ? 1 : 0;
+          totalPages += (hasMatBoard + renders.length + activeDrawings.length);
         });
 
         let currentPage = 2;
@@ -4865,16 +5390,16 @@
         const portfolioSubtitle = PORTFOLIO_META.portfolioSubtitle || 'Logic in Design, Precision in Drafting.';
         const portfolioIntro = PORTFOLIO_META.portfolioIntro || '공간 기획의 논리와 정밀 2D CAD 실시설계, 3D 실시간 렌더링으로 완성한 실무 공간 디자이너 포트폴리오';
 
-        // 1. 포트폴리오 앞 표지 (Page 1: 아방가르드 에디토리얼 코튼페이퍼 커버)
+        // 1. 포트폴리오 앞 표지 (Page 1: 실크 펄 에디토리얼 커버)
         htmlPages.push(`
           <div
             class="print-card-page"
-            style="page-break-after: always; break-after: page; background-color: #F1EFEA; background-image: ${paperGrainUrl};"
+            style="page-break-after: always; break-after: page; background-color: #F0F0EE;"
           >
-            <!-- 상단 여백 미니멀 연도 표기 -->
+            <!-- 상단 여백 미니멀 헤더 -->
             <div style="display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.18em; color:#6B6863; text-transform:uppercase;">
               <span>SELECTED SPATIAL WORKS</span>
-              <span>2026 EDITION</span>
+              <span></span>
             </div>
 
             <!-- 중앙 우측: 소프트 블러 키네틱 타이포그래피 'portf / olio' + LEE SUYEONG -->
@@ -5010,9 +5535,8 @@
         }
 
         htmlPages.push(`
-          <div class="print-card-page" style="page-break-after: always; break-after: page; background-color: #EDEAE3; background-image: ${paperGrainUrl};">
-            <!-- 상단 연속 컬러 브릿지 라인 -->
-            <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, #F1EFEA, #EDEAE3, #E7E1D7, #E0D4C4, #DCE2E8);"></div>
+          <div class="print-card-page" style="page-break-after: always; break-after: page; background-color: #FFFFFF;">
+            <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#111111;"></div>
 
             <div class="border-b border-stone-900/80 pb-2.5 flex justify-between items-end">
               <div class="space-y-0.5">
@@ -5028,7 +5552,7 @@
 
             <div class="border-t border-stone-400/50 pt-2 flex justify-between items-center text-xs font-mono text-stone-600">
               <div class="text-[11px] text-stone-600">
-                Interior Architecture &amp; Spatial Design · 총 <strong>${PROJECTS.length}</strong>개 프로젝트 · ${applicantPhone} · ${applicantEmail}
+                Interior Architecture &amp; Spatial Design · 총 <strong>${PROJECTS.length}</strong>개 프로젝트 · ${applicantEmail}
               </div>
               <div class="text-[11px]">
                 지원자: <strong class="text-stone-900">${applicantName}</strong> (${applicantTitle})
@@ -5042,8 +5566,55 @@
           const renders = (p.renders && p.renders.length > 0) ? p.renders : [{ image: p.thumbnail, title: '메인 투시도' }];
           const activeDrawings = (p.drawings || []).filter(d => d.enabled);
           const pal = projectPalettes[p.id] || { start: '#EFECE6', end: '#E3DFD7', accent: '#262626', label: 'Architectural Neutral' };
-          const projTotalSteps = Math.max(1, renders.length + activeDrawings.length - 1);
+          const hasMatBoard = PROJECT_MATERIAL_BOARDS[p.id] ? 1 : 0;
+          const projTotalSteps = Math.max(1, hasMatBoard + renders.length + activeDrawings.length - 1);
           let stepInProj = 0;
+
+          // (0) 프로젝트 컨셉 & 컬러·재질(Material Board) 오프너 페이지
+          if (hasMatBoard) {
+            currentPage++;
+            const pageBg = pal.start;
+            stepInProj++;
+            htmlPages.push(`
+              <div
+                class="print-card-page"
+                style="page-break-after: always; break-after: page; background-color: ${pageBg}; background-image: ${paperGrainUrl};"
+              >
+                <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, ${pal.start}, ${pal.accent}, ${pal.end}); opacity:0.65;"></div>
+
+                <div class="pb-1.5 flex justify-between items-center text-xs font-mono" style="border-bottom: 1.5px solid ${pal.accent};">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-white px-2 py-0.5 font-bold" style="background:${pal.accent};">${p.number}</span>
+                    <span class="font-bold text-sm text-stone-950 font-display">${p.title}</span>
+                    <span class="text-stone-500">(${p.categoryName})</span>
+                    <span class="text-stone-400">|</span>
+                    <span class="text-[10px] px-2 py-0.5 font-semibold" style="background:rgba(255,255,255,0.8); color:${pal.accent}; border:1px solid ${pal.accent};">CONCEPT &amp; MATERIAL BOARD</span>
+                  </div>
+                  <div class="text-stone-800 font-bold font-mono">
+                    PAGE ${String(currentPage).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}
+                  </div>
+                </div>
+
+                <div class="my-3 flex-1 bg-white/95 border border-black/10 p-8 flex flex-col justify-between shadow-sm">
+                  ${renderMaterialBoardHTML(p.id, 'pdf')}
+                </div>
+
+                <div class="pt-1.5 flex justify-between items-center text-xs font-mono text-stone-700" style="border-top: 1px solid rgba(0,0,0,0.18);">
+                  <div class="flex items-center gap-2.5 text-[10.5px] min-w-0">
+                    <span class="font-bold shrink-0" style="color:${pal.accent};">CONCEPT</span>
+                    <span class="font-sans font-normal text-stone-800 truncate max-w-2xl">${p.concept || ''}</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-[10px] text-stone-600 shrink-0 ml-2">
+                    <span>면적 <strong>${p.area || '-'}</strong></span>
+                    <span>·</span>
+                    <span><strong>${p.year || ''}</strong></span>
+                    <span>·</span>
+                    <span><strong>${applicantName}</strong></span>
+                  </div>
+                </div>
+              </div>
+            `);
+          }
 
           // (A) 비주얼 컷 대형 전용 페이지 (3D / SketchUp / AI)
           renders.forEach((r, rIdx) => {
@@ -6340,9 +6911,6 @@
         }
         if (PORTFOLIO_META.teacherName) {
           lines.push(`<p>• <strong>지도 교사 : ${PORTFOLIO_META.teacherName}</strong>${PORTFOLIO_META.academyName ? ` (${PORTFOLIO_META.academyName})` : ''}</p>`);
-        }
-        if (PORTFOLIO_META.certSummary) {
-          lines.push(`<p>• <strong>${PORTFOLIO_META.certSummary}</strong></p>`);
         }
         if (RESUME_DATA.education && RESUME_DATA.education.length > 0) {
           RESUME_DATA.education.forEach(e => {
@@ -10356,7 +10924,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-16-v60';
+    const PORTFOLIO_DATA_VERSION = '2026-12-17-v62';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
@@ -10741,6 +11309,20 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
           el.style.transform = `perspective(1400px) translate3d(0, 0, ${translateZ}px) rotateX(${rotateX}deg) scale(${scale.toFixed(4)})`;
           el.style.boxShadow = `0 ${shadowY}px ${shadowBlur}px -16px rgba(15, 23, 42, ${shadowAlpha})`;
         });
+
+        // 미니 3D 포트폴리오 북 스크롤 연동 표지 살짝 열림 모션
+        const miniBook = document.getElementById('mini-scroll-book');
+        const miniCover = document.getElementById('mini-book-cover');
+        if (miniBook && miniCover && !miniBook.matches(':hover')) {
+          const bRect = miniBook.getBoundingClientRect();
+          if (bRect.bottom > -80 && bRect.top < vh + 80) {
+            // 화면 아래에서 올라와 중앙을 지나갈수록 책 표지가 -5deg → -38deg 로 자연스럽게 살짝 열림
+            const progress = Math.max(0, Math.min(1, (vh * 0.88 - bRect.top) / (vh * 0.65)));
+            const easeOpen = progress * progress * (3 - 2 * progress);
+            const openAngle = (-5 - 33 * easeOpen).toFixed(1);
+            miniCover.style.transform = `rotateY(${openAngle}deg)`;
+          }
+        }
       }
 
       function requestUpdate() {
@@ -10753,6 +11335,658 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       window.addEventListener('scroll', requestUpdate, { passive: true });
       window.addEventListener('resize', requestUpdate, { passive: true });
       setTimeout(requestUpdate, 120);
+    })();
+
+    // ========================================================
+    // ⭐️ [미러급 3D 책 넘김 포트폴리오 플립북(Flipbook) 엔진] ⭐️
+    // ========================================================
+    let fbSpreads = [];
+    let fbCurrentSpread = 0;
+    let fbIsAnimating = false;
+    let fbZoomed = false;
+    let fbChapterMap = [];
+    let fbTouchStartX = 0;
+
+    function buildFlipbookSpreads() {
+      const paperGrain = "none";
+      const palettes = {
+        'proj-01-fashion': { start: '#FFFFFF', end: '#FFFFFF', accent: '#111111' },
+        'proj-02-music-cafe': { start: '#FFFFFF', end: '#FFFFFF', accent: '#111111' },
+        'proj-04-perfume-popup': { start: '#FFFFFF', end: '#FFFFFF', accent: '#111111' }
+      };
+      const hexToRgb = (h) => {
+        const c = h.replace('#', '');
+        return [parseInt(c.slice(0,2),16), parseInt(c.slice(2,4),16), parseInt(c.slice(4,6),16)];
+      };
+      const lerpColor = (c1, c2, t) => {
+        const a = hexToRgb(c1), b = hexToRgb(c2);
+        return `rgb(${Math.round(a[0]+(b[0]-a[0])*t)}, ${Math.round(a[1]+(b[1]-a[1])*t)}, ${Math.round(a[2]+(b[2]-a[2])*t)})`;
+      };
+
+      const spreads = [];
+      fbChapterMap = [];
+      let pageNum = 1;
+
+      const wrapPage = (bg, innerHtml, topLine = '') => `
+        <div class="fb-page-face flex flex-col justify-between p-5 sm:p-8 text-stone-900" style="background-color:${bg}; background-image:${paperGrain};">
+          ${topLine ? `<div style="position:absolute;top:0;left:0;right:0;height:3px;background:${topLine};opacity:0.7;"></div>` : ''}
+          ${innerHtml}
+        </div>
+      `;
+
+      // Spread 0: 단독 앞 표지 (실크 펄 #F0F0EE 'portf / olio' 커버)
+      fbChapterMap.push({ label: 'Cover', spreadIndex: 0 });
+      const coverHtml = wrapPage('#F0F0EE', `
+        <div class="flex justify-between items-center text-[10px] font-mono tracking-[0.18em] text-stone-500 uppercase">
+          <span>SELECTED SPATIAL WORKS</span>
+          <span></span>
+        </div>
+        <div class="my-auto flex items-center justify-end pr-4 sm:pr-10 gap-6 sm:gap-10">
+          <div style="font-family:'Plus Jakarta Sans','Pretendard',sans-serif; font-weight:700; font-size:clamp(54px, 6.2vw, 94px); line-height:0.74; letter-spacing:-0.065em; color:#181818; filter:blur(1.8px); text-shadow:-2px 2px 10px rgba(20,20,20,0.42), 2px 5px 14px rgba(20,20,20,0.28);">
+            <div>portf</div>
+            <div style="margin-top:-4px; padding-left:2px;">olio</div>
+          </div>
+          <div class="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.16em] text-stone-900 uppercase pt-2">
+            LEE SUYEONG
+          </div>
+        </div>
+        <div class="flex justify-between items-center text-[9px] sm:text-[10px] font-mono font-semibold tracking-wider text-stone-800">
+          <span>Interior Architecture</span>
+          <span>2D CAD</span>
+          <span>3D Visualization</span>
+          <span>AI Design</span>
+        </div>
+      `);
+      spreads.push({ isCover: true, label: 'FRONT COVER', left: '', right: coverHtml });
+
+      // Spread 1: Left = Designer Profile / Right = Table of Contents
+      const tocPlaceholderIdx = spreads.length;
+      spreads.push({ isCover: false, label: 'INDEX', left: '', right: '' });
+      pageNum = 3;
+
+      const projectStartSpreads = {};
+
+      // 각 프로젝트별 에디토리얼 양면 스프레드 생성
+      PROJECTS.forEach((p, pIdx) => {
+        const pal = palettes[p.id] || { start: '#EFECE6', end: '#E4DFD6', accent: '#262626' };
+        projectStartSpreads[p.id] = spreads.length;
+        fbChapterMap.push({ label: `0${pIdx + 1} ${p.title.split(' ')[0]}`, spreadIndex: spreads.length });
+
+        const allRenders = p.renders || [];
+        const aiRenders = allRenders.filter(r => r && r.isAIRender);
+        const drawings = (p.drawings || []).filter(d => d.enabled);
+
+        const order = SCENE_COMPARE_ORDERS[p.id] || [];
+        const pairs = [];
+        for (let i = 0; i < order.length; i += 2) {
+          const skObj = allRenders.find(r => r && r.id === order[i]);
+          const rObj = allRenders.find(r => r && r.id === order[i + 1]);
+          if (skObj && rObj) pairs.push({ sk: skObj, render: rObj });
+        }
+
+        const totalLocalSpreads = 1 + pairs.length + (drawings.length > 0 ? 1 : 0) + (aiRenders.length > 0 ? 1 : 0);
+        let localStep = 0;
+        const nextTone = () => {
+          const t = totalLocalSpreads <= 1 ? 0 : (localStep / (totalLocalSpreads - 1));
+          localStep++;
+          return lerpColor(pal.start, pal.end, Math.min(1, t));
+        };
+
+        // (1) 프로젝트 오프너 양면 스프레드
+        const bgOpener = nextTone();
+        const mainThumb = getProjectThumbnail(p);
+        const openerLeft = wrapPage(bgOpener, `
+          <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+            <span class="font-bold" style="color:${pal.accent};">${p.number}</span>
+            <span>${p.categoryName}</span>
+          </div>
+          <div class="my-auto space-y-4 py-2">
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-stone-500 block">${p.area} · ${p.year}</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold font-display tracking-tight text-stone-950 leading-tight break-keep">${p.title}</h2>
+            </div>
+            <p class="text-[11px] sm:text-xs text-stone-700 leading-relaxed break-keep">${p.concept}</p>
+            <div class="space-y-1.5 pt-1">
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider" style="color:${pal.accent};">Key Design Points</div>
+              <ul class="space-y-1 text-[10.5px] text-stone-700 leading-snug break-keep">
+                ${(p.features || []).map(f => `<li>• ${f}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${(p.tools || []).map(t => `<span class="px-2 py-0.5 text-[9.5px] font-mono bg-white/75 border border-stone-300 text-stone-800">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+            <span>${p.location}</span>
+            <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+          </div>
+        `, `linear-gradient(90deg, ${pal.start}, ${pal.accent})`);
+
+        const openerRight = wrapPage(bgOpener, `
+          <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+            <span>MAIN PERSPECTIVE</span>
+            <span class="font-bold" style="color:${pal.accent};">2K 3D RENDER</span>
+          </div>
+          <div class="my-auto py-3 space-y-2.5">
+            <div class="w-full aspect-[16/9] bg-stone-950 overflow-hidden relative shadow-md border border-black/10 flex items-center justify-center">
+              <img src="${mainThumb}" alt="${p.title}" onclick="openFlipbookLightbox(event, '${mainThumb}')" class="w-full h-full object-contain cursor-zoom-in transition-transform duration-500 hover:scale-[1.02]" title="클릭하여 2K 원본 확대" />
+            </div>
+            <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${(p.renders && p.renders[0]?.desc) || p.location}</p>
+          </div>
+          <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+            <span class="truncate pr-2">${p.title} · Main View</span>
+            <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+          </div>
+        `, `linear-gradient(90deg, ${pal.accent}, ${pal.end})`);
+
+        spreads.push({ isCover: false, label: `${p.number} · INTRO`, left: openerLeft, right: openerRight });
+
+        // (1.5) 프로젝트 컨셉별 파리지앵 컬러 & 재질(Material Board) 전용 스프레드
+        if (PROJECT_MATERIAL_BOARDS[p.id]) {
+          const bgMat = nextTone();
+          const matImg = (allRenders.find(r => r && !r.isSketchUp && !r.isAIRender && r.image !== mainThumb)?.image) || mainThumb;
+          const matLeft = wrapPage('#FFFFFF', `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-400 border-b border-stone-200 pb-2">
+              <span class="font-bold text-stone-900">${p.number} · MATERIAL &amp; COLOR</span>
+              <span>MOOD BOARD</span>
+            </div>
+            <div class="flex-1 py-2">
+              ${renderMaterialBoardHTML(p.id, 'flipbook')}
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t border-stone-200 pt-2">
+              <span>${p.title} · Finish Palette</span>
+              <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${bgMat}, ${pal.accent})`);
+
+          const matRight = wrapPage(bgMat, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span>MATERIAL APPLICATION</span>
+              <span class="font-bold" style="color:${pal.accent};">${p.title}</span>
+            </div>
+            <div class="my-auto py-3 space-y-4">
+              <div class="w-full aspect-[16/9] bg-stone-950 overflow-hidden relative shadow-md border border-black/10 flex items-center justify-center">
+                <img src="${matImg}" alt="${p.title} Material View" onclick="openFlipbookLightbox(event, '${matImg}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 2K 원본 확대" />
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-mono font-bold uppercase tracking-wider" style="color:${pal.accent};">Material Strategy</div>
+                <p class="text-[11px] text-stone-700 leading-relaxed break-keep">${p.concept}</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span>${(p.materials || []).join(' · ')}</span>
+              <span class="font-bold text-stone-800 shrink-0">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${pal.accent}, ${bgMat})`);
+
+          spreads.push({ isCover: false, label: `${p.number} · MATERIAL`, left: matLeft, right: matRight });
+        }
+
+        // (2) 같은 장면 SketchUp(좌) ↔ 2K 3D Render(우) 양면 비교 스프레드 (가로 16:9 무잘림 와이드 프레임)
+        pairs.forEach((pair, idx) => {
+          const bgPair = nextTone();
+          const leftPage = wrapPage(bgPair, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span class="font-bold" style="color:${pal.accent};">SKETCHUP 3D · #${idx + 1}</span>
+              <span>BEFORE MODELING</span>
+            </div>
+            <div class="my-auto py-3 space-y-2.5">
+              <div class="w-full aspect-[16/9] bg-stone-900 overflow-hidden relative shadow-sm border border-black/10 flex items-center justify-center">
+                <img src="${pair.sk.image}" alt="${pair.sk.title}" onclick="openFlipbookLightbox(event, '${pair.sk.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 확대 보기" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-bold text-stone-900 font-display truncate">${pair.sk.title}</div>
+                <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${pair.sk.desc || ''}</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span class="truncate pr-2">${p.title} · SketchUp</span>
+              <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${bgPair}, ${pal.accent})`);
+
+          const rightPage = wrapPage(bgPair, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span>AFTER VISUALIZATION</span>
+              <span class="font-bold" style="color:${pal.accent};">2K 3D RENDER · #${idx + 1}</span>
+            </div>
+            <div class="my-auto py-3 space-y-2.5">
+              <div class="w-full aspect-[16/9] bg-stone-950 overflow-hidden relative shadow-sm border border-black/10 flex items-center justify-center">
+                <img src="${pair.render.image}" alt="${pair.render.title}" onclick="openFlipbookLightbox(event, '${pair.render.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 2K 원본 확대" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-bold text-stone-900 font-display truncate">${pair.render.title}</div>
+                <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${pair.render.desc || ''}</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span class="truncate pr-2">${p.title} · 3D Render</span>
+              <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${pal.accent}, ${bgPair})`);
+
+          spreads.push({ isCover: false, label: `${p.number} · COMPARE ${idx + 1}`, left: leftPage, right: rightPage });
+        });
+
+        // (3) AI Spatial Rendering 전용 스프레드 (가로 16:9 무잘림 와이드 프레임)
+        if (aiRenders.length > 0) {
+          const aiObj = aiRenders[0];
+          const bgAi = nextTone();
+          const aiLeft = wrapPage(bgAi, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span class="font-bold" style="color:${pal.accent};">AI SPATIAL VISUALIZATION</span>
+              <span>PEOPLE &amp; ATMOSPHERE</span>
+            </div>
+            <div class="my-auto space-y-4 py-4">
+              <span class="inline-block px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest text-white" style="background:${pal.accent};">AI RENDERING</span>
+              <h3 class="text-xl sm:text-3xl font-bold font-display text-stone-950 leading-snug break-keep">${aiObj.title}</h3>
+              <p class="text-xs text-stone-700 leading-relaxed break-keep">${aiObj.desc}</p>
+              <div class="border-t pt-3 text-[10.5px] font-mono text-stone-600 space-y-1" style="border-color:rgba(0,0,0,0.14);">
+                <div>• 실무 3D 모델링 구도를 기반으로 자연 채광·인물 스케일·동선 분위기 시각화</div>
+                <div>• 클라이언트 커뮤니케이션 및 공간 경험 사전 검증용 AI 렌더링 컷</div>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span>${p.title}</span>
+              <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${bgAi}, ${pal.accent})`);
+
+          const aiRight = wrapPage(bgAi, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span>AI RENDER · 2K</span>
+              <span class="font-bold" style="color:${pal.accent};">${p.title}</span>
+            </div>
+            <div class="my-auto py-3 space-y-2.5">
+              <div class="w-full aspect-[16/9] bg-stone-950 overflow-hidden relative shadow-md border border-black/10 flex items-center justify-center">
+                <img src="${aiObj.image}" alt="${aiObj.title}" onclick="openFlipbookLightbox(event, '${aiObj.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 2K 원본 확대" />
+              </div>
+              <p class="text-[10.5px] text-stone-600 leading-relaxed line-clamp-2 break-keep">${aiObj.desc || ''}</p>
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span>AI Spatial Atmosphere View</span>
+              <span class="font-bold text-stone-800">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${pal.accent}, ${bgAi})`);
+
+          spreads.push({ isCover: false, label: `${p.number} · AI RENDER`, left: aiLeft, right: aiRight });
+        }
+
+        // (4) 2D CAD 실시도면 양면 스프레드 (평면도 좌 / 천장도 우)
+        if (drawings.length > 0) {
+          const bgCad = nextTone();
+          const dLeft = drawings[0];
+          const dRight = drawings[1] || null;
+
+          const cadLeftHtml = wrapPage(bgCad, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span class="font-bold" style="color:${pal.accent};">2D CAD · ${dLeft.title}</span>
+              <span>${dLeft.scale || 'S = 1:50'}</span>
+            </div>
+            <div class="my-3 flex-1 bg-white overflow-hidden relative shadow-sm border border-stone-300 p-2 flex items-center justify-center">
+              <img src="${dLeft.image}" alt="${dLeft.title}" onclick="openFlipbookLightbox(event, '${dLeft.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 도면 확대" />
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span class="truncate pr-2">${dLeft.desc || ''}</span>
+              <span class="font-bold text-stone-800 shrink-0">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${bgCad}, ${pal.accent})`);
+
+          const cadRightHtml = dRight ? wrapPage(bgCad, `
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b pb-2" style="border-color:rgba(0,0,0,0.16);">
+              <span class="font-bold" style="color:${pal.accent};">2D CAD · ${dRight.title}</span>
+              <span>${dRight.scale || 'S = 1:50'}</span>
+            </div>
+            <div class="my-3 flex-1 bg-white overflow-hidden relative shadow-sm border border-stone-300 p-2 flex items-center justify-center">
+              <img src="${dRight.image}" alt="${dRight.title}" onclick="openFlipbookLightbox(event, '${dRight.image}')" class="w-full h-full object-contain cursor-zoom-in" title="클릭하여 도면 확대" />
+            </div>
+            <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t pt-2" style="border-color:rgba(0,0,0,0.14);">
+              <span class="truncate pr-2">${dRight.desc || ''}</span>
+              <span class="font-bold text-stone-800 shrink-0">P. ${String(pageNum++).padStart(2, '0')}</span>
+            </div>
+          `, `linear-gradient(90deg, ${pal.accent}, ${bgCad})`) : wrapPage(bgCad, `<div class="my-auto text-center text-xs font-mono text-stone-400">TECHNICAL ARCHIVE</div>`);
+
+          spreads.push({ isCover: false, label: `${p.number} · 2D CAD`, left: cadLeftHtml, right: cadRightHtml });
+        }
+      });
+
+      // Spread 1 (Profile + Table of Contents)
+      const tocLeft = wrapPage('#FFFFFF', `
+        <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b border-stone-900/20 pb-2">
+          <span class="font-bold text-stone-900">DESIGNER PROFILE</span>
+          <span>ABOUT ME</span>
+        </div>
+        <div class="my-auto space-y-5 py-2">
+          <div class="space-y-1">
+            <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-stone-500">Junior Interior Architect</div>
+            <h2 class="text-3xl font-extrabold font-display text-stone-950">${RESUME_DATA.name || '이수영'}</h2>
+            <p class="text-[11px] font-mono text-stone-600">${RESUME_DATA.email || 'qka050@gmail.com'}</p>
+          </div>
+          <p class="text-xs text-stone-700 leading-relaxed break-keep">
+            공간 기획 논리부터 정밀 AutoCAD 실시설계, SketchUp 모델링, D5 Render 및 AI 활용 렌더링까지 일관된 퀄리티로 완성하는 신입 실내건축 디자이너입니다.
+          </p>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="bg-white/75 border border-stone-300/80 p-2.5">
+              <div class="text-2xl font-bold font-display text-black">03<span class="text-[#2F6BFF] text-base">+</span></div>
+              <div class="text-[9.5px] font-mono text-stone-500">Projects</div>
+            </div>
+            <div class="bg-white/75 border border-stone-300/80 p-2.5">
+              <div class="text-2xl font-bold font-display text-black">128<span class="text-[#FF5A36] text-base">+</span></div>
+              <div class="text-[9.5px] font-mono text-stone-500">Design Hrs</div>
+            </div>
+            <div class="bg-white/75 border border-stone-300/80 p-2.5">
+              <div class="text-2xl font-bold font-display text-black">30<span class="text-stone-700 text-base">+</span></div>
+              <div class="text-[9.5px] font-mono text-stone-500">Visual &amp; CAD</div>
+            </div>
+          </div>
+          <div class="space-y-1 text-[10.5px] font-mono text-stone-700 pt-1">
+            <div class="font-bold text-stone-900">SOFTWARE PROFICIENCY</div>
+            <div>AutoCAD (상) · SketchUp (상) · D5 Render (상) · AI 렌더링 (상) · Photoshop (중)</div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t border-stone-900/15 pt-2">
+          <span>경기도 의정부시</span>
+          <span class="font-bold text-stone-800">P. 01</span>
+        </div>
+      `, 'linear-gradient(90deg, #F1EFEA, #EDEAE3)');
+
+      const tocRight = wrapPage('#FFFFFF', `
+        <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-b border-stone-900/20 pb-2">
+          <span class="font-bold text-stone-900">TABLE OF CONTENTS</span>
+          <span>CLICK TO JUMP</span>
+        </div>
+        <div class="my-auto space-y-3 py-2">
+          ${PROJECTS.map((p, idx) => {
+            const targetSp = projectStartSpreads[p.id] || 2;
+            const thumb = getProjectThumbnail(p);
+            const pal = palettes[p.id] || { accent: '#262626' };
+            return `
+              <div onclick="event.stopPropagation(); fbGoToSpread(${targetSp});" class="flex items-center gap-3.5 p-2.5 bg-white/80 hover:bg-white border border-stone-300/80 hover:border-stone-900 cursor-pointer transition-all">
+                <div class="w-24 sm:w-28 aspect-[16/10] bg-stone-900 overflow-hidden shrink-0">
+                  <img src="${thumb}" alt="${p.title}" class="w-full h-full object-cover" />
+                </div>
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <div class="flex items-center justify-between text-[10px] font-mono">
+                    <span class="font-bold" style="color:${pal.accent};">0${idx + 1} · ${p.categoryName}</span>
+                    <span class="text-stone-400">↗</span>
+                  </div>
+                  <div class="text-sm font-bold font-display text-stone-950 truncate">${p.title}</div>
+                  <div class="text-[10px] font-mono text-stone-500">${p.area} · ${p.year}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="flex justify-between items-center text-[10px] font-mono text-stone-500 border-t border-stone-900/15 pt-2">
+          <span>SELECTED MASTERPIECES</span>
+          <span class="font-bold text-stone-800">P. 02</span>
+        </div>
+      `, 'linear-gradient(90deg, #EDEAE3, #E7E1D7, #E0D4C4, #DCE2E8)');
+
+      spreads[tocPlaceholderIdx].left = tocLeft;
+      spreads[tocPlaceholderIdx].right = tocRight;
+
+      // Final Spread: 뒤 표지 (Back Cover)
+      const backCoverHtml = wrapPage('#FFFFFF', `
+        <div class="flex justify-between items-center text-[10px] font-mono tracking-[0.18em] text-stone-500 uppercase">
+          <span>END OF PORTFOLIO</span>
+          <span></span>
+        </div>
+        <div class="my-auto text-center space-y-4">
+          <div class="text-[11px] font-mono uppercase tracking-[0.35em] text-stone-500">Thank You for Viewing</div>
+          <div class="text-4xl sm:text-5xl font-extrabold font-display tracking-tight text-stone-950">LEE SUYEONG</div>
+          <p class="text-xs font-mono text-stone-600">${RESUME_DATA.email || 'qka050@gmail.com'}</p>
+          <div class="pt-3 flex items-center justify-center gap-2.5">
+            <button type="button" onclick="event.stopPropagation(); closeFlipbookModal(); generatePDF('portfolio');" class="px-4 py-2 rounded-full bg-black text-white text-[11px] font-mono font-bold hover:bg-stone-800 cursor-pointer">Download PDF</button>
+            <button type="button" onclick="event.stopPropagation(); fbGoToSpread(0);" class="px-4 py-2 rounded-full bg-white border border-stone-400 text-stone-900 text-[11px] font-mono font-bold hover:border-black cursor-pointer">Back to Cover</button>
+          </div>
+        </div>
+        <div class="text-center text-[9.5px] font-mono text-stone-500 tracking-widest uppercase">
+          Interior Architecture · Spatial Design Portfolio
+        </div>
+      `);
+      spreads.push({ isBackCover: true, label: 'BACK COVER', left: backCoverHtml, right: '' });
+
+      fbSpreads = spreads;
+      renderFlipbookChapterPills();
+    }
+
+    function renderFlipbookChapterPills() {
+      const wrap = document.getElementById('fb-chapter-pills');
+      if (!wrap) return;
+      wrap.innerHTML = fbChapterMap.map(ch => `
+        <button
+          type="button"
+          onclick="fbGoToSpread(${ch.spreadIndex})"
+          data-fb-ch="${ch.spreadIndex}"
+          class="px-3 py-1 rounded-full text-[11px] font-mono transition-colors cursor-pointer bg-white/10 hover:bg-white/25 text-stone-200 border border-white/10"
+        >${ch.label}</button>
+      `).join('');
+    }
+
+    function renderFlipbookSpread() {
+      if (!fbSpreads.length) return;
+      const sp = fbSpreads[fbCurrentSpread];
+      const shell = document.getElementById('fb-book-shell');
+      const leftSlot = document.getElementById('fb-left-slot');
+      const rightSlot = document.getElementById('fb-right-slot');
+      const leftContent = document.getElementById('fb-left-content');
+      const rightContent = document.getElementById('fb-right-content');
+      const edgeL = document.getElementById('fb-edge-left');
+      const edgeR = document.getElementById('fb-edge-right');
+      const gutterL = document.getElementById('fb-gutter-left');
+      const gutterR = document.getElementById('fb-gutter-right');
+
+      if (sp.isCover) {
+        shell.style.width = 'min(90vw, 960px)';
+        leftSlot.classList.add('hidden');
+        rightSlot.classList.remove('hidden');
+        rightSlot.classList.remove('w-1/2');
+        rightSlot.classList.add('w-full');
+        rightContent.innerHTML = sp.right;
+        edgeL.classList.add('hidden');
+        edgeR.classList.remove('hidden');
+        gutterR.classList.add('hidden');
+      } else if (sp.isBackCover) {
+        shell.style.width = 'min(90vw, 960px)';
+        rightSlot.classList.add('hidden');
+        leftSlot.classList.remove('hidden');
+        leftSlot.classList.remove('w-1/2');
+        leftSlot.classList.add('w-full');
+        leftContent.innerHTML = sp.left;
+        edgeR.classList.add('hidden');
+        edgeL.classList.remove('hidden');
+        gutterL.classList.add('hidden');
+      } else {
+        shell.style.width = 'min(95vw, 1380px)';
+        leftSlot.classList.remove('hidden', 'w-full');
+        rightSlot.classList.remove('hidden', 'w-full');
+        leftSlot.classList.add('w-1/2');
+        rightSlot.classList.add('w-1/2');
+        leftContent.innerHTML = sp.left;
+        rightContent.innerHTML = sp.right;
+        edgeL.classList.remove('hidden');
+        edgeR.classList.remove('hidden');
+        gutterL.classList.remove('hidden');
+        gutterR.classList.remove('hidden');
+      }
+
+      const lbl = document.getElementById('fb-spread-label');
+      const cnt = document.getElementById('fb-spread-counter');
+      const scrub = document.getElementById('fb-scrubber');
+      const prevBtn = document.getElementById('fb-prev-btn');
+      const nextBtn = document.getElementById('fb-next-btn');
+
+      if (lbl) lbl.textContent = sp.label;
+      if (cnt) cnt.textContent = `${fbCurrentSpread + 1} / ${fbSpreads.length}`;
+      if (scrub) {
+        scrub.max = String(fbSpreads.length - 1);
+        scrub.value = String(fbCurrentSpread);
+      }
+      if (prevBtn) prevBtn.style.opacity = fbCurrentSpread === 0 ? '0.28' : '1';
+      if (nextBtn) nextBtn.style.opacity = fbCurrentSpread === fbSpreads.length - 1 ? '0.28' : '1';
+    }
+
+    function fbTurnPage(dir) {
+      if (fbIsAnimating || !fbSpreads.length) return;
+      const target = fbCurrentSpread + dir;
+      if (target < 0 || target >= fbSpreads.length) return;
+
+      const cur = fbSpreads[fbCurrentSpread];
+      const nxt = fbSpreads[target];
+
+      if (cur.isCover || cur.isBackCover || nxt.isCover || nxt.isBackCover) {
+        fbCurrentSpread = target;
+        renderFlipbookSpread();
+        return;
+      }
+
+      const leaf = document.getElementById('fb-flip-leaf');
+      const leafFront = document.getElementById('fb-leaf-front');
+      const leafBack = document.getElementById('fb-leaf-back');
+      const leftContent = document.getElementById('fb-left-content');
+      const rightContent = document.getElementById('fb-right-content');
+
+      fbIsAnimating = true;
+      leaf.classList.remove('hidden', 'fb-dir-next', 'fb-dir-prev');
+
+      if (dir > 0) {
+        leafFront.innerHTML = cur.right;
+        leafBack.innerHTML = nxt.left;
+        rightContent.innerHTML = nxt.right;
+        void leaf.offsetWidth;
+        leaf.classList.add('fb-dir-next');
+      } else {
+        leafFront.innerHTML = cur.left;
+        leafBack.innerHTML = nxt.right;
+        leftContent.innerHTML = nxt.left;
+        void leaf.offsetWidth;
+        leaf.classList.add('fb-dir-prev');
+      }
+
+      setTimeout(() => {
+        fbCurrentSpread = target;
+        leaf.classList.add('hidden');
+        leaf.classList.remove('fb-dir-next', 'fb-dir-prev');
+        renderFlipbookSpread();
+        fbIsAnimating = false;
+      }, 690);
+    }
+
+    function fbGoToSpread(idx) {
+      if (fbIsAnimating || !fbSpreads.length) return;
+      const clamped = Math.max(0, Math.min(fbSpreads.length - 1, idx));
+      if (clamped === fbCurrentSpread) return;
+      if (Math.abs(clamped - fbCurrentSpread) === 1) {
+        fbTurnPage(clamped - fbCurrentSpread);
+      } else {
+        fbCurrentSpread = clamped;
+        renderFlipbookSpread();
+      }
+    }
+
+    function openFlipbookModal(startSpread = 0) {
+      buildFlipbookSpreads();
+      fbCurrentSpread = Math.max(0, Math.min(fbSpreads.length - 1, startSpread));
+      fbZoomed = false;
+      const shell = document.getElementById('fb-book-shell');
+      if (shell) shell.style.transform = 'scale(1)';
+      const zBtn = document.getElementById('fb-zoom-btn');
+      if (zBtn) zBtn.textContent = '100%';
+      renderFlipbookSpread();
+
+      const modal = document.getElementById('flipbook-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeFlipbookModal() {
+      const modal = document.getElementById('flipbook-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+      closeFlipbookLightbox();
+    }
+
+    function toggleFlipbookZoom() {
+      fbZoomed = !fbZoomed;
+      const shell = document.getElementById('fb-book-shell');
+      const zBtn = document.getElementById('fb-zoom-btn');
+      if (shell) shell.style.transform = fbZoomed ? 'scale(1.16)' : 'scale(1)';
+      if (zBtn) zBtn.textContent = fbZoomed ? '116%' : '100%';
+    }
+
+    function openFlipbookLightbox(e, imgSrc) {
+      if (e) e.stopPropagation();
+      const lb = document.getElementById('fb-lightbox');
+      const img = document.getElementById('fb-lightbox-img');
+      if (lb && img) {
+        img.src = imgSrc;
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      }
+    }
+
+    function closeFlipbookLightbox() {
+      const lb = document.getElementById('fb-lightbox');
+      if (lb) {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('flipbook-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('fb-lightbox');
+        if (lb && !lb.classList.contains('hidden')) closeFlipbookLightbox();
+        else closeFlipbookModal();
+      } else if (e.key === 'ArrowRight') {
+        fbTurnPage(1);
+      } else if (e.key === 'ArrowLeft') {
+        fbTurnPage(-1);
+      }
+    });
+
+    (function bindFlipbookSwipe() {
+      const vp = document.getElementById('fb-book-viewport');
+      const modal = document.getElementById('flipbook-modal');
+      if (!vp || !modal) return;
+
+      // 마우스 휠 / 트랙패드 스크롤로 한 장씩 부드럽게 넘기기
+      let lastWheelTurnAt = 0;
+      modal.addEventListener('wheel', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        const lb = document.getElementById('fb-lightbox');
+        if (lb && !lb.classList.contains('hidden')) return;
+
+        e.preventDefault();
+        const now = Date.now();
+        if (fbIsAnimating || now - lastWheelTurnAt < 580) return;
+
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (Math.abs(delta) < 12) return;
+
+        lastWheelTurnAt = now;
+        if (delta > 0) fbTurnPage(1);
+        else fbTurnPage(-1);
+      }, { passive: false });
+
+      vp.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length) fbTouchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      vp.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - fbTouchStartX;
+        if (dx < -45) fbTurnPage(1);
+        else if (dx > 45) fbTurnPage(-1);
+      }, { passive: true });
     })();
 
     // ========================================================
