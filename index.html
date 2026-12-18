@@ -1868,24 +1868,26 @@
             muted
             playsinline
             preload="auto"
+            onclick="toggleHeroVideoMute()"
             style="margin-top: -152px;"
-            class="block w-full h-auto mx-auto"
+            class="block w-full h-auto mx-auto cursor-pointer"
+            title="클릭하여 오리지널 앰비언트 BGM 켜기 / 끄기"
           ></video>
 
-          <!-- 하단 미니멀 비디오 컨트롤 (재생/일시정지 & 음소거 토글) -->
+          <!-- 하단 미니멀 비디오 & 저작권 프리 오리지널 BGM 컨트롤 -->
           <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-6 flex items-center gap-1.5 z-20">
             <button
               type="button"
               id="hero-video-mute-btn"
               onclick="toggleHeroVideoMute()"
-              class="px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-white text-[11px] font-mono transition-colors cursor-pointer"
-              title="소리 켜기 / 끄기"
-            >🔇 MUTE</button>
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-[11px] font-mono transition-all cursor-pointer border border-white/15"
+              title="저작권 프리 오리지널 공간 앰비언트 BGM 켜기 / 끄기"
+            >🔇 BGM OFF</button>
             <button
               type="button"
               id="hero-video-play-btn"
               onclick="toggleHeroVideoPlay()"
-              class="px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-white text-[11px] font-mono transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-[11px] font-mono transition-all cursor-pointer border border-white/15"
               title="재생 / 일시정지"
             >⏸</button>
           </div>
@@ -5381,6 +5383,307 @@
       if (cur) openModal(cur.projectId, 'render', cur.renderIndex);
     }
 
+    // ⭐️ [저작권 프리 오리지널 리움 미술관 무드 BGM 엔진 (Modern Art Museum Felt Piano & Cello)] ⭐️
+    const HeroAmbientBGM = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let hallReverb = null;
+      let dryBus = null;
+      let isOn = false;
+      let timerId = null;
+      let barCount = 0;
+
+      // 리움 미술관 현대건축(노출 콘크리트·브러시드 스틸·빛의 아트리움) 사운드스케이프
+      // Ryuichi Sakamoto / Nils Frahm 스타일의 미니멀 현대 클래식 (D Minor / Dorian)
+      const PHRASES = [
+        {
+          cello: [73.42, 110.00], // D2 + A2
+          piano: [
+            { t: 0.0,  f: 293.66, v: 0.14 }, // D4
+            { t: 0.9,  f: 349.23, v: 0.11 }, // F4
+            { t: 1.9,  f: 440.00, v: 0.13 }, // A4
+            { t: 3.1,  f: 329.63, v: 0.12 }, // E4 (add9)
+            { t: 4.5,  f: 587.33, v: 0.09 }  // D5
+          ]
+        },
+        {
+          cello: [58.27, 116.54], // Bb1 + Bb2
+          piano: [
+            { t: 0.0,  f: 233.08, v: 0.13 }, // Bb3
+            { t: 1.1,  f: 349.23, v: 0.11 }, // F4
+            { t: 2.2,  f: 440.00, v: 0.12 }, // A4
+            { t: 3.5,  f: 329.63, v: 0.10 }, // E4 (#11 건축적 긴장감)
+            { t: 4.8,  f: 523.25, v: 0.09 }  // C5
+          ]
+        },
+        {
+          cello: [65.41, 98.00], // C2 + G2
+          piano: [
+            { t: 0.0,  f: 261.63, v: 0.13 }, // C4
+            { t: 1.0,  f: 293.66, v: 0.11 }, // D4 (add9)
+            { t: 2.3,  f: 392.00, v: 0.13 }, // G4
+            { t: 3.6,  f: 493.88, v: 0.10 }, // B4
+            { t: 4.7,  f: 440.00, v: 0.09 }  // A4
+          ]
+        },
+        {
+          cello: [55.00, 110.00], // A1 + A2
+          piano: [
+            { t: 0.0,  f: 220.00, v: 0.13 }, // A3
+            { t: 1.2,  f: 329.63, v: 0.11 }, // E4
+            { t: 2.4,  f: 392.00, v: 0.12 }, // G4
+            { t: 3.7,  f: 293.66, v: 0.11 }, // D4 (11)
+            { t: 5.0,  f: 329.63, v: 0.08 }  // E4
+          ]
+        }
+      ];
+
+      // 현대 미술관 아트리움 잔향(3.2초 콘크리트·우드 홀 임펄스 응답) 생성
+      function createMuseumHallIR(audioCtx) {
+        const sr = audioCtx.sampleRate;
+        const length = Math.floor(sr * 3.2);
+        const ir = audioCtx.createBuffer(2, length, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = ir.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            const decay = Math.pow(1 - i / length, 2.6);
+            const white = (Math.random() * 2 - 1);
+            // 고역이 자연스럽게 감쇠되는 건축 공간 잔향 필터
+            lp = lp * 0.72 + white * 0.28;
+            data[i] = lp * decay * 0.65;
+          }
+        }
+        return ir;
+      }
+
+      function ensureContext() {
+        if (ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        ctx = new AudioCtx();
+
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18;
+        comp.knee.value = 20;
+        comp.ratio.value = 2.5;
+        comp.connect(ctx.destination);
+
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(comp);
+
+        dryBus = ctx.createGain();
+        dryBus.gain.value = 0.72;
+        dryBus.connect(masterGain);
+
+        hallReverb = ctx.createConvolver();
+        hallReverb.buffer = createMuseumHallIR(ctx);
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = 0.58;
+        hallReverb.connect(wetGain);
+        wetGain.connect(masterGain);
+      }
+
+      // 1) 깊은 여운의 펠트 어쿠스틱 피아노 (해머 터치 + 자연 배음 감쇠)
+      function playFeltPiano(freq, t, vol) {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(freq * 4.5, 2100), t);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 380), t + 2.6);
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(vol, t + 0.018);
+        env.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.65);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 3.4);
+
+        // 기본음 + 부드러운 2배음 + 미세 3배음 (실제 펠트 피아노 배음 구조)
+        const harmonics = [
+          { ratio: 1.0,   type: 'triangle', gain: 0.75 },
+          { ratio: 2.0,   type: 'sine',     gain: 0.22 },
+          { ratio: 3.002, type: 'sine',     gain: 0.06 }
+        ];
+        harmonics.forEach(h => {
+          const osc = ctx.createOscillator();
+          const hg = ctx.createGain();
+          osc.type = h.type;
+          osc.frequency.setValueAtTime(freq * h.ratio, t);
+          hg.gain.value = h.gain;
+          osc.connect(hg);
+          hg.connect(filter);
+          osc.start(t);
+          osc.stop(t + 3.55);
+        });
+
+        filter.connect(env);
+        env.connect(dryBus);
+        env.connect(hallReverb);
+      }
+
+      // 2) 낮고 절제된 첼로 활 지속음 (미세 비브라토)
+      function playCelloDrone(freq, t, dur, vol) {
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        const env = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, t);
+
+        // 자연스러운 현악기 미세 비브라토
+        lfo.type = 'sine';
+        lfo.frequency.value = 4.4;
+        lfoGain.gain.value = freq * 0.0035;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(240, t);
+        filter.frequency.linearRampToValueAtTime(420, t + dur * 0.5);
+        filter.frequency.linearRampToValueAtTime(220, t + dur);
+
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(vol, t + 1.4);
+        env.gain.setValueAtTime(vol * 0.9, t + dur - 1.5);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(dryBus);
+        env.connect(hallReverb);
+
+        osc.start(t);
+        lfo.start(t);
+        osc.stop(t + dur + 0.7);
+        lfo.stop(t + dur + 0.7);
+      }
+
+      function schedulePhrase() {
+        if (!isOn || !ctx) return;
+        const now = ctx.currentTime + 0.08;
+        const phraseDur = 6.2;
+        const phrase = PHRASES[barCount % PHRASES.length];
+        barCount++;
+
+        // 깊은 첼로 지속음 (근음 + 5도)
+        playCelloDrone(phrase.cello[0], now, phraseDur, 0.085);
+        playCelloDrone(phrase.cello[1], now + 0.3, phraseDur - 0.3, 0.042);
+
+        // 여백 있는 펠트 피아노 모티프 (미세한 인간적 타이밍 변화)
+        phrase.piano.forEach(note => {
+          const humanJitter = (Math.random() - 0.5) * 0.04;
+          playFeltPiano(note.f, now + Math.max(0, note.t + humanJitter), note.v);
+        });
+
+        timerId = setTimeout(schedulePhrase, phraseDur * 1000);
+      }
+
+      function start() {
+        ensureContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        if (isOn) return;
+        isOn = true;
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+        masterGain.gain.linearRampToValueAtTime(0.72, now + 1.2);
+        schedulePhrase();
+      }
+
+      function stop() {
+        isOn = false;
+        if (timerId) { clearTimeout(timerId); timerId = null; }
+        if (ctx && masterGain) {
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+        }
+      }
+
+      // 탭 전환 시 자동 페이드 아웃 / 복귀 시 자동 재개
+      document.addEventListener('visibilitychange', () => {
+        if (!ctx || !masterGain) return;
+        if (document.hidden && isOn) {
+          masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.18);
+        } else if (!document.hidden && isOn) {
+          const v = document.getElementById('hero-showcase-video');
+          if (!v || !v.paused) masterGain.gain.setTargetAtTime(0.72, ctx.currentTime, 0.3);
+        }
+      });
+
+      return {
+        start,
+        stop,
+        isPlaying: () => isOn,
+        isAudible: () => !!(isOn && ctx && ctx.state === 'running'),
+        resumeIfSuspended: () => {
+          if (!ctx) return Promise.resolve(false);
+          if (ctx.state === 'suspended') {
+            return ctx.resume().then(() => ctx.state === 'running').catch(() => false);
+          }
+          return Promise.resolve(ctx.state === 'running');
+        }
+      };
+    })();
+
+    let heroBgmUserEnabled = true;
+
+    function syncHeroBgmButtonUI() {
+      const btn = document.getElementById('hero-video-mute-btn');
+      if (!btn) return;
+      if (heroBgmUserEnabled) {
+        btn.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>🔊 BGM ON</span>';
+        btn.classList.remove('bg-black/70', 'text-white');
+        btn.classList.add('bg-white/95', 'text-stone-950', 'font-semibold');
+      } else {
+        btn.textContent = '🔇 BGM OFF';
+        btn.classList.remove('bg-white/95', 'text-stone-950', 'font-semibold');
+        btn.classList.add('bg-black/70', 'text-white');
+      }
+    }
+
+    // ⭐️ 사이트 진입 즉시 리움 미술관 BGM 자동 재생 + 브라우저 자동재생 정책 시 첫 터치/클릭/스크롤에서 즉시 잠금 해제 ⭐️
+    (function initHeroBgmAutoplay() {
+      const unlockEvents = ['pointerdown', 'click', 'touchstart', 'keydown', 'wheel'];
+
+      const cleanupUnlock = () => {
+        unlockEvents.forEach(ev => window.removeEventListener(ev, onFirstGesture, true));
+      };
+
+      const onFirstGesture = (e) => {
+        if (!heroBgmUserEnabled) { cleanupUnlock(); return; }
+        if (e && e.target && e.target.closest && e.target.closest('#hero-video-mute-btn')) return;
+        HeroAmbientBGM.start();
+        HeroAmbientBGM.resumeIfSuspended().then((running) => {
+          if (running) {
+            syncHeroBgmButtonUI();
+            cleanupUnlock();
+          }
+        });
+      };
+
+      const tryAutoStart = () => {
+        if (!heroBgmUserEnabled) return;
+        HeroAmbientBGM.start();
+        syncHeroBgmButtonUI();
+        HeroAmbientBGM.resumeIfSuspended().then((running) => {
+          if (!running) {
+            unlockEvents.forEach(ev => window.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+          }
+        });
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', tryAutoStart, { once: true });
+      } else {
+        tryAutoStart();
+      }
+    })();
+
     function toggleHeroVideoPlay() {
       const v = document.getElementById('hero-showcase-video');
       const btn = document.getElementById('hero-video-play-btn');
@@ -5388,18 +5691,39 @@
       if (v.paused) {
         v.play().catch(() => {});
         if (btn) btn.textContent = '⏸';
+        if (heroBgmUserEnabled) {
+          HeroAmbientBGM.start();
+          HeroAmbientBGM.resumeIfSuspended();
+        }
       } else {
         v.pause();
         if (btn) btn.textContent = '▶';
+        HeroAmbientBGM.stop();
       }
     }
 
     function toggleHeroVideoMute() {
       const v = document.getElementById('hero-showcase-video');
-      const btn = document.getElementById('hero-video-mute-btn');
-      if (!v) return;
-      v.muted = !v.muted;
-      if (btn) btn.textContent = v.muted ? '🔇 MUTE' : '🔊 SOUND';
+      if (v) v.muted = true; // 영상 원본 트랙은 항상 음소거 유지하고 오리지널 앰비언트 BGM만 재생
+      // 자동재생 대기 상태(아직 소리 미출력)에서 버튼을 누르면 끄지 않고 즉시 소리 재생 시작
+      if (heroBgmUserEnabled && !HeroAmbientBGM.isAudible()) {
+        HeroAmbientBGM.start();
+        HeroAmbientBGM.resumeIfSuspended().then(() => syncHeroBgmButtonUI());
+        return;
+      }
+      heroBgmUserEnabled = !heroBgmUserEnabled;
+      if (heroBgmUserEnabled) {
+        if (v && v.paused) {
+          v.play().catch(() => {});
+          const playBtn = document.getElementById('hero-video-play-btn');
+          if (playBtn) playBtn.textContent = '⏸';
+        }
+        HeroAmbientBGM.start();
+        HeroAmbientBGM.resumeIfSuspended();
+      } else {
+        HeroAmbientBGM.stop();
+      }
+      syncHeroBgmButtonUI();
     }
 
     function renderHeroRenderStrip() {
@@ -11083,7 +11407,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-18-v78';
+    const PORTFOLIO_DATA_VERSION = '2026-12-18-v82';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
