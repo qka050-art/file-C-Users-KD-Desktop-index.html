@@ -4115,7 +4115,7 @@
                              "title":  "01. 평면도 (Floor Plan)",
                              "scale":  "S = 1:50",
                              "desc":  "10,200×6,900mm(67.80㎡ / 20.51py) 규모 공간에 주출입구, 카운터, 중앙 책 진열 공간, 좌석 및 리스닝룸을 기능별로 구획한 평면 계획입니다. 바닥 마감(카펫 마감)과 가구·동선 치수를 정밀하게 도면화했습니다.",
-                             "image":  "assets/user_drawings/music_cafe_floor_plan.jpg",
+                             "image":  "assets/user_drawings/music_cafe_floor_plan.jpg?v=2",
                              "enabled":  true,
                              "isCustom":  true,
                              "isDefault":  true
@@ -4993,6 +4993,7 @@
     let stage3DLastY = 0;
     let stage3DDepthIdx = 0;
     let stage3DLoopStarted = false;
+    let stage3DTargetRotY = null;
 
     function init3DStageProjects() {
       if (!PROJECTS || PROJECTS.length === 0) return;
@@ -5025,6 +5026,7 @@
     function select3DStageProject(projectId) {
       stage3DProjectId = projectId;
       stage3DRotY = 0;
+      stage3DTargetRotY = null;
       stage3DRotX = -3;
       stage3DVelY = 0;
       stage3DDepthIdx = 0;
@@ -5129,9 +5131,9 @@
       const p = PROJECTS.find(item => item.id === stage3DProjectId) || PROJECTS[0];
       const count = (p && p.renders && p.renders.length) ? p.renders.length : 1;
       if (stage3DMode === 'orbit') {
-        stage3DRotY -= dir * (360 / count);
+        const baseY = (stage3DTargetRotY !== null) ? stage3DTargetRotY : stage3DRotY;
+        stage3DTargetRotY = baseY - dir * (360 / count);
         stage3DVelY = 0;
-        apply3DRingTransform();
       } else {
         stage3DDepthIdx += dir;
         update3DDepthView();
@@ -5158,6 +5160,7 @@
 
     function reset3DStage() {
       stage3DRotY = 0;
+      stage3DTargetRotY = null;
       stage3DRotX = -3;
       stage3DVelY = 0;
       stage3DZoom = 1.0;
@@ -5186,6 +5189,7 @@
         stage3DLastX = clientX;
         stage3DLastY = clientY;
         stage3DVelY = 0;
+        stage3DTargetRotY = null;
       };
       const onMove = (clientX, clientY) => {
         if (stage3DMode === 'depth') {
@@ -5206,9 +5210,9 @@
         const dx = clientX - stage3DLastX;
         const dy = clientY - stage3DLastY;
         if (Math.abs(dx) > 3 || Math.abs(dy) > 3) stage3DDragMoved = true;
-        stage3DRotY += dx * 0.34;
-        stage3DRotX = Math.max(-16, Math.min(14, stage3DRotX - dy * 0.16));
-        stage3DVelY = dx * 0.22;
+        stage3DRotY += dx * 0.22;
+        stage3DRotX = Math.max(-16, Math.min(14, stage3DRotX - dy * 0.14));
+        stage3DVelY = dx * 0.14;
         stage3DLastX = clientX;
         stage3DLastY = clientY;
         apply3DRingTransform();
@@ -5234,14 +5238,29 @@
         render3DStagePanels();
       }, { passive: true });
 
-      function tick3D() {
+      // 시간 기준 보정으로 어떤 모니터 주사율(60Hz~144Hz+)에서도 동일하게 천천히 부드럽게 회전
+      let lastTickTime = performance.now();
+      function tick3D(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTickTime) / 1000));
+        lastTickTime = now;
+
         if (stage3DMode === 'orbit' && !stage3DDragging) {
-          if (Math.abs(stage3DVelY) > 0.02) {
-            stage3DRotY += stage3DVelY;
-            stage3DVelY *= 0.93;
+          if (stage3DTargetRotY !== null) {
+            const diff = stage3DTargetRotY - stage3DRotY;
+            if (Math.abs(diff) < 0.08) {
+              stage3DRotY = stage3DTargetRotY;
+              stage3DTargetRotY = null;
+            } else {
+              stage3DRotY += diff * Math.min(1, dt * 4.2);
+            }
+            apply3DRingTransform();
+          } else if (Math.abs(stage3DVelY) > 0.02) {
+            stage3DRotY += stage3DVelY * (dt * 60);
+            stage3DVelY *= Math.pow(0.90, dt * 60);
             apply3DRingTransform();
           } else if (stage3DAuto) {
-            stage3DRotY -= 0.12;
+            // 초당 2.2도 속도로 아주 차분하게 감상 가능하도록 천천히 회전
+            stage3DRotY -= 2.2 * dt;
             apply3DRingTransform();
           }
         }
