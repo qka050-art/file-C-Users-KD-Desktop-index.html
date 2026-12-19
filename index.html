@@ -3,25 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>이수영 | 실내건축 공간설계 포트폴리오 · LEE SUYEONG</title>
-  <meta name="description" content="신입 실내건축 디자이너 이수영의 공간설계 포트폴리오입니다. AutoCAD 도면, SketchUp 3D 모델링, D5 Render 및 AI 시각화 프로젝트를 3D 플립북과 비교 뷰어로 확인하세요.">
-  <meta name="theme-color" content="#FFFFFF">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="이수영 | 실내건축 공간설계 포트폴리오">
-  <meta property="og:description" content="AutoCAD · SketchUp · D5 Render · AI 시각화 — 뮤직 북카페, 여성의류 복합 매장, 향수 팝업 스토어 공간설계 포트폴리오">
-  <meta property="og:image" content="assets/user_drawings/perfume_render_01.jpg?v=3">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z'/%3E%3Cpath d='M9 21v-7h6v7'/%3E%3C/svg%3E">
-
-  <!-- Performance: Preconnect & Hero LCP Preload -->
+  <title>신입 실내건축 디자이너 입사지원 포트폴리오</title>
+  
+  <!-- Fonts: Trendy Modern Portfolio Fonts (Pretendard, SUIT, Wanted Sans, Plus Jakarta Sans, Outfit, Space Grotesk, Syne, MaruBuri, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" as="image" href="assets/user_drawings/hero_3d_iso_cutout.png?v=5" fetchpriority="high">
-
-  <!-- Fonts: Optimized for Syne Editorial (Syne + SUIT + JetBrains Mono + Pretendard fallback) -->
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -43,12 +34,6 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #F5F5F4; }
     ::-webkit-scrollbar-thumb { background: #A8A29E; }
-
-    /* ⭐️ 렌더링 최적화: 화면 하단 섹션 지연 페인팅 (초기 로딩 속도 향상) ⭐️ */
-    #homie-feature-showcase, #projects-list, #designer-profile {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 640px;
-    }
 
     /* ⭐️ 한글 텍스트 단어 단위 자연스러운 줄바꿈 보장 (글자 쪼개짐 방지) ⭐️ */
     h1, h2, h3, h4, .break-keep, [id^="card-title-"], [id^="card-concept-"], #modal-title, #modal-concept {
@@ -1048,6 +1033,7 @@
         border: none !important;
         box-shadow: none !important;
         height: auto !important;
+        aspect-ratio: 1440 / 660;
       }
       body[data-theme="pompidou-white"] #hero-render-strip-track img {
         image-rendering: -webkit-optimize-contrast;
@@ -1058,6 +1044,7 @@
         }
         body[data-theme="pompidou-white"] #web-layout #hero-showcase-shell {
           height: auto !important;
+          aspect-ratio: 1440 / 660;
         }
       }
       body[data-theme="pompidou-white"] #web-layout #portfolio,
@@ -1777,10 +1764,6 @@
               <img
                 src="assets/user_drawings/hero_3d_iso_cutout.png?v=5"
                 alt="3D Spatial Plan Cutaway"
-                width="1337"
-                height="756"
-                fetchpriority="high"
-                decoding="async"
                 class="w-full h-auto object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.12)] transition-transform duration-500"
               />
             </div>
@@ -1853,42 +1836,45 @@
       </div>
       </div>
 
-      <!-- Tier 2: Centered Native-Ratio Showcase Video Banner (Zero Cropping) -->
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+      <!-- 메인 고화질 영상 배너 (상단 약 4cm 축소 · 1440x660 비율, 하단 기준 표시) -->
+      <div class="max-w-[1440px] mx-auto">
         <div
           id="hero-showcase-shell"
-          class="relative w-full mx-auto overflow-hidden bg-white"
+          class="relative w-full aspect-[1440/660] overflow-hidden bg-stone-950"
         >
           <video
             id="hero-showcase-video"
-            src="assets/user_drawings/hero_showcase.mp4?v=3"
-            poster="assets/user_drawings/perfume_render_01.jpg?v=3"
+            src="assets/hero_video.mp4#t=0.001"
             autoplay
             loop
             muted
             playsinline
             preload="auto"
-            onclick="toggleHeroVideoMute()"
-            style="margin-top: -152px;"
-            class="block w-full h-auto mx-auto cursor-pointer"
-            title="클릭하여 오리지널 앰비언트 BGM 켜기 / 끄기"
+            onclick="toggleHeroVideoPlay()"
+            class="w-full h-full object-cover object-bottom bg-black block cursor-pointer"
           ></video>
 
-          <!-- 하단 미니멀 비디오 & 저작권 프리 오리지널 BGM 컨트롤 -->
-          <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-6 flex items-center gap-1.5 z-20">
+          <!-- 우측 하단 리움 미술관 무드 BGM & 재생/일시정지 컨트롤 -->
+          <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-6 flex items-center gap-2 z-20">
             <button
               type="button"
-              id="hero-video-mute-btn"
-              onclick="toggleHeroVideoMute()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-[11px] font-mono transition-all cursor-pointer border border-white/15"
-              title="저작권 프리 오리지널 공간 앰비언트 BGM 켜기 / 끄기"
-            >🔇 BGM OFF</button>
+              id="hero-video-bgm-btn"
+              onclick="toggleHeroVideoBgm()"
+              class="inline-flex items-center gap-1.5 bg-white/90 hover:bg-white backdrop-blur-md text-stone-900 rounded-full px-3.5 py-1.5 text-[11px] font-mono font-bold shadow-md transition-all cursor-pointer"
+              title="리움 미술관 무드 BGM 켜기/끄기 (저작권 프리)"
+            >
+              <span id="hero-video-bgm-dot" class="w-2 h-2 rounded-full bg-stone-400 transition-colors"></span>
+              <span id="hero-video-bgm-icon" aria-hidden="true">🔇</span>
+              <span id="hero-video-bgm-label">BGM OFF</span>
+            </button>
+
             <button
               type="button"
               id="hero-video-play-btn"
               onclick="toggleHeroVideoPlay()"
-              class="px-3 py-1.5 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-[11px] font-mono transition-all cursor-pointer border border-white/15"
-              title="재생 / 일시정지"
+              class="w-8 h-8 rounded-full bg-black/75 hover:bg-black backdrop-blur-md text-white flex items-center justify-center text-[11px] shadow-md transition-all cursor-pointer"
+              title="영상 일시정지/재생"
+              aria-label="영상 일시정지 또는 재생"
             >⏸</button>
           </div>
         </div>
@@ -2009,8 +1995,6 @@
           id="homie-feature-bg"
           src="assets/user_drawings/music_cafe_ai_render_01.jpg"
           alt="Spatial Feature Showcase"
-          loading="lazy"
-          decoding="async"
           class="absolute inset-0 w-full h-full object-cover transition-all duration-700"
         />
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-black/15"></div>
@@ -4804,8 +4788,6 @@
             <img
               src="${thumb}"
               alt="${p.title}"
-              loading="lazy"
-              decoding="async"
               class="w-full h-full object-cover transition-all duration-700 ease-out sm:group-hover:opacity-20 sm:group-hover:scale-103"
             />
             ${hoverDrawing ? `
@@ -4813,8 +4795,6 @@
                 <img 
                   src="${hoverDrawing.image}" 
                   alt="도면 투과 미리보기"
-                  loading="lazy"
-                  decoding="async"
                   class="w-full h-full object-contain"
                 />
                 <span class="absolute bottom-4 right-4 px-3 py-1 text-[11px] uppercase font-mono tracking-widest bg-stone-950 text-white border border-stone-800 font-bold shadow-md">
@@ -5296,7 +5276,7 @@
                   title="${p.title} · AI #2 상세 보기"
                 >
                   <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
-                    <img src="${card2.image}" alt="${p.title} AI #2" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <img src="${card2.image}" alt="${p.title} AI #2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <div class="pt-2 px-1 flex items-center justify-between gap-2">
                     <h3 class="text-[11px] font-semibold text-stone-900 font-display truncate">${p.title} · 02</h3>
@@ -5311,7 +5291,7 @@
                 title="${p.title} · AI #1 상세 보기"
               >
                 <div class="w-full aspect-[16/10] bg-stone-100 overflow-hidden">
-                  <img src="${card1.image}" alt="${p.title} AI #1" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img src="${card1.image}" alt="${p.title} AI #1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div class="pt-2 px-1 flex items-center justify-between gap-2">
                   <h3 class="text-[11px] font-semibold text-stone-900 font-display truncate">${p.title}${card2 ? ' · 01' : ''}</h3>
@@ -5329,465 +5309,369 @@
     let heroSlidesData = [];
     let heroCurrentIndex = 0;
     let heroAutoTimer = null;
+    let heroVideoBound = false;
+
+    // ⭐️ 리움 미술관 무드 자체 생성 BGM 엔진 (저작권 100% 프리 · 미니멀 펠트 피아노 & 미술관 공간 잔향) ⭐️
+    const LEEUM_GALLERY_BGM = {
+      ctx: null,
+      masterGain: null,
+      reverbNode: null,
+      isPlaying: false,
+      userMuted: false,
+      autoUnlockBound: false,
+      chordTimer: null,
+      noteTimer: null,
+      chordIndex: 0,
+      lastNoteIdx: -1,
+      chords: [
+        // Dmaj9 (맑고 고요한 현대 미술관 아트리움 무드)
+        { root: 73.42, pad: [146.83, 185.00, 220.00, 329.63], scale: [293.66, 329.63, 369.99, 440.00, 493.88, 554.37, 587.33, 659.25] },
+        // Bm9 (차분하고 사색적인 전시 공간 무드)
+        { root: 61.74, pad: [123.47, 146.83, 220.00, 277.18], scale: [246.94, 293.66, 329.63, 369.99, 440.00, 493.88, 554.37, 659.25] },
+        // Gmaj9#11 (열린 채광과 여백이 느껴지는 리디안 화성)
+        { root: 98.00, pad: [146.83, 196.00, 246.94, 369.99], scale: [293.66, 329.63, 369.99, 440.00, 493.88, 554.37, 587.33, 739.99] },
+        // A6/9 (따뜻하게 머무르는 미니멀 종지)
+        { root: 110.00, pad: [164.81, 220.00, 246.94, 369.99], scale: [277.18, 293.66, 329.63, 369.99, 440.00, 493.88, 554.37, 659.25] }
+      ],
+
+      ensureAudio() {
+        if (this.ctx) return true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        const ctx = new AudioCtx();
+        this.ctx = ctx;
+
+        // 컴프레서 + 마스터 볼륨 (부드러운 페이드인/아웃)
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.knee.value = 18;
+        comp.ratio.value = 3;
+        comp.attack.value = 0.02;
+        comp.release.value = 0.25;
+
+        const master = ctx.createGain();
+        master.gain.value = 0.0001;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+        this.masterGain = master;
+
+        // 따뜻한 미술관 홀 잔향(리버브) 임펄스 응답 생성 (4.2초)
+        const rate = ctx.sampleRate;
+        const length = Math.floor(rate * 4.2);
+        const impulse = ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            const t = i / length;
+            const env = Math.pow(1 - t, 2.85) * (i < rate * 0.025 ? i / (rate * 0.025) : 1);
+            const white = Math.random() * 2 - 1;
+            lp = lp * 0.78 + white * 0.22; // 부드러운 석재/우드 공간 잔향 톤
+            data[i] = lp * env * 0.65;
+          }
+        }
+        const convolver = ctx.createConvolver();
+        convolver.buffer = impulse;
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = 0.62;
+        convolver.connect(wetGain);
+        wetGain.connect(master);
+        this.reverbNode = convolver;
+        return true;
+      },
+
+      playAmbientChord() {
+        if (!this.isPlaying || !this.ctx) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        const chord = this.chords[this.chordIndex % this.chords.length];
+        this.chordIndex = (this.chordIndex + 1) % this.chords.length;
+        const dur = 10.5;
+
+        // 1) 깊은 저음 첼로/공간 베이스
+        const bassOsc = ctx.createOscillator();
+        const bassFilter = ctx.createBiquadFilter();
+        const bassGain = ctx.createGain();
+        bassOsc.type = 'sine';
+        bassOsc.frequency.setValueAtTime(chord.root, now);
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.setValueAtTime(240, now);
+        bassGain.gain.setValueAtTime(0.0001, now);
+        bassGain.gain.linearRampToValueAtTime(0.16, now + 3.2);
+        bassGain.gain.linearRampToValueAtTime(0.11, now + dur - 3.0);
+        bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        bassOsc.connect(bassFilter);
+        bassFilter.connect(bassGain);
+        bassGain.connect(this.masterGain);
+        bassGain.connect(this.reverbNode);
+        bassOsc.start(now);
+        bassOsc.stop(now + dur + 0.2);
+
+        // 2) 은은한 갤러리 앰비언트 패드
+        chord.pad.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime((idx - 1.5) * 3.5, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(480, now);
+          filter.frequency.linearRampToValueAtTime(760, now + dur * 0.5);
+          filter.frequency.linearRampToValueAtTime(420, now + dur);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.042, now + 3.6);
+          gain.gain.linearRampToValueAtTime(0.032, now + dur - 3.2);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.reverbNode);
+          osc.start(now);
+          osc.stop(now + dur + 0.2);
+        });
+
+        this.chordTimer = setTimeout(() => this.playAmbientChord(), 8600);
+      },
+
+      playFeltPianoNote(freq, velocity) {
+        if (!this.isPlaying || !this.ctx) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        const decay = 4.2 + Math.random() * 1.4;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1450, now);
+        filter.frequency.exponentialRampToValueAtTime(520, now + decay * 0.75);
+
+        const noteGain = ctx.createGain();
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(velocity, now + 0.022); // 펠트 피아노 특유의 부드러운 타건
+        noteGain.gain.exponentialRampToValueAtTime(velocity * 0.32, now + 1.1);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+        // 기음 + 2배음 + 3배음 조합으로 따뜻한 어쿠스틱 펠트 피아노 음색 구현
+        [
+          { mult: 1, type: 'sine', amp: 1.0 },
+          { mult: 2, type: 'sine', amp: 0.2 },
+          { mult: 3, type: 'triangle', amp: 0.045 }
+        ].forEach(h => {
+          const osc = ctx.createOscillator();
+          const hg = ctx.createGain();
+          osc.type = h.type;
+          osc.frequency.setValueAtTime(freq * h.mult, now);
+          hg.gain.value = h.amp;
+          osc.connect(hg);
+          hg.connect(filter);
+          osc.start(now);
+          osc.stop(now + decay + 0.15);
+        });
+
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = 0.42;
+        filter.connect(noteGain);
+        noteGain.connect(dryGain);
+        dryGain.connect(this.masterGain);
+        noteGain.connect(this.reverbNode);
+      },
+
+      scheduleNextNote() {
+        if (!this.isPlaying) return;
+        const activeIdx = (this.chordIndex + this.chords.length - 1) % this.chords.length;
+        const scale = this.chords[activeIdx].scale;
+
+        let pick = Math.floor(Math.random() * scale.length);
+        if (pick === this.lastNoteIdx) pick = (pick + 2) % scale.length;
+        this.lastNoteIdx = pick;
+
+        const vel = 0.085 + Math.random() * 0.045;
+        this.playFeltPianoNote(scale[pick], vel);
+
+        // 가끔 5도/옥타브 화음을 여운 있게 겹쳐 연주
+        if (Math.random() < 0.28) {
+          const harmonyIdx = Math.min(scale.length - 1, pick + 2);
+          setTimeout(() => {
+            if (this.isPlaying) this.playFeltPianoNote(scale[harmonyIdx], vel * 0.62);
+          }, 260 + Math.random() * 240);
+        }
+
+        const nextDelay = 1900 + Math.random() * 2500;
+        this.noteTimer = setTimeout(() => this.scheduleNextNote(), nextDelay);
+      },
+
+      beginPlaybackLoops() {
+        if (!this.isPlaying || !this.ctx || this.ctx.state !== 'running') return;
+        if (this.chordTimer || this.noteTimer) return;
+
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.linearRampToValueAtTime(0.65, now + 1.2);
+
+        this.playAmbientChord();
+        this.noteTimer = setTimeout(() => this.scheduleNextNote(), 550);
+        syncHeroVideoUI();
+      },
+
+      start() {
+        if (!this.ensureAudio()) return;
+        this.userMuted = false;
+        this.isPlaying = true;
+        this.ctx.onstatechange = () => {
+          if (this.isPlaying && this.ctx && this.ctx.state === 'running') {
+            this.beginPlaybackLoops();
+          }
+          syncHeroVideoUI();
+        };
+
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().then(() => {
+            if (this.isPlaying && !this.userMuted) {
+              this.beginPlaybackLoops();
+            }
+            syncHeroVideoUI();
+          }).catch(() => {
+            syncHeroVideoUI();
+          });
+        } else {
+          this.beginPlaybackLoops();
+        }
+      },
+
+      stop(byUser) {
+        if (byUser) this.userMuted = true;
+        this.isPlaying = false;
+        if (this.chordTimer) { clearTimeout(this.chordTimer); this.chordTimer = null; }
+        if (this.noteTimer) { clearTimeout(this.noteTimer); this.noteTimer = null; }
+        if (this.ctx && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+          this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.55);
+        }
+        syncHeroVideoUI();
+      },
+
+      tryAutoStart() {
+        if (this.userMuted) return;
+        this.start();
+
+        // 브라우저 정책으로 첫 로딩 시 소리가 대기 중일 때, 화면 어디든 첫 클릭·터치 시 BGM 버튼 없이 자동 시작
+        if (!this.autoUnlockBound) {
+          this.autoUnlockBound = true;
+          const cleanup = () => {
+            ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
+              window.removeEventListener(evt, unlock, true);
+            });
+          };
+          const unlock = (e) => {
+            if (e && e.target && e.target.closest && e.target.closest('#hero-video-bgm-btn')) return;
+            if (this.userMuted) {
+              cleanup();
+              return;
+            }
+            this.start();
+            if (this.ctx && this.ctx.state === 'running') {
+              cleanup();
+            }
+          };
+          ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, unlock, { capture: true, passive: true });
+          });
+        }
+      },
+
+      toggle() {
+        const actuallyPlaying = this.isPlaying && this.ctx && this.ctx.state === 'running';
+        if (actuallyPlaying) this.stop(true);
+        else this.start();
+      }
+    };
+
+    function syncHeroVideoUI() {
+      const video = document.getElementById('hero-showcase-video');
+      const playBtn = document.getElementById('hero-video-play-btn');
+      if (video && playBtn) {
+        playBtn.innerText = video.paused ? '▶' : '⏸';
+      }
+
+      const bgmDot = document.getElementById('hero-video-bgm-dot');
+      const bgmIcon = document.getElementById('hero-video-bgm-icon');
+      const bgmLabel = document.getElementById('hero-video-bgm-label');
+      const isSoundOn = LEEUM_GALLERY_BGM.isPlaying && Boolean(LEEUM_GALLERY_BGM.ctx && LEEUM_GALLERY_BGM.ctx.state === 'running');
+      if (bgmDot) {
+        bgmDot.classList.toggle('bg-emerald-500', isSoundOn);
+        bgmDot.classList.toggle('animate-pulse', isSoundOn);
+        bgmDot.classList.toggle('bg-stone-400', !isSoundOn);
+      }
+      if (bgmIcon) bgmIcon.innerText = isSoundOn ? '🔊' : '🔇';
+      if (bgmLabel) bgmLabel.innerText = isSoundOn ? 'BGM ON' : 'BGM OFF';
+    }
+
+    function toggleHeroVideoPlay() {
+      const video = document.getElementById('hero-showcase-video');
+      if (!video) return;
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      syncHeroVideoUI();
+    }
+
+    function toggleHeroVideoBgm() {
+      const video = document.getElementById('hero-showcase-video');
+      if (video) video.muted = true; // 영상 원본 소리는 끄고 리움 미술관 무드 BGM만 재생
+      LEEUM_GALLERY_BGM.toggle();
+      syncHeroVideoUI();
+    }
+
+    function initHeroShowcaseVideo() {
+      const video = document.getElementById('hero-showcase-video');
+      if (!video) return;
+      video.muted = true;
+      if (!heroVideoBound) {
+        heroVideoBound = true;
+        video.addEventListener('play', syncHeroVideoUI);
+        video.addEventListener('pause', syncHeroVideoUI);
+        window.addEventListener('pagehide', () => LEEUM_GALLERY_BGM.stop(false));
+      }
+      video.play().catch(() => {});
+      LEEUM_GALLERY_BGM.tryAutoStart();
+      syncHeroVideoUI();
+    }
+
+    // 사이트 접속 시 영상 및 리움 BGM 자동 초기화
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHeroShowcaseVideo);
+    } else {
+      initHeroShowcaseVideo();
+    }
 
     function setHeroHoverPaused(paused) {
       isHeroHoverPaused = paused;
     }
 
     function toggleHeroMarquee() {
-      isHeroMarqueePaused = !isHeroMarqueePaused;
-      const btn = document.getElementById('hero-marquee-toggle-btn');
-      if (btn) btn.innerText = isHeroMarqueePaused ? '▶' : '⏸';
+      toggleHeroVideoPlay();
     }
 
-    function updateHeroSlideUI(idx) {
-      if (!heroSlidesData.length) return;
-      heroCurrentIndex = Math.max(0, Math.min(heroSlidesData.length - 1, idx));
-      const counter = document.getElementById('hero-slide-counter');
-      const caption = document.getElementById('hero-slide-caption');
-      if (counter) counter.innerText = `${heroCurrentIndex + 1} / ${heroSlidesData.length}`;
-      if (caption) {
-        const cur = heroSlidesData[heroCurrentIndex];
-        caption.innerText = `${cur.number} · ${cur.projectTitle}`;
-      }
-      document.querySelectorAll('.hero-dot-btn').forEach((dot, dIdx) => {
-        const active = dIdx === heroCurrentIndex;
-        dot.classList.toggle('w-6', active);
-        dot.classList.toggle('bg-white', active);
-        dot.classList.toggle('w-2', !active);
-        dot.classList.toggle('bg-white/40', !active);
-      });
-    }
-
-    function goToHeroSlide(idx) {
-      const track = document.getElementById('hero-render-strip-track');
-      if (!track || !heroSlidesData.length) return;
-      const target = (idx + heroSlidesData.length) % heroSlidesData.length;
-      track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
-      updateHeroSlideUI(target);
-    }
-
-    function scrollHeroSlide(dir) {
-      goToHeroSlide(heroCurrentIndex + dir);
-    }
-
-    function onHeroStripScroll() {
-      const track = document.getElementById('hero-render-strip-track');
-      if (!track || !track.clientWidth) return;
-      const idx = Math.round(track.scrollLeft / track.clientWidth);
-      if (idx !== heroCurrentIndex) updateHeroSlideUI(idx);
-    }
+    function updateHeroSlideUI(idx) {}
+    function goToHeroSlide(idx) {}
+    function scrollHeroSlide(dir) {}
+    function onHeroStripScroll() {}
 
     function openHeroCurrentModal() {
-      const cur = heroSlidesData[heroCurrentIndex];
-      if (cur) openModal(cur.projectId, 'render', cur.renderIndex);
-    }
-
-    // ⭐️ [저작권 프리 오리지널 리움 미술관 무드 BGM 엔진 (Modern Art Museum Felt Piano & Cello)] ⭐️
-    const HeroAmbientBGM = (() => {
-      let ctx = null;
-      let masterGain = null;
-      let hallReverb = null;
-      let dryBus = null;
-      let isOn = false;
-      let timerId = null;
-      let barCount = 0;
-
-      // 리움 미술관 현대건축(노출 콘크리트·브러시드 스틸·빛의 아트리움) 사운드스케이프
-      // Ryuichi Sakamoto / Nils Frahm 스타일의 미니멀 현대 클래식 (D Minor / Dorian)
-      const PHRASES = [
-        {
-          cello: [73.42, 110.00], // D2 + A2
-          piano: [
-            { t: 0.0,  f: 293.66, v: 0.14 }, // D4
-            { t: 0.9,  f: 349.23, v: 0.11 }, // F4
-            { t: 1.9,  f: 440.00, v: 0.13 }, // A4
-            { t: 3.1,  f: 329.63, v: 0.12 }, // E4 (add9)
-            { t: 4.5,  f: 587.33, v: 0.09 }  // D5
-          ]
-        },
-        {
-          cello: [58.27, 116.54], // Bb1 + Bb2
-          piano: [
-            { t: 0.0,  f: 233.08, v: 0.13 }, // Bb3
-            { t: 1.1,  f: 349.23, v: 0.11 }, // F4
-            { t: 2.2,  f: 440.00, v: 0.12 }, // A4
-            { t: 3.5,  f: 329.63, v: 0.10 }, // E4 (#11 건축적 긴장감)
-            { t: 4.8,  f: 523.25, v: 0.09 }  // C5
-          ]
-        },
-        {
-          cello: [65.41, 98.00], // C2 + G2
-          piano: [
-            { t: 0.0,  f: 261.63, v: 0.13 }, // C4
-            { t: 1.0,  f: 293.66, v: 0.11 }, // D4 (add9)
-            { t: 2.3,  f: 392.00, v: 0.13 }, // G4
-            { t: 3.6,  f: 493.88, v: 0.10 }, // B4
-            { t: 4.7,  f: 440.00, v: 0.09 }  // A4
-          ]
-        },
-        {
-          cello: [55.00, 110.00], // A1 + A2
-          piano: [
-            { t: 0.0,  f: 220.00, v: 0.13 }, // A3
-            { t: 1.2,  f: 329.63, v: 0.11 }, // E4
-            { t: 2.4,  f: 392.00, v: 0.12 }, // G4
-            { t: 3.7,  f: 293.66, v: 0.11 }, // D4 (11)
-            { t: 5.0,  f: 329.63, v: 0.08 }  // E4
-          ]
-        }
-      ];
-
-      // 현대 미술관 아트리움 잔향(3.2초 콘크리트·우드 홀 임펄스 응답) 생성
-      function createMuseumHallIR(audioCtx) {
-        const sr = audioCtx.sampleRate;
-        const length = Math.floor(sr * 3.2);
-        const ir = audioCtx.createBuffer(2, length, sr);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = ir.getChannelData(ch);
-          let lp = 0;
-          for (let i = 0; i < length; i++) {
-            const decay = Math.pow(1 - i / length, 2.6);
-            const white = (Math.random() * 2 - 1);
-            // 고역이 자연스럽게 감쇠되는 건축 공간 잔향 필터
-            lp = lp * 0.72 + white * 0.28;
-            data[i] = lp * decay * 0.65;
-          }
-        }
-        return ir;
+      if (typeof PROJECTS !== 'undefined' && PROJECTS.length > 0) {
+        openModal(PROJECTS[0].id, 'render', 0);
       }
-
-      function ensureContext() {
-        if (ctx) return;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        ctx = new AudioCtx();
-
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -18;
-        comp.knee.value = 20;
-        comp.ratio.value = 2.5;
-        comp.connect(ctx.destination);
-
-        masterGain = ctx.createGain();
-        masterGain.gain.value = 0.0001;
-        masterGain.connect(comp);
-
-        dryBus = ctx.createGain();
-        dryBus.gain.value = 0.72;
-        dryBus.connect(masterGain);
-
-        hallReverb = ctx.createConvolver();
-        hallReverb.buffer = createMuseumHallIR(ctx);
-        const wetGain = ctx.createGain();
-        wetGain.gain.value = 0.58;
-        hallReverb.connect(wetGain);
-        wetGain.connect(masterGain);
-      }
-
-      // 1) 깊은 여운의 펠트 어쿠스틱 피아노 (해머 터치 + 자연 배음 감쇠)
-      function playFeltPiano(freq, t, vol) {
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(Math.min(freq * 4.5, 2100), t);
-        filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 380), t + 2.6);
-
-        const env = ctx.createGain();
-        env.gain.setValueAtTime(0.0001, t);
-        env.gain.linearRampToValueAtTime(vol, t + 0.018);
-        env.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.65);
-        env.gain.exponentialRampToValueAtTime(0.0001, t + 3.4);
-
-        // 기본음 + 부드러운 2배음 + 미세 3배음 (실제 펠트 피아노 배음 구조)
-        const harmonics = [
-          { ratio: 1.0,   type: 'triangle', gain: 0.75 },
-          { ratio: 2.0,   type: 'sine',     gain: 0.22 },
-          { ratio: 3.002, type: 'sine',     gain: 0.06 }
-        ];
-        harmonics.forEach(h => {
-          const osc = ctx.createOscillator();
-          const hg = ctx.createGain();
-          osc.type = h.type;
-          osc.frequency.setValueAtTime(freq * h.ratio, t);
-          hg.gain.value = h.gain;
-          osc.connect(hg);
-          hg.connect(filter);
-          osc.start(t);
-          osc.stop(t + 3.55);
-        });
-
-        filter.connect(env);
-        env.connect(dryBus);
-        env.connect(hallReverb);
-      }
-
-      // 2) 낮고 절제된 첼로 활 지속음 (미세 비브라토)
-      function playCelloDrone(freq, t, dur, vol) {
-        const osc = ctx.createOscillator();
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-        const env = ctx.createGain();
-
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(freq, t);
-
-        // 자연스러운 현악기 미세 비브라토
-        lfo.type = 'sine';
-        lfo.frequency.value = 4.4;
-        lfoGain.gain.value = freq * 0.0035;
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(240, t);
-        filter.frequency.linearRampToValueAtTime(420, t + dur * 0.5);
-        filter.frequency.linearRampToValueAtTime(220, t + dur);
-
-        env.gain.setValueAtTime(0.0001, t);
-        env.gain.linearRampToValueAtTime(vol, t + 1.4);
-        env.gain.setValueAtTime(vol * 0.9, t + dur - 1.5);
-        env.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6);
-
-        osc.connect(filter);
-        filter.connect(env);
-        env.connect(dryBus);
-        env.connect(hallReverb);
-
-        osc.start(t);
-        lfo.start(t);
-        osc.stop(t + dur + 0.7);
-        lfo.stop(t + dur + 0.7);
-      }
-
-      function schedulePhrase() {
-        if (!isOn || !ctx) return;
-        const now = ctx.currentTime + 0.08;
-        const phraseDur = 6.2;
-        const phrase = PHRASES[barCount % PHRASES.length];
-        barCount++;
-
-        // 깊은 첼로 지속음 (근음 + 5도)
-        playCelloDrone(phrase.cello[0], now, phraseDur, 0.085);
-        playCelloDrone(phrase.cello[1], now + 0.3, phraseDur - 0.3, 0.042);
-
-        // 여백 있는 펠트 피아노 모티프 (미세한 인간적 타이밍 변화)
-        phrase.piano.forEach(note => {
-          const humanJitter = (Math.random() - 0.5) * 0.04;
-          playFeltPiano(note.f, now + Math.max(0, note.t + humanJitter), note.v);
-        });
-
-        timerId = setTimeout(schedulePhrase, phraseDur * 1000);
-      }
-
-      function start() {
-        ensureContext();
-        if (!ctx) return;
-        if (ctx.state === 'suspended') ctx.resume();
-        if (isOn) return;
-        isOn = true;
-        const now = ctx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
-        masterGain.gain.linearRampToValueAtTime(0.72, now + 1.2);
-        schedulePhrase();
-      }
-
-      function stop() {
-        isOn = false;
-        if (timerId) { clearTimeout(timerId); timerId = null; }
-        if (ctx && masterGain) {
-          const now = ctx.currentTime;
-          masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
-        }
-      }
-
-      // 탭 전환 시 자동 페이드 아웃 / 복귀 시 자동 재개
-      document.addEventListener('visibilitychange', () => {
-        if (!ctx || !masterGain) return;
-        if (document.hidden && isOn) {
-          masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.18);
-        } else if (!document.hidden && isOn) {
-          const v = document.getElementById('hero-showcase-video');
-          if (!v || !v.paused) masterGain.gain.setTargetAtTime(0.72, ctx.currentTime, 0.3);
-        }
-      });
-
-      return {
-        start,
-        stop,
-        isPlaying: () => isOn,
-        isAudible: () => !!(isOn && ctx && ctx.state === 'running'),
-        resumeIfSuspended: () => {
-          if (!ctx) return Promise.resolve(false);
-          if (ctx.state === 'suspended') {
-            return ctx.resume().then(() => ctx.state === 'running').catch(() => false);
-          }
-          return Promise.resolve(ctx.state === 'running');
-        }
-      };
-    })();
-
-    let heroBgmUserEnabled = true;
-
-    function syncHeroBgmButtonUI() {
-      const btn = document.getElementById('hero-video-mute-btn');
-      if (!btn) return;
-      if (heroBgmUserEnabled) {
-        btn.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>🔊 BGM ON</span>';
-        btn.classList.remove('bg-black/70', 'text-white');
-        btn.classList.add('bg-white/95', 'text-stone-950', 'font-semibold');
-      } else {
-        btn.textContent = '🔇 BGM OFF';
-        btn.classList.remove('bg-white/95', 'text-stone-950', 'font-semibold');
-        btn.classList.add('bg-black/70', 'text-white');
-      }
-    }
-
-    // ⭐️ 사이트 진입 즉시 리움 미술관 BGM 자동 재생 + 브라우저 자동재생 정책 시 첫 터치/클릭/스크롤에서 즉시 잠금 해제 ⭐️
-    (function initHeroBgmAutoplay() {
-      const unlockEvents = ['pointerdown', 'click', 'touchstart', 'keydown', 'wheel'];
-
-      const cleanupUnlock = () => {
-        unlockEvents.forEach(ev => window.removeEventListener(ev, onFirstGesture, true));
-      };
-
-      const onFirstGesture = (e) => {
-        if (!heroBgmUserEnabled) { cleanupUnlock(); return; }
-        if (e && e.target && e.target.closest && e.target.closest('#hero-video-mute-btn')) return;
-        HeroAmbientBGM.start();
-        HeroAmbientBGM.resumeIfSuspended().then((running) => {
-          if (running) {
-            syncHeroBgmButtonUI();
-            cleanupUnlock();
-          }
-        });
-      };
-
-      const tryAutoStart = () => {
-        if (!heroBgmUserEnabled) return;
-        HeroAmbientBGM.start();
-        syncHeroBgmButtonUI();
-        HeroAmbientBGM.resumeIfSuspended().then((running) => {
-          if (!running) {
-            unlockEvents.forEach(ev => window.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
-          }
-        });
-      };
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', tryAutoStart, { once: true });
-      } else {
-        tryAutoStart();
-      }
-    })();
-
-    function toggleHeroVideoPlay() {
-      const v = document.getElementById('hero-showcase-video');
-      const btn = document.getElementById('hero-video-play-btn');
-      if (!v) return;
-      if (v.paused) {
-        v.play().catch(() => {});
-        if (btn) btn.textContent = '⏸';
-        if (heroBgmUserEnabled) {
-          HeroAmbientBGM.start();
-          HeroAmbientBGM.resumeIfSuspended();
-        }
-      } else {
-        v.pause();
-        if (btn) btn.textContent = '▶';
-        HeroAmbientBGM.stop();
-      }
-    }
-
-    function toggleHeroVideoMute() {
-      const v = document.getElementById('hero-showcase-video');
-      if (v) v.muted = true; // 영상 원본 트랙은 항상 음소거 유지하고 오리지널 앰비언트 BGM만 재생
-      // 자동재생 대기 상태(아직 소리 미출력)에서 버튼을 누르면 끄지 않고 즉시 소리 재생 시작
-      if (heroBgmUserEnabled && !HeroAmbientBGM.isAudible()) {
-        HeroAmbientBGM.start();
-        HeroAmbientBGM.resumeIfSuspended().then(() => syncHeroBgmButtonUI());
-        return;
-      }
-      heroBgmUserEnabled = !heroBgmUserEnabled;
-      if (heroBgmUserEnabled) {
-        if (v && v.paused) {
-          v.play().catch(() => {});
-          const playBtn = document.getElementById('hero-video-play-btn');
-          if (playBtn) playBtn.textContent = '⏸';
-        }
-        HeroAmbientBGM.start();
-        HeroAmbientBGM.resumeIfSuspended();
-      } else {
-        HeroAmbientBGM.stop();
-      }
-      syncHeroBgmButtonUI();
     }
 
     function renderHeroRenderStrip() {
-      const track = document.getElementById('hero-render-strip-track');
-      const dotsEl = document.getElementById('hero-slide-dots');
-      if (!track || typeof PROJECTS === 'undefined') return;
-
-      const items = [];
-      const heroOrderIds = ['proj-04-perfume-popup', 'proj-02-music-cafe', 'proj-01-fashion'];
-      const orderedHeroProjects = [
-        ...heroOrderIds.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean),
-        ...PROJECTS.filter(p => !heroOrderIds.includes(p.id))
-      ];
-      orderedHeroProjects.forEach(p => {
-        (p.renders || []).forEach((r, rIdx) => {
-          if (r && r.image && !r.isSketchUp) {
-            items.push({
-              projectId: p.id,
-              number: p.number,
-              category: p.categoryName,
-              projectTitle: p.title,
-              renderTitle: r.title || `3D View #${rIdx + 1}`,
-              renderIndex: rIdx,
-              image: r.image
-            });
-          }
-        });
-      });
-
-      heroSlidesData = items;
-      if (items.length === 0) {
-        track.innerHTML = '';
-        if (dotsEl) dotsEl.innerHTML = '';
-        return;
-      }
-
-      track.innerHTML = items.map((item, idx) => `
-        <div
-          onclick="openModal('${item.projectId}', 'render', ${item.renderIndex})"
-          class="w-full h-full shrink-0 snap-center relative cursor-pointer group"
-          title="${item.projectTitle} · ${item.renderTitle} 상세 보기"
-        >
-          <img src="${item.image}" alt="${item.projectTitle}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
-        </div>
-      `).join('');
-
-      if (dotsEl) {
-        dotsEl.innerHTML = items.map((_, i) => `
-          <button
-            type="button"
-            onclick="goToHeroSlide(${i})"
-            class="hero-dot-btn h-2 rounded-full transition-all duration-300 cursor-pointer ${i === 0 ? 'w-6 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}"
-            title="${items[i].projectTitle}"
-          ></button>
-        `).join('');
-      }
-
-      updateHeroSlideUI(0);
-      if (heroAutoTimer) clearInterval(heroAutoTimer);
-      heroAutoTimer = setInterval(() => {
-        if (!isHeroMarqueePaused && !isHeroHoverPaused && heroSlidesData.length > 1) {
-          goToHeroSlide(heroCurrentIndex + 1);
-        }
-      }, 4500);
+      initHeroShowcaseVideo();
     }
 
     // ========================================================
@@ -11407,7 +11291,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       }).join('');
     }
 
-    const PORTFOLIO_DATA_VERSION = '2026-12-18-v82';
+    const PORTFOLIO_DATA_VERSION = '2026-12-17-v66';
 
     async function clearStalePortfolioCacheIfNeeded() {
       try {
@@ -11721,38 +11605,28 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       document.body.classList.add('has-custom-cursor');
       let mouseX = -120, mouseY = -120;
       let isVisible = false;
-      let rafId = null;
-      let cursorHalfH = (cursorEl.offsetHeight || 23) * 0.5;
-
-      const commitCursorTransform = () => {
-        rafId = null;
-        cursorEl.style.transform = `translate3d(${(mouseX - 3).toFixed(1)}px, ${(mouseY - cursorHalfH).toFixed(1)}px, 0)`;
-      };
-
-      window.addEventListener('resize', () => {
-        cursorHalfH = (cursorEl.offsetHeight || 23) * 0.5;
-      }, { passive: true });
 
       window.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        if (!rafId) rafId = requestAnimationFrame(commitCursorTransform);
+        const h = cursorEl.offsetHeight || 23;
+        // '<' 뾰족한 좌측 끝부분을 실제 클릭 포인트에 맞춤
+        cursorEl.style.transform = `translate3d(${(mouseX - 3).toFixed(1)}px, ${(mouseY - h * 0.5).toFixed(1)}px, 0)`;
 
         const target = e.target;
         const isInput = target && target.closest && target.closest('input, textarea, select');
         const isInteractive = target && target.closest && target.closest('a, button, [onclick]');
 
         if (isInput) {
-          if (isVisible) {
-            cursorEl.style.opacity = '0';
-            isVisible = false;
-          }
+          cursorEl.style.opacity = '0';
+          isVisible = false;
         } else {
           if (!isVisible) {
             cursorEl.style.opacity = '1';
             isVisible = true;
           }
-          cursorEl.classList.toggle('is-hover', !!isInteractive);
+          if (isInteractive) cursorEl.classList.add('is-hover');
+          else cursorEl.classList.remove('is-hover');
         }
       }, { passive: true });
 
